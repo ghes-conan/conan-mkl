@@ -1,5 +1,5 @@
 /*******************************************************************************
-* Copyright 2005-2019 Intel Corporation.
+* Copyright 2005-2020 Intel Corporation.
 *
 * This software and the related documents are Intel copyrighted  materials,  and
 * your use of  them is  governed by the  express license  under which  they were
@@ -28,7 +28,7 @@
 #elif defined(_MSC_VER)
 #define MKL_DEPRECATED __declspec(deprecated)
 #else
-#pragma message("WARNING: MKL SpBLAS was declared deprecated. Use MKL IE SpBLAS instead")
+#pragma message("WARNING: Intel MKL SpBLAS was declared deprecated. Use Intel MKL IE SpBLAS instead")
 #define MKL_DEPRECATED
 #endif
 
@@ -662,7 +662,7 @@ MKL_DEPRECATED void MKL_ZCSRADD(const char *transa,  const MKL_INT *job,  const 
     {
         SPARSE_FILL_MODE_LOWER  = 40,           /* lower triangular part of the matrix is stored */
         SPARSE_FILL_MODE_UPPER  = 41,            /* upper triangular part of the matrix is stored */
-        SPARSE_FILL_MODE_FULL  = 42            /* upper triangular part of the matrix is stored */
+        SPARSE_FILL_MODE_FULL   = 42            /* upper triangular part of the matrix is stored */
     } sparse_fill_mode_t;
 
     /* applies to triangular matrices only ( SPARSE_MATRIX_TYPE_SYMMETRIC, SPARSE_MATRIX_TYPE_HERMITIAN, SPARSE_MATRIX_TYPE_TRIANGULAR ) */
@@ -731,10 +731,10 @@ MKL_DEPRECATED void MKL_ZCSRADD(const char *transa,  const MKL_INT *job,  const 
     coordinate format,
     SPARSE_MATRIX_TYPE_GENERAL by default, pointers to input arrays are stored in the handle
 
-	*** User data is not marked const since the mkl_sparse_order() or mkl_sparse_?_set_values()
-	functionality could change user data.  However, this is only done by a user call. 
-	Internally const-ness of user data is maintained other than through explicit
-	use of these interfaces.
+    *** User data is not marked const since the mkl_sparse_order() or mkl_sparse_?_set_values()
+    functionality could change user data.  However, this is only done by a user call. 
+    Internally const-ness of user data is maintained other than through explicit
+    use of these interfaces.
 
 */
     sparse_status_t mkl_sparse_s_create_coo( sparse_matrix_t           *A,
@@ -778,10 +778,10 @@ MKL_DEPRECATED void MKL_ZCSRADD(const char *transa,  const MKL_INT *job,  const 
     compressed sparse row format (4-arrays version),
     SPARSE_MATRIX_TYPE_GENERAL by default, pointers to input arrays are stored in the handle
 
-	*** User data is not marked const since the mkl_sparse_order() or mkl_sparse_?_set_values()
-	functionality could change user data.  However, this is only done by a user call. 
-	Internally const-ness of user data is maintained other than through explicit
-	use of these interfaces.
+    *** User data is not marked const since the mkl_sparse_order() or mkl_sparse_?_set_values()
+    functionality could change user data.  However, this is only done by a user call. 
+    Internally const-ness of user data is maintained other than through explicit
+    use of these interfaces.
 
 
 */
@@ -825,58 +825,56 @@ MKL_DEPRECATED void MKL_ZCSRADD(const char *transa,  const MKL_INT *job,  const 
     compressed sparse column format (4-arrays version),
     SPARSE_MATRIX_TYPE_GENERAL by default, pointers to input arrays are stored in the handle
 
-	*** User data is not marked const since the mkl_sparse_order() or mkl_sparse_?_set_values()
-	functionality could change user data.  However, this is only done by a user call. 
-	Internally const-ness of user data is maintained other than through explicit
-	use of these interfaces.
-
+    *** User data is not marked const since the mkl_sparse_order() or mkl_sparse_?_set_values()
+    functionality could change user data.  However, this is only done by a user call. 
+    Internally const-ness of user data is maintained other than through explicit
+    use of these interfaces.
 
 */
     sparse_status_t mkl_sparse_s_create_csc( sparse_matrix_t           *A,
                                              const sparse_index_base_t indexing, /* indexing: C-style or Fortran-style */
                                              const MKL_INT             rows,
                                              const MKL_INT             cols,
-                                                   MKL_INT             *rows_start,
-                                                   MKL_INT             *rows_end,
-                                                   MKL_INT             *col_indx,
+                                                   MKL_INT             *cols_start,
+                                                   MKL_INT             *cols_end,
+                                                   MKL_INT             *row_indx,
                                                    float               *values );
 
     sparse_status_t mkl_sparse_d_create_csc( sparse_matrix_t           *A,
                                              const sparse_index_base_t indexing, /* indexing: C-style or Fortran-style */
                                              const MKL_INT             rows,
                                              const MKL_INT             cols,
-                                                   MKL_INT             *rows_start,
-                                                   MKL_INT             *rows_end,
-                                                   MKL_INT             *col_indx,
+                                                   MKL_INT             *cols_start,
+                                                   MKL_INT             *cols_end,
+                                                   MKL_INT             *row_indx,
                                                    double              *values );
 
     sparse_status_t mkl_sparse_c_create_csc( sparse_matrix_t           *A,
                                              const sparse_index_base_t indexing, /* indexing: C-style or Fortran-style */
                                              const MKL_INT             rows,
                                              const MKL_INT             cols,
-                                                   MKL_INT             *rows_start,
-                                                   MKL_INT             *rows_end,
-                                                   MKL_INT             *col_indx,
+                                                   MKL_INT             *cols_start,
+                                                   MKL_INT             *cols_end,
+                                                   MKL_INT             *row_indx,
                                                    MKL_Complex8        *values );
 
     sparse_status_t mkl_sparse_z_create_csc( sparse_matrix_t           *A,
                                              const sparse_index_base_t indexing, /* indexing: C-style or Fortran-style */
                                              const MKL_INT             rows,
                                              const MKL_INT             cols,
-                                                   MKL_INT             *rows_start,
-                                                   MKL_INT             *rows_end,
-                                                   MKL_INT             *col_indx,
+                                                   MKL_INT             *cols_start,
+                                                   MKL_INT             *cols_end,
+                                                   MKL_INT             *row_indx,
                                                    MKL_Complex16       *values );
 
 /*
     compressed block sparse row format (4-arrays version, square blocks),
     SPARSE_MATRIX_TYPE_GENERAL by default, pointers to input arrays are stored in the handle
 
-	*** User data is not marked const since the mkl_sparse_order() or mkl_sparse_?_set_values()
-	functionality could change user data.  However, this is only done by a user call. 
-	Internally const-ness of user data is maintained other than through explicit
-	use of these interfaces.
-
+    *** User data is not marked const since the mkl_sparse_order() or mkl_sparse_?_set_values()
+    functionality could change user data.  However, this is only done by a user call. 
+    Internally const-ness of user data is maintained other than through explicit
+    use of these interfaces.
 
 */
     sparse_status_t mkl_sparse_s_create_bsr( sparse_matrix_t           *A,
@@ -1042,36 +1040,36 @@ MKL_DEPRECATED void MKL_ZCSRADD(const char *transa,  const MKL_INT *job,  const 
                                              sparse_index_base_t    *indexing,      /* indexing: C-style or Fortran-style */
                                              MKL_INT                *rows,
                                              MKL_INT                *cols,
-                                             MKL_INT                **rows_start,
-                                             MKL_INT                **rows_end,
-                                             MKL_INT                **col_indx,
+                                             MKL_INT                **cols_start,
+                                             MKL_INT                **cols_end,
+                                             MKL_INT                **row_indx,
                                              float                  **values );
 
     sparse_status_t mkl_sparse_d_export_csc( const sparse_matrix_t  source,
                                              sparse_index_base_t    *indexing,      /* indexing: C-style or Fortran-style */
                                              MKL_INT                *rows,
                                              MKL_INT                *cols,
-                                             MKL_INT                **rows_start,
-                                             MKL_INT                **rows_end,
-                                             MKL_INT                **col_indx,
+                                             MKL_INT                **cols_start,
+                                             MKL_INT                **cols_end,
+                                             MKL_INT                **row_indx,
                                              double                 **values );
 
     sparse_status_t mkl_sparse_c_export_csc( const sparse_matrix_t  source,
                                              sparse_index_base_t    *indexing,      /* indexing: C-style or Fortran-style */
                                              MKL_INT                *rows,
                                              MKL_INT                *cols,
-                                             MKL_INT                **rows_start,
-                                             MKL_INT                **rows_end,
-                                             MKL_INT                **col_indx,
+                                             MKL_INT                **cols_start,
+                                             MKL_INT                **cols_end,
+                                             MKL_INT                **row_indx,
                                              MKL_Complex8           **values );
 
     sparse_status_t mkl_sparse_z_export_csc( const sparse_matrix_t  source,
                                              sparse_index_base_t    *indexing,      /* indexing: C-style or Fortran-style */
                                              MKL_INT                *rows,
                                              MKL_INT                *cols,
-                                             MKL_INT                **rows_start,
-                                             MKL_INT                **rows_end,
-                                             MKL_INT                **col_indx,
+                                             MKL_INT                **cols_start,
+                                             MKL_INT                **cols_end,
+                                             MKL_INT                **row_indx,
                                              MKL_Complex16          **values );
 
 /*****************************************************************************************/
@@ -1099,6 +1097,32 @@ MKL_DEPRECATED void MKL_ZCSRADD(const char *transa,  const MKL_INT *job,  const 
                                             const MKL_INT         row,
                                             const MKL_INT         col,
                                             const MKL_Complex16   value );
+
+    /* update existing values in the matrix for internal storage only 
+       can be used to either update all or selected values */
+    sparse_status_t mkl_sparse_s_update_values( const sparse_matrix_t A,
+                                                const MKL_INT         nvalues,
+                                                const MKL_INT        *indx,
+                                                const MKL_INT        *indy,
+                                                      float          *values );
+
+    sparse_status_t mkl_sparse_d_update_values( const sparse_matrix_t A,
+                                                const MKL_INT         nvalues,
+                                                const MKL_INT        *indx,
+                                                const MKL_INT        *indy,
+                                                      double         *values );
+
+    sparse_status_t mkl_sparse_c_update_values( const sparse_matrix_t A,
+                                                const MKL_INT         nvalues,
+                                                const MKL_INT        *indx,
+                                                const MKL_INT        *indy,
+                                                      MKL_Complex8   *values );
+
+    sparse_status_t mkl_sparse_z_update_values( const sparse_matrix_t A,
+                                                const MKL_INT         nvalues,
+                                                const MKL_INT        *indx,
+                                                const MKL_INT        *indy,
+                                                      MKL_Complex16  *values );
 
 /*****************************************************************************************/
 /****************************** Verbose mode routine *************************************/
@@ -1146,6 +1170,10 @@ MKL_DEPRECATED void MKL_ZCSRADD(const char *transa,  const MKL_INT *job,  const 
                                                 const struct matrix_descr descr,      /* sparse_matrix_type_t + sparse_fill_mode_t + sparse_diag_type_t */
                                                 const MKL_INT             expected_calls );
 
+    sparse_status_t mkl_sparse_set_lu_smoother_hint( const sparse_matrix_t     A,
+                                                     const sparse_operation_t  operation,
+                                                     const struct matrix_descr descr, /* sparse_matrix_type_t + sparse_fill_mode_t + sparse_diag_type_t */
+                                                     const MKL_INT             expectedCalls );
 
     /* Describe memory usage model */
     sparse_status_t mkl_sparse_set_memory_hint ( const sparse_matrix_t       A,
@@ -1296,14 +1324,14 @@ MKL_DEPRECATED void MKL_ZCSRADD(const char *transa,  const MKL_INT *job,  const 
                                          const MKL_Complex8        alpha,
                                          const MKL_Complex8        *b,
                                          MKL_Complex8              *x);
-   
+
     sparse_status_t mkl_sparse_z_symgs ( const sparse_operation_t  op,
                                          const sparse_matrix_t     A,
                                          const struct matrix_descr descr,
                                          const MKL_Complex16       alpha,
                                          const MKL_Complex16       *b,
                                          MKL_Complex16             *x);
-    
+
     sparse_status_t mkl_sparse_s_symgs_mv ( const sparse_operation_t  op,
                                             const sparse_matrix_t     A,
                                             const struct matrix_descr descr,
@@ -1311,7 +1339,7 @@ MKL_DEPRECATED void MKL_ZCSRADD(const char *transa,  const MKL_INT *job,  const 
                                             const float               *b,
                                             float                     *x,
                                             float                     *y);
- 
+
     sparse_status_t mkl_sparse_d_symgs_mv ( const sparse_operation_t  op,
                                             const sparse_matrix_t     A,
                                             const struct matrix_descr descr,
@@ -1327,7 +1355,7 @@ MKL_DEPRECATED void MKL_ZCSRADD(const char *transa,  const MKL_INT *job,  const 
                                             const MKL_Complex8        *b,
                                             MKL_Complex8              *x,
                                             MKL_Complex8              *y);
-    
+
     sparse_status_t mkl_sparse_z_symgs_mv ( const sparse_operation_t  op,
                                             const sparse_matrix_t     A,
                                             const struct matrix_descr descr,
@@ -1336,6 +1364,51 @@ MKL_DEPRECATED void MKL_ZCSRADD(const char *transa,  const MKL_INT *job,  const 
                                             MKL_Complex16             *x,
                                             MKL_Complex16             *y);
 
+    /*   Computes an action of a preconditioner
+         which corresponds to the approximate matrix decomposition A ≈ (L+D)*E*(U+D)
+         for the system Ax = b.
+
+         L is lower triangular part of A
+         U is upper triangular part of A
+         D is diagonal values of A 
+         E is approximate diagonal inverse            
+                                                                
+         That is, it solves:                                      
+             r = rhs - A*x0                                       
+             (L + D)*E*(U + D)*dx = r                             
+             x1 = x0 + dx                                        */
+
+    sparse_status_t mkl_sparse_s_lu_smoother ( const sparse_operation_t  op,
+                                               const sparse_matrix_t     A,
+                                               const struct matrix_descr descr,
+                                               const float               *diag,
+                                               const float               *approx_diag_inverse,
+                                               float                     *x,
+                                               const float               *rhs);
+
+    sparse_status_t mkl_sparse_d_lu_smoother ( const sparse_operation_t  op,
+                                               const sparse_matrix_t     A,
+                                               const struct matrix_descr descr,
+                                               const double              *diag,
+                                               const double              *approx_diag_inverse,
+                                               double                    *x,
+                                               const double              *rhs);
+
+    sparse_status_t mkl_sparse_c_lu_smoother ( const sparse_operation_t  op,
+                                               const sparse_matrix_t     A,
+                                               const struct matrix_descr descr,
+                                               const MKL_Complex8        *diag,
+                                               const MKL_Complex8        *approx_diag_inverse,
+                                               MKL_Complex8              *x,
+                                               const MKL_Complex8        *rhs);
+
+    sparse_status_t mkl_sparse_z_lu_smoother ( const sparse_operation_t  op,
+                                               const sparse_matrix_t     A,
+                                               const struct matrix_descr descr,
+                                               const MKL_Complex16       *diag,
+                                               const MKL_Complex16       *approx_diag_inverse,
+                                               MKL_Complex16             *x,
+                                               const MKL_Complex16       *rhs);
 
     /* Level 3 */
 

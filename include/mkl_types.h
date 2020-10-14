@@ -1,5 +1,5 @@
 /*******************************************************************************
-* Copyright 1999-2019 Intel Corporation.
+* Copyright 1999-2020 Intel Corporation.
 *
 * This software and the related documents are Intel copyrighted  materials,  and
 * your use of  them is  governed by the  express license  under which  they were
@@ -97,28 +97,33 @@ struct {
 #ifndef MKL_INT16
     #define MKL_INT16 short
 #endif
+#ifndef MKL_BF16
+    #define MKL_BF16 unsigned short
+#endif
 #ifndef MKL_INT32
     #define MKL_INT32 int
 #endif
 
-/* Intel(R) MKL threading stuff. Intel(R) MKL Domain names */
+/* Intel(R) MKL domain names */
 #define MKL_DOMAIN_ALL      0
 #define MKL_DOMAIN_BLAS     1
 #define MKL_DOMAIN_FFT      2
 #define MKL_DOMAIN_VML      3
 #define MKL_DOMAIN_PARDISO  4
+#define MKL_DOMAIN_LAPACK   5
 
-/* Intel(R) MKL CBWR stuff */
+/* Intel(R) MKL CBWR */
 
-/* options */
+/* mkl_cbwr_get options */
 #define MKL_CBWR_BRANCH 1
 #define MKL_CBWR_ALL   ~0
 
-/* common settings */
-#define MKL_CBWR_UNSET_ALL 0
-#define MKL_CBWR_OFF       0
+/* flag specific values */
+#define MKL_CBWR_STRICT    0x10000
 
 /* branch specific values */
+#define MKL_CBWR_UNSET_ALL      MKL_CBWR_OFF
+#define MKL_CBWR_OFF            0
 #define MKL_CBWR_BRANCH_OFF     1
 #define MKL_CBWR_AUTO           2
 #define MKL_CBWR_COMPATIBLE     3
@@ -141,7 +146,7 @@ struct {
 #define MKL_CBWR_ERR_UNKNOWN_BRANCH       -4
 #define MKL_CBWR_ERR_MODE_CHANGE_FAILURE  -8
 
-/* Obsolete */
+/* obsolete */
 #define MKL_CBWR_SSE3           5
 
 typedef enum {
@@ -176,8 +181,10 @@ typedef enum {
     MKL_COMPACT_AVX512 = 183
 } MKL_COMPACT_PACK;
 
-typedef void (*sgemm_jit_kernel_t)(void*, float*,float*,float*);
-typedef void (*dgemm_jit_kernel_t)(void*,double*,double*,double*);
+typedef void (*sgemm_jit_kernel_t)(void*, float*,         float*,         float*);
+typedef void (*dgemm_jit_kernel_t)(void*, double*,        double*,        double*);
+typedef void (*cgemm_jit_kernel_t)(void*, MKL_Complex8*,  MKL_Complex8*,  MKL_Complex8*);
+typedef void (*zgemm_jit_kernel_t)(void*, MKL_Complex16*, MKL_Complex16*, MKL_Complex16*);
 
 typedef enum {
     MKL_JIT_SUCCESS = 0,

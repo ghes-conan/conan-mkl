@@ -1,5 +1,5 @@
 /*******************************************************************************
-* Copyright 1999-2019 Intel Corporation.
+* Copyright 1999-2020 Intel Corporation.
 *
 * This software and the related documents are Intel copyrighted  materials,  and
 * your use of  them is  governed by the  express license  under which  they were
@@ -24,6 +24,13 @@
 
 #ifdef __cplusplus
 extern "C" {
+#if __cplusplus > 199711L
+#define NOTHROW noexcept
+#else
+#define NOTHROW throw()
+#endif
+#else
+#define NOTHROW
 #endif /* __cplusplus */
 
 /* LAPACK specific types */
@@ -1073,52 +1080,56 @@ void chetrf_aa_( const char* uplo, const MKL_INT* n, MKL_Complex8* a,
 
 void CHETRS_AA( const char* uplo, const MKL_INT* n, const MKL_INT* nrhs,
                 const MKL_Complex8* a, const MKL_INT* lda, const MKL_INT* ipiv,
-                MKL_Complex8* b, const MKL_INT* ldb, const MKL_Complex8* work,
+                MKL_Complex8* b, const MKL_INT* ldb, MKL_Complex8* work,
                 const MKL_INT* lwork, MKL_INT* info );
 void CHETRS_AA_( const char* uplo, const MKL_INT* n, const MKL_INT* nrhs,
                  const MKL_Complex8* a, const MKL_INT* lda,
                  const MKL_INT* ipiv, MKL_Complex8* b, const MKL_INT* ldb,
-                 const MKL_Complex8* work, const MKL_INT* lwork,
+                 MKL_Complex8* work, const MKL_INT* lwork,
                  MKL_INT* info );
 void chetrs_aa( const char* uplo, const MKL_INT* n, const MKL_INT* nrhs,
                 const MKL_Complex8* a, const MKL_INT* lda, const MKL_INT* ipiv,
-                MKL_Complex8* b, const MKL_INT* ldb, const MKL_Complex8* work,
+                MKL_Complex8* b, const MKL_INT* ldb, MKL_Complex8* work,
                 const MKL_INT* lwork, MKL_INT* info );
 void chetrs_aa_( const char* uplo, const MKL_INT* n, const MKL_INT* nrhs,
                  const MKL_Complex8* a, const MKL_INT* lda,
                  const MKL_INT* ipiv, MKL_Complex8* b, const MKL_INT* ldb,
-                 const MKL_Complex8* work, const MKL_INT* lwork,
+                 MKL_Complex8* work, const MKL_INT* lwork,
                  MKL_INT* info );
 
 void CLAHEF_AA( const char* uplo, const MKL_INT* j1, const MKL_INT* m,
                 const MKL_INT* nb, MKL_Complex8* a, const MKL_INT* lda,
                 MKL_INT* ipiv, MKL_Complex8* h, const MKL_INT* ldh,
-                MKL_Complex8* work );
+                MKL_Complex8* work, MKL_INT* info );
 void CLAHEF_AA_( const char* uplo, const MKL_INT* j1, const MKL_INT* m,
                  const MKL_INT* nb, MKL_Complex8* a, const MKL_INT* lda,
                  MKL_INT* ipiv, MKL_Complex8* h, const MKL_INT* ldh,
-                 MKL_Complex8* work );
+                 MKL_Complex8* work, MKL_INT* info );
 void clahef_aa( const char* uplo, const MKL_INT* j1, const MKL_INT* m,
                 const MKL_INT* nb, MKL_Complex8* a, const MKL_INT* lda,
                 MKL_INT* ipiv, MKL_Complex8* h, const MKL_INT* ldh,
-                MKL_Complex8* work );
+                MKL_Complex8* work, MKL_INT* info );
 void clahef_aa_( const char* uplo, const MKL_INT* j1, const MKL_INT* m,
                  const MKL_INT* nb, MKL_Complex8* a, const MKL_INT* lda,
                  MKL_INT* ipiv, MKL_Complex8* h, const MKL_INT* ldh,
-                 MKL_Complex8* work );
+                 MKL_Complex8* work, MKL_INT* info );
 
 void DLASYF_AA( const char* uplo, const MKL_INT* j1, const MKL_INT* m,
                 const MKL_INT* nb, double* a, const MKL_INT* lda,
-                MKL_INT* ipiv, double* h, const MKL_INT* ldh, double* work) ;
+                MKL_INT* ipiv, double* h, const MKL_INT* ldh, double* work,
+                MKL_INT* info );
 void DLASYF_AA_( const char* uplo, const MKL_INT* j1, const MKL_INT* m,
                  const MKL_INT* nb, double* a, const MKL_INT* lda,
-                 MKL_INT* ipiv, double* h, const MKL_INT* ldh, double* work) ;
+                 MKL_INT* ipiv, double* h, const MKL_INT* ldh, double* work,
+                 MKL_INT* info );
 void dlasyf_aa( const char* uplo, const MKL_INT* j1, const MKL_INT* m,
                 const MKL_INT* nb, double* a, const MKL_INT* lda,
-                MKL_INT* ipiv, double* h, const MKL_INT* ldh, double* work) ;
+                MKL_INT* ipiv, double* h, const MKL_INT* ldh, double* work,
+                MKL_INT* info );
 void dlasyf_aa_( const char* uplo, const MKL_INT* j1, const MKL_INT* m,
                  const MKL_INT* nb, double* a, const MKL_INT* lda,
-                 MKL_INT* ipiv, double* h, const MKL_INT* ldh, double* work) ;
+                 MKL_INT* ipiv, double* h, const MKL_INT* ldh, double* work,
+                 MKL_INT* info );
 
 void DSYSV_AA( const char* uplo, const MKL_INT* n, const MKL_INT* nrhs,
                double* a, const MKL_INT* lda, MKL_INT* ipiv, double* b,
@@ -1152,33 +1163,35 @@ void dsytrf_aa_( const char* uplo, const MKL_INT* n, double* a,
 
 void DSYTRS_AA( const char* uplo, const MKL_INT* n, const MKL_INT* nrhs,
                 const double* a, const MKL_INT* lda, const MKL_INT* ipiv,
-                double* b, const MKL_INT* ldb, const double* work,
+                double* b, const MKL_INT* ldb, double* work,
                 const MKL_INT* lwork, MKL_INT* info );
 void DSYTRS_AA_( const char* uplo, const MKL_INT* n, const MKL_INT* nrhs,
                  const double* a, const MKL_INT* lda, const MKL_INT* ipiv,
-                 double* b, const MKL_INT* ldb, const double* work,
+                 double* b, const MKL_INT* ldb, double* work,
                  const MKL_INT* lwork, MKL_INT* info );
 void dsytrs_aa( const char* uplo, const MKL_INT* n, const MKL_INT* nrhs,
                 const double* a, const MKL_INT* lda, const MKL_INT* ipiv,
-                double* b, const MKL_INT* ldb, const double* work,
+                double* b, const MKL_INT* ldb, double* work,
                 const MKL_INT* lwork, MKL_INT* info );
 void dsytrs_aa_( const char* uplo, const MKL_INT* n, const MKL_INT* nrhs,
                  const double* a, const MKL_INT* lda, const MKL_INT* ipiv,
-                 double* b, const MKL_INT* ldb, const double* work,
+                 double* b, const MKL_INT* ldb, double* work,
                  const MKL_INT* lwork, MKL_INT* info );
 
 void SLASYF_AA( const char* uplo, const MKL_INT* j1, const MKL_INT* m,
                 const MKL_INT* nb, float* a, const MKL_INT* lda, MKL_INT* ipiv,
-                float* h, const MKL_INT* ldh, float* work );
+                float* h, const MKL_INT* ldh, float* work, MKL_INT* info );
 void SLASYF_AA_( const char* uplo, const MKL_INT* j1, const MKL_INT* m,
                  const MKL_INT* nb, float* a, const MKL_INT* lda,
-                 MKL_INT* ipiv, float* h, const MKL_INT* ldh, float* work );
+                 MKL_INT* ipiv, float* h, const MKL_INT* ldh, float* work,
+                 MKL_INT* info );
 void slasyf_aa( const char* uplo, const MKL_INT* j1, const MKL_INT* m,
                 const MKL_INT* nb, float* a, const MKL_INT* lda, MKL_INT* ipiv,
-                float* h, const MKL_INT* ldh, float* work );
+                float* h, const MKL_INT* ldh, float* work, MKL_INT* info );
 void slasyf_aa_( const char* uplo, const MKL_INT* j1, const MKL_INT* m,
                  const MKL_INT* nb, float* a, const MKL_INT* lda,
-                 MKL_INT* ipiv, float* h, const MKL_INT* ldh, float* work );
+                 MKL_INT* ipiv, float* h, const MKL_INT* ldh, float* work,
+                 MKL_INT* info );
 
 void SSYSV_AA( const char* uplo, const MKL_INT* n, const MKL_INT* nrhs,
                float* a, const MKL_INT* lda, MKL_INT* ipiv, float* b,
@@ -1212,19 +1225,19 @@ void ssytrf_aa_( const char* uplo, const MKL_INT* n, float* a,
 
 void SSYTRS_AA( const char* uplo, const MKL_INT* n, const MKL_INT* nrhs,
                 const float* a, const MKL_INT* lda, const MKL_INT* ipiv,
-                float* b, const MKL_INT* ldb, const float* work,
+                float* b, const MKL_INT* ldb, float* work,
                 const MKL_INT* lwork, MKL_INT* info );
 void SSYTRS_AA_( const char* uplo, const MKL_INT* n, const MKL_INT* nrhs,
                  const float* a, const MKL_INT* lda, const MKL_INT* ipiv,
-                 float* b, const MKL_INT* ldb, const float* work,
+                 float* b, const MKL_INT* ldb, float* work,
                  const MKL_INT* lwork, MKL_INT* info );
 void ssytrs_aa( const char* uplo, const MKL_INT* n, const MKL_INT* nrhs,
                 const float* a, const MKL_INT* lda, const MKL_INT* ipiv,
-                float* b, const MKL_INT* ldb, const float* work,
+                float* b, const MKL_INT* ldb, float* work,
                 const MKL_INT* lwork, MKL_INT* info );
 void ssytrs_aa_( const char* uplo, const MKL_INT* n, const MKL_INT* nrhs,
                  const float* a, const MKL_INT* lda, const MKL_INT* ipiv,
-                 float* b, const MKL_INT* ldb, const float* work,
+                 float* b, const MKL_INT* ldb, float* work,
                  const MKL_INT* lwork, MKL_INT* info );
 
 void ZHESV_AA( const char* uplo, const MKL_INT* n, const MKL_INT* nrhs,
@@ -1260,40 +1273,40 @@ void zhetrf_aa_( const char* uplo, const MKL_INT* n, MKL_Complex16* a,
 void ZHETRS_AA( const char* uplo, const MKL_INT* n, const MKL_INT* nrhs,
                 const MKL_Complex16* a, const MKL_INT* lda,
                 const MKL_INT* ipiv, MKL_Complex16* b, const MKL_INT* ldb,
-                const MKL_Complex16* work, const MKL_INT* lwork,
+                MKL_Complex16* work, const MKL_INT* lwork,
                 MKL_INT* info );
 void ZHETRS_AA_( const char* uplo, const MKL_INT* n, const MKL_INT* nrhs,
                  const MKL_Complex16* a, const MKL_INT* lda,
                  const MKL_INT* ipiv, MKL_Complex16* b, const MKL_INT* ldb,
-                 const MKL_Complex16* work, const MKL_INT* lwork,
+                 MKL_Complex16* work, const MKL_INT* lwork,
                  MKL_INT* info );
 void zhetrs_aa( const char* uplo, const MKL_INT* n, const MKL_INT* nrhs,
                 const MKL_Complex16* a, const MKL_INT* lda,
                 const MKL_INT* ipiv, MKL_Complex16* b, const MKL_INT* ldb,
-                const MKL_Complex16* work, const MKL_INT* lwork,
+                MKL_Complex16* work, const MKL_INT* lwork,
                 MKL_INT* info );
 void zhetrs_aa_( const char* uplo, const MKL_INT* n, const MKL_INT* nrhs,
                  const MKL_Complex16* a, const MKL_INT* lda,
                  const MKL_INT* ipiv, MKL_Complex16* b, const MKL_INT* ldb,
-                 const MKL_Complex16* work, const MKL_INT* lwork,
+                 MKL_Complex16* work, const MKL_INT* lwork,
                  MKL_INT* info );
 
 void ZLAHEF_AA( const char* uplo, const MKL_INT* j1, const MKL_INT* m,
                 const MKL_INT* nb, MKL_Complex16* a, const MKL_INT* lda,
                 MKL_INT* ipiv, MKL_Complex16* h, const MKL_INT* ldh,
-                MKL_Complex16* work );
+                MKL_Complex16* work, MKL_INT* info );
 void ZLAHEF_AA_( const char* uplo, const MKL_INT* j1, const MKL_INT* m,
                  const MKL_INT* nb, MKL_Complex16* a, const MKL_INT* lda,
                  MKL_INT* ipiv, MKL_Complex16* h, const MKL_INT* ldh,
-                 MKL_Complex16* work );
+                 MKL_Complex16* work, MKL_INT* info );
 void zlahef_aa( const char* uplo, const MKL_INT* j1, const MKL_INT* m,
                 const MKL_INT* nb, MKL_Complex16* a, const MKL_INT* lda,
                 MKL_INT* ipiv, MKL_Complex16* h, const MKL_INT* ldh,
-                MKL_Complex16* work );
+                MKL_Complex16* work, MKL_INT* info );
 void zlahef_aa_( const char* uplo, const MKL_INT* j1, const MKL_INT* m,
                  const MKL_INT* nb, MKL_Complex16* a, const MKL_INT* lda,
                  MKL_INT* ipiv, MKL_Complex16* h, const MKL_INT* ldh,
-                 MKL_Complex16* work );
+                 MKL_Complex16* work, MKL_INT* info );
 
 void CGEMQR( const char* side, const char* trans, const MKL_INT* m,
              const MKL_INT* n, const MKL_INT* k, const MKL_Complex8* a,
@@ -1517,19 +1530,19 @@ void clarfy_( const char* uplo, const MKL_INT* n, const MKL_Complex8* v,
 void CLASYF_AA( const char* uplo, const MKL_INT* j1, const MKL_INT* m,
                 const MKL_INT* nb, MKL_Complex8* a, const MKL_INT* lda,
                 MKL_INT* ipiv, MKL_Complex8* h, const MKL_INT* ldh,
-                MKL_Complex8* work );
+                MKL_Complex8* work, MKL_INT* info );
 void CLASYF_AA_( const char* uplo, const MKL_INT* j1, const MKL_INT* m,
                  const MKL_INT* nb, MKL_Complex8* a, const MKL_INT* lda,
                  MKL_INT* ipiv, MKL_Complex8* h, const MKL_INT* ldh,
-                 MKL_Complex8* work );
+                 MKL_Complex8* work, MKL_INT* info );
 void clasyf_aa( const char* uplo, const MKL_INT* j1, const MKL_INT* m,
                 const MKL_INT* nb, MKL_Complex8* a, const MKL_INT* lda,
                 MKL_INT* ipiv, MKL_Complex8* h, const MKL_INT* ldh,
-                MKL_Complex8* work );
+                MKL_Complex8* work, MKL_INT* info );
 void clasyf_aa_( const char* uplo, const MKL_INT* j1, const MKL_INT* m,
                  const MKL_INT* nb, MKL_Complex8* a, const MKL_INT* lda,
                  MKL_INT* ipiv, MKL_Complex8* h, const MKL_INT* ldh,
-                 MKL_Complex8* work );
+                 MKL_Complex8* work, MKL_INT* info );
 
 void CLASYF_RK( const char* uplo, const MKL_INT* n, const MKL_INT* nb,
                 MKL_INT* kb, MKL_Complex8* a, const MKL_INT* lda,
@@ -1711,21 +1724,21 @@ void csytrs_3_( const char* uplo, const MKL_INT* n, const MKL_INT* nrhs,
 
 void CSYTRS_AA( const char* uplo, const MKL_INT* n, const MKL_INT* nrhs,
                 const MKL_Complex8* a, const MKL_INT* lda, const MKL_INT* ipiv,
-                MKL_Complex8* b, const MKL_INT* ldb, const MKL_Complex8* work,
+                MKL_Complex8* b, const MKL_INT* ldb, MKL_Complex8* work,
                 const MKL_INT* lwork, MKL_INT* info );
 void CSYTRS_AA_( const char* uplo, const MKL_INT* n, const MKL_INT* nrhs,
                  const MKL_Complex8* a, const MKL_INT* lda,
                  const MKL_INT* ipiv, MKL_Complex8* b, const MKL_INT* ldb,
-                 const MKL_Complex8* work, const MKL_INT* lwork,
+                 MKL_Complex8* work, const MKL_INT* lwork,
                  MKL_INT* info );
 void csytrs_aa( const char* uplo, const MKL_INT* n, const MKL_INT* nrhs,
                 const MKL_Complex8* a, const MKL_INT* lda, const MKL_INT* ipiv,
-                MKL_Complex8* b, const MKL_INT* ldb, const MKL_Complex8* work,
+                MKL_Complex8* b, const MKL_INT* ldb, MKL_Complex8* work,
                 const MKL_INT* lwork, MKL_INT* info );
 void csytrs_aa_( const char* uplo, const MKL_INT* n, const MKL_INT* nrhs,
                  const MKL_Complex8* a, const MKL_INT* lda,
                  const MKL_INT* ipiv, MKL_Complex8* b, const MKL_INT* ldb,
-                 const MKL_Complex8* work, const MKL_INT* lwork,
+                 MKL_Complex8* work, const MKL_INT* lwork,
                  MKL_INT* info );
 
 void DLARFY( const char* uplo, const MKL_INT* n, const double* v,
@@ -2164,19 +2177,19 @@ void zlarfy_( const char* uplo, const MKL_INT* n, const MKL_Complex16* v,
 void ZLASYF_AA( const char* uplo, const MKL_INT* j1, const MKL_INT* m,
                 const MKL_INT* nb, MKL_Complex16* a, const MKL_INT* lda,
                 MKL_INT* ipiv, MKL_Complex16* h, const MKL_INT* ldh,
-                MKL_Complex16* work );
+                MKL_Complex16* work, MKL_INT* info );
 void ZLASYF_AA_( const char* uplo, const MKL_INT* j1, const MKL_INT* m,
                  const MKL_INT* nb, MKL_Complex16* a, const MKL_INT* lda,
                  MKL_INT* ipiv, MKL_Complex16* h, const MKL_INT* ldh,
-                 MKL_Complex16* work );
+                 MKL_Complex16* work, MKL_INT* info );
 void zlasyf_aa( const char* uplo, const MKL_INT* j1, const MKL_INT* m,
                 const MKL_INT* nb, MKL_Complex16* a, const MKL_INT* lda,
                 MKL_INT* ipiv, MKL_Complex16* h, const MKL_INT* ldh,
-                MKL_Complex16* work );
+                MKL_Complex16* work, MKL_INT* info );
 void zlasyf_aa_( const char* uplo, const MKL_INT* j1, const MKL_INT* m,
                  const MKL_INT* nb, MKL_Complex16* a, const MKL_INT* lda,
                  MKL_INT* ipiv, MKL_Complex16* h, const MKL_INT* ldh,
-                 MKL_Complex16* work );
+                 MKL_Complex16* work, MKL_INT* info );
 
 void ZLASYF_RK( const char* uplo, const MKL_INT* n, const MKL_INT* nb,
                 MKL_INT* kb, MKL_Complex16* a, const MKL_INT* lda,
@@ -2363,22 +2376,22 @@ void zsytrs_3_( const char* uplo, const MKL_INT* n, const MKL_INT* nrhs,
 void ZSYTRS_AA( const char* uplo, const MKL_INT* n, const MKL_INT* nrhs,
                 const MKL_Complex16* a, const MKL_INT* lda,
                 const MKL_INT* ipiv, MKL_Complex16* b, const MKL_INT* ldb,
-                const MKL_Complex16* work, const MKL_INT* lwork,
+                MKL_Complex16* work, const MKL_INT* lwork,
                 MKL_INT* info );
 void ZSYTRS_AA_( const char* uplo, const MKL_INT* n, const MKL_INT* nrhs,
                  const MKL_Complex16* a, const MKL_INT* lda,
                  const MKL_INT* ipiv, MKL_Complex16* b, const MKL_INT* ldb,
-                 const MKL_Complex16* work, const MKL_INT* lwork,
+                 MKL_Complex16* work, const MKL_INT* lwork,
                  MKL_INT* info );
 void zsytrs_aa( const char* uplo, const MKL_INT* n, const MKL_INT* nrhs,
                 const MKL_Complex16* a, const MKL_INT* lda,
                 const MKL_INT* ipiv, MKL_Complex16* b, const MKL_INT* ldb,
-                const MKL_Complex16* work, const MKL_INT* lwork,
+                MKL_Complex16* work, const MKL_INT* lwork,
                 MKL_INT* info );
 void zsytrs_aa_( const char* uplo, const MKL_INT* n, const MKL_INT* nrhs,
                  const MKL_Complex16* a, const MKL_INT* lda,
                  const MKL_INT* ipiv, MKL_Complex16* b, const MKL_INT* ldb,
-                 const MKL_Complex16* work, const MKL_INT* lwork,
+                 MKL_Complex16* work, const MKL_INT* lwork,
                  MKL_INT* info );
 
 void CHB2ST_KERNELS( const char* uplo, const MKL_INT* wantz,
@@ -2386,27 +2399,27 @@ void CHB2ST_KERNELS( const char* uplo, const MKL_INT* wantz,
                      const MKL_INT* ed, const MKL_INT* sweep, const MKL_INT* n,
                      const MKL_INT* nb, const MKL_INT* ib, MKL_Complex8* a,
                      const MKL_INT* lda, MKL_Complex8* v, MKL_Complex8* tau,
-                     const MKL_INT* ldvt, const MKL_Complex8* work );
+                     const MKL_INT* ldvt, MKL_Complex8* work );
 void CHB2ST_KERNELS_( const char* uplo, const MKL_INT* wantz,
                       const MKL_INT* ttype, const MKL_INT* st,
                       const MKL_INT* ed, const MKL_INT* sweep,
                       const MKL_INT* n, const MKL_INT* nb, const MKL_INT* ib,
                       MKL_Complex8* a, const MKL_INT* lda, MKL_Complex8* v,
                       MKL_Complex8* tau, const MKL_INT* ldvt,
-                      const MKL_Complex8* work );
+                      MKL_Complex8* work );
 void chb2st_kernels( const char* uplo, const MKL_INT* wantz,
                      const MKL_INT* ttype, const MKL_INT* st,
                      const MKL_INT* ed, const MKL_INT* sweep, const MKL_INT* n,
                      const MKL_INT* nb, const MKL_INT* ib, MKL_Complex8* a,
                      const MKL_INT* lda, MKL_Complex8* v, MKL_Complex8* tau,
-                     const MKL_INT* ldvt, const MKL_Complex8* work );
+                     const MKL_INT* ldvt, MKL_Complex8* work );
 void chb2st_kernels_( const char* uplo, const MKL_INT* wantz,
                       const MKL_INT* ttype, const MKL_INT* st,
                       const MKL_INT* ed, const MKL_INT* sweep,
                       const MKL_INT* n, const MKL_INT* nb, const MKL_INT* ib,
                       MKL_Complex8* a, const MKL_INT* lda, MKL_Complex8* v,
                       MKL_Complex8* tau, const MKL_INT* ldvt,
-                      const MKL_Complex8* work );
+                      MKL_Complex8* work );
 
 void CHBEV_2STAGE( const char* jobz, const char* uplo, const MKL_INT* n,
                    const MKL_INT* kd, MKL_Complex8* ab, const MKL_INT* ldab,
@@ -2672,25 +2685,25 @@ void DSB2ST_KERNELS( const char* uplo, const MKL_INT* wantz,
                      const MKL_INT* ed, const MKL_INT* sweep, const MKL_INT* n,
                      const MKL_INT* nb, const MKL_INT* ib, double* a,
                      const MKL_INT* lda, double* v, double* tau,
-                     const MKL_INT* ldvt, const double* work );
+                     const MKL_INT* ldvt, double* work );
 void DSB2ST_KERNELS_( const char* uplo, const MKL_INT* wantz,
                       const MKL_INT* ttype, const MKL_INT* st,
                       const MKL_INT* ed, const MKL_INT* sweep,
                       const MKL_INT* n, const MKL_INT* nb, const MKL_INT* ib,
                       double* a, const MKL_INT* lda, double* v, double* tau,
-                      const MKL_INT* ldvt, const double* work );
+                      const MKL_INT* ldvt, double* work );
 void dsb2st_kernels( const char* uplo, const MKL_INT* wantz,
                      const MKL_INT* ttype, const MKL_INT* st,
                      const MKL_INT* ed, const MKL_INT* sweep, const MKL_INT* n,
                      const MKL_INT* nb, const MKL_INT* ib, double* a,
                      const MKL_INT* lda, double* v, double* tau,
-                     const MKL_INT* ldvt, const double* work );
+                     const MKL_INT* ldvt, double* work );
 void dsb2st_kernels_( const char* uplo, const MKL_INT* wantz,
                       const MKL_INT* ttype, const MKL_INT* st,
                       const MKL_INT* ed, const MKL_INT* sweep,
                       const MKL_INT* n, const MKL_INT* nb, const MKL_INT* ib,
                       double* a, const MKL_INT* lda, double* v, double* tau,
-                      const MKL_INT* ldvt, const double* work );
+                      const MKL_INT* ldvt, double* work );
 
 void DSBEV_2STAGE( const char* jobz, const char* uplo, const MKL_INT* n,
                    const MKL_INT* kd, double* ab, const MKL_INT* ldab,
@@ -2941,25 +2954,25 @@ void SSB2ST_KERNELS( const char* uplo, const MKL_INT* wantz,
                      const MKL_INT* ed, const MKL_INT* sweep, const MKL_INT* n,
                      const MKL_INT* nb, const MKL_INT* ib, float* a,
                      const MKL_INT* lda, float* v, float* tau,
-                     const MKL_INT* ldvt, const float* work );
+                     const MKL_INT* ldvt, float* work );
 void SSB2ST_KERNELS_( const char* uplo, const MKL_INT* wantz,
                       const MKL_INT* ttype, const MKL_INT* st,
                       const MKL_INT* ed, const MKL_INT* sweep,
                       const MKL_INT* n, const MKL_INT* nb, const MKL_INT* ib,
                       float* a, const MKL_INT* lda, float* v, float* tau,
-                      const MKL_INT* ldvt, const float* work );
+                      const MKL_INT* ldvt, float* work );
 void ssb2st_kernels( const char* uplo, const MKL_INT* wantz,
                      const MKL_INT* ttype, const MKL_INT* st,
                      const MKL_INT* ed, const MKL_INT* sweep, const MKL_INT* n,
                      const MKL_INT* nb, const MKL_INT* ib, float* a,
                      const MKL_INT* lda, float* v, float* tau,
-                     const MKL_INT* ldvt, const float* work );
+                     const MKL_INT* ldvt, float* work );
 void ssb2st_kernels_( const char* uplo, const MKL_INT* wantz,
                       const MKL_INT* ttype, const MKL_INT* st,
                       const MKL_INT* ed, const MKL_INT* sweep,
                       const MKL_INT* n, const MKL_INT* nb, const MKL_INT* ib,
                       float* a, const MKL_INT* lda, float* v, float* tau,
-                      const MKL_INT* ldvt, const float* work );
+                      const MKL_INT* ldvt, float* work );
 
 void SSBEV_2STAGE( const char* jobz, const char* uplo, const MKL_INT* n,
                    const MKL_INT* kd, float* ab, const MKL_INT* ldab, float* w,
@@ -3197,27 +3210,27 @@ void ZHB2ST_KERNELS( const char* uplo, const MKL_INT* wantz,
                      const MKL_INT* ed, const MKL_INT* sweep, const MKL_INT* n,
                      const MKL_INT* nb, const MKL_INT* ib, MKL_Complex16* a,
                      const MKL_INT* lda, MKL_Complex16* v, MKL_Complex16* tau,
-                     const MKL_INT* ldvt, const MKL_Complex16* work );
+                     const MKL_INT* ldvt, MKL_Complex16* work );
 void ZHB2ST_KERNELS_( const char* uplo, const MKL_INT* wantz,
                       const MKL_INT* ttype, const MKL_INT* st,
                       const MKL_INT* ed, const MKL_INT* sweep,
                       const MKL_INT* n, const MKL_INT* nb, const MKL_INT* ib,
                       MKL_Complex16* a, const MKL_INT* lda, MKL_Complex16* v,
                       MKL_Complex16* tau, const MKL_INT* ldvt,
-                      const MKL_Complex16* work );
+                      MKL_Complex16* work );
 void zhb2st_kernels( const char* uplo, const MKL_INT* wantz,
                      const MKL_INT* ttype, const MKL_INT* st,
                      const MKL_INT* ed, const MKL_INT* sweep, const MKL_INT* n,
                      const MKL_INT* nb, const MKL_INT* ib, MKL_Complex16* a,
                      const MKL_INT* lda, MKL_Complex16* v, MKL_Complex16* tau,
-                     const MKL_INT* ldvt, const MKL_Complex16* work );
+                     const MKL_INT* ldvt, MKL_Complex16* work );
 void zhb2st_kernels_( const char* uplo, const MKL_INT* wantz,
                       const MKL_INT* ttype, const MKL_INT* st,
                       const MKL_INT* ed, const MKL_INT* sweep,
                       const MKL_INT* n, const MKL_INT* nb, const MKL_INT* ib,
                       MKL_Complex16* a, const MKL_INT* lda, MKL_Complex16* v,
                       MKL_Complex16* tau, const MKL_INT* ldvt,
-                      const MKL_Complex16* work );
+                      MKL_Complex16* work );
 
 void ZHBEV_2STAGE( const char* jobz, const char* uplo, const MKL_INT* n,
                    const MKL_INT* kd, MKL_Complex16* ab, const MKL_INT* ldab,
@@ -7260,65 +7273,65 @@ void dsytri2_( const char* uplo, const MKL_INT* n, double* a,
 
 void CSYTRI2X( const char* uplo, const MKL_INT* n, MKL_Complex8* a,
               const MKL_INT* lda, const MKL_INT* ipiv, MKL_Complex8* work,
-              MKL_INT* nb, MKL_INT* info );
+              const MKL_INT* nb, MKL_INT* info );
 void CSYTRI2X_( const char* uplo, const MKL_INT* n, MKL_Complex8* a,
                const MKL_INT* lda, const MKL_INT* ipiv, MKL_Complex8* work,
-               MKL_INT* nb, MKL_INT* info );
+               const MKL_INT* nb, MKL_INT* info );
 void csytri2x( const char* uplo, const MKL_INT* n, MKL_Complex8* a,
               const MKL_INT* lda, const MKL_INT* ipiv, MKL_Complex8* work,
-              MKL_INT* nb, MKL_INT* info );
+              const MKL_INT* nb, MKL_INT* info );
 void csytri2x_( const char* uplo, const MKL_INT* n, MKL_Complex8* a,
                const MKL_INT* lda, const MKL_INT* ipiv, MKL_Complex8* work,
-               MKL_INT* nb, MKL_INT* info );
+               const MKL_INT* nb, MKL_INT* info );
 
 void ZSYTRI2X( const char* uplo, const MKL_INT* n, MKL_Complex16* a,
               const MKL_INT* lda, const MKL_INT* ipiv, MKL_Complex16* work,
-              MKL_INT* nb, MKL_INT* info );
+              const MKL_INT* nb, MKL_INT* info );
 void ZSYTRI2X_( const char* uplo, const MKL_INT* n, MKL_Complex16* a,
                const MKL_INT* lda, const MKL_INT* ipiv, MKL_Complex16* work,
-               MKL_INT* nb, MKL_INT* info );
+               const MKL_INT* nb, MKL_INT* info );
 void zsytri2x( const char* uplo, const MKL_INT* n, MKL_Complex16* a,
               const MKL_INT* lda, const MKL_INT* ipiv, MKL_Complex16* work,
-              MKL_INT* nb, MKL_INT* info );
+              const MKL_INT* nb, MKL_INT* info );
 void zsytri2x_( const char* uplo, const MKL_INT* n, MKL_Complex16* a,
                const MKL_INT* lda, const MKL_INT* ipiv, MKL_Complex16* work,
-               MKL_INT* nb, MKL_INT* info );
+               const MKL_INT* nb, MKL_INT* info );
 
 void SSYTRI2X( const char* uplo, const MKL_INT* n, float* a,
               const MKL_INT* lda, const MKL_INT* ipiv, float* work,
-              MKL_INT* nb, MKL_INT* info );
+              const MKL_INT* nb, MKL_INT* info );
 void SSYTRI2X_( const char* uplo, const MKL_INT* n, float* a,
                const MKL_INT* lda, const MKL_INT* ipiv, float* work,
-               MKL_INT* nb, MKL_INT* info );
+               const MKL_INT* nb, MKL_INT* info );
 void ssytri2x( const char* uplo, const MKL_INT* n, float* a,
               const MKL_INT* lda, const MKL_INT* ipiv, float* work,
-              MKL_INT* nb, MKL_INT* info );
+              const MKL_INT* nb, MKL_INT* info );
 void ssytri2x_( const char* uplo, const MKL_INT* n, float* a,
                const MKL_INT* lda, const MKL_INT* ipiv, float* work,
-               MKL_INT* nb, MKL_INT* info );
+               const MKL_INT* nb, MKL_INT* info );
 
 void DSYTRI2X( const char* uplo, const MKL_INT* n, double* a,
               const MKL_INT* lda, const MKL_INT* ipiv, double* work,
-              MKL_INT* nb, MKL_INT* info );
+              const MKL_INT* nb, MKL_INT* info );
 void DSYTRI2X_( const char* uplo, const MKL_INT* n, double* a,
                const MKL_INT* lda, const MKL_INT* ipiv, double* work,
-               MKL_INT* nb, MKL_INT* info );
+               const MKL_INT* nb, MKL_INT* info );
 void dsytri2x( const char* uplo, const MKL_INT* n, double* a,
               const MKL_INT* lda, const MKL_INT* ipiv, double* work,
-              MKL_INT* nb, MKL_INT* info );
+              const MKL_INT* nb, MKL_INT* info );
 void dsytri2x_( const char* uplo, const MKL_INT* n, double* a,
                const MKL_INT* lda, const MKL_INT* ipiv, double* work,
-               MKL_INT* nb, MKL_INT* info );
+               const MKL_INT* nb, MKL_INT* info );
 
-void SLARTGP( float* f, float* g, float* cs, float* sn, float* r );
-void SLARTGP_( float* f, float* g, float* cs, float* sn, float* r );
-void slartgp( float* f, float* g, float* cs, float* sn, float* r );
-void slartgp_( float* f, float* g, float* cs, float* sn, float* r );
+void SLARTGP( const float* f, const float* g, float* cs, float* sn, float* r );
+void SLARTGP_( const float* f, const float* g, float* cs, float* sn, float* r );
+void slartgp( const float* f, const float* g, float* cs, float* sn, float* r );
+void slartgp_( const float* f, const float* g, float* cs, float* sn, float* r );
 
-void DLARTGP( double* f, double* g, double* cs, double* sn, double* r );
-void DLARTGP_( double* f, double* g, double* cs, double* sn, double* r );
-void dlartgp( double* f, double* g, double* cs, double* sn, double* r );
-void dlartgp_( double* f, double* g, double* cs, double* sn, double* r );
+void DLARTGP( const double* f, const double* g, double* cs, double* sn, double* r );
+void DLARTGP_( const double* f, const double* g, double* cs, double* sn, double* r );
+void dlartgp( const double* f, const double* g, double* cs, double* sn, double* r );
+void dlartgp_( const double* f, const double* g, double* cs, double* sn, double* r );
 
 void SLARTGS( const float* x, const float* y, const float* sigma, float* cs, float* sn );
 void SLARTGS_( const float* x, const float* y, const float* sigma, float* cs, float* sn );
@@ -7331,85 +7344,85 @@ void dlartgs( const double* x, const double* y, const double* sigma, double* cs,
 void dlartgs_( const double* x, const double* y, const double* sigma, double* cs, double* sn );
 
 void CSYTRS2( const char* uplo, const MKL_INT* n, const MKL_INT* nrhs,
-             const MKL_Complex8* a, const MKL_INT* lda, const MKL_INT* ipiv,
+              MKL_Complex8* a, const MKL_INT* lda, const MKL_INT* ipiv,
              MKL_Complex8* b, const MKL_INT* ldb, MKL_Complex8* work, MKL_INT* info );
 void CSYTRS2_( const char* uplo, const MKL_INT* n, const MKL_INT* nrhs,
-              const MKL_Complex8* a, const MKL_INT* lda, const MKL_INT* ipiv,
+               MKL_Complex8* a, const MKL_INT* lda, const MKL_INT* ipiv,
              MKL_Complex8* b, const MKL_INT* ldb, MKL_Complex8* work, MKL_INT* info );
 void csytrs2( const char* uplo, const MKL_INT* n, const MKL_INT* nrhs,
-              const MKL_Complex8* a, const MKL_INT* lda, const MKL_INT* ipiv,
+               MKL_Complex8* a, const MKL_INT* lda, const MKL_INT* ipiv,
              MKL_Complex8* b, const MKL_INT* ldb, MKL_Complex8* work, MKL_INT* info );
 void csytrs2_( const char* uplo, const MKL_INT* n, const MKL_INT* nrhs,
-              const MKL_Complex8* a, const MKL_INT* lda, const MKL_INT* ipiv,
+               MKL_Complex8* a, const MKL_INT* lda, const MKL_INT* ipiv,
              MKL_Complex8* b, const MKL_INT* ldb, MKL_Complex8* work, MKL_INT* info );
 
 void ZSYTRS2( const char* uplo, const MKL_INT* n, const MKL_INT* nrhs,
-             const MKL_Complex16* a, const MKL_INT* lda, const MKL_INT* ipiv,
+              MKL_Complex16* a, const MKL_INT* lda, const MKL_INT* ipiv,
              MKL_Complex16* b, const MKL_INT* ldb, MKL_Complex16* work, MKL_INT* info );
 void ZSYTRS2_( const char* uplo, const MKL_INT* n, const MKL_INT* nrhs,
-              const MKL_Complex16* a, const MKL_INT* lda, const MKL_INT* ipiv,
+               MKL_Complex16* a, const MKL_INT* lda, const MKL_INT* ipiv,
              MKL_Complex16* b, const MKL_INT* ldb, MKL_Complex16* work, MKL_INT* info );
 void zsytrs2( const char* uplo, const MKL_INT* n, const MKL_INT* nrhs,
-              const MKL_Complex16* a, const MKL_INT* lda, const MKL_INT* ipiv,
+               MKL_Complex16* a, const MKL_INT* lda, const MKL_INT* ipiv,
              MKL_Complex16* b, const MKL_INT* ldb, MKL_Complex16* work, MKL_INT* info );
 void zsytrs2_( const char* uplo, const MKL_INT* n, const MKL_INT* nrhs,
-              const MKL_Complex16* a, const MKL_INT* lda, const MKL_INT* ipiv,
+               MKL_Complex16* a, const MKL_INT* lda, const MKL_INT* ipiv,
              MKL_Complex16* b, const MKL_INT* ldb, MKL_Complex16* work, MKL_INT* info );
 
 void SSYTRS2( const char* uplo, const MKL_INT* n, const MKL_INT* nrhs,
-             const float* a, const MKL_INT* lda, const MKL_INT* ipiv,
+              float* a, const MKL_INT* lda, const MKL_INT* ipiv,
              float* b, const MKL_INT* ldb, float* work, MKL_INT* info );
 void SSYTRS2_( const char* uplo, const MKL_INT* n, const MKL_INT* nrhs,
-              const float* a, const MKL_INT* lda, const MKL_INT* ipiv,
+               float* a, const MKL_INT* lda, const MKL_INT* ipiv,
              float* b, const MKL_INT* ldb, float* work, MKL_INT* info );
 void ssytrs2( const char* uplo, const MKL_INT* n, const MKL_INT* nrhs,
-              const float* a, const MKL_INT* lda, const MKL_INT* ipiv,
+               float* a, const MKL_INT* lda, const MKL_INT* ipiv,
              float* b, const MKL_INT* ldb, float* work, MKL_INT* info );
 void ssytrs2_( const char* uplo, const MKL_INT* n, const MKL_INT* nrhs,
-              const float* a, const MKL_INT* lda, const MKL_INT* ipiv,
+               float* a, const MKL_INT* lda, const MKL_INT* ipiv,
              float* b, const MKL_INT* ldb, float* work, MKL_INT* info );
 
 void DSYTRS2( const char* uplo, const MKL_INT* n, const MKL_INT* nrhs,
-             const double* a, const MKL_INT* lda, const MKL_INT* ipiv,
+              double* a, const MKL_INT* lda, const MKL_INT* ipiv,
              double* b, const MKL_INT* ldb, double* work, MKL_INT* info );
 void DSYTRS2_( const char* uplo, const MKL_INT* n, const MKL_INT* nrhs,
-              const double* a, const MKL_INT* lda, const MKL_INT* ipiv,
+               double* a, const MKL_INT* lda, const MKL_INT* ipiv,
              double* b, const MKL_INT* ldb, double* work, MKL_INT* info );
 void dsytrs2( const char* uplo, const MKL_INT* n, const MKL_INT* nrhs,
-              const double* a, const MKL_INT* lda, const MKL_INT* ipiv,
+               double* a, const MKL_INT* lda, const MKL_INT* ipiv,
              double* b, const MKL_INT* ldb, double* work, MKL_INT* info );
 void dsytrs2_( const char* uplo, const MKL_INT* n, const MKL_INT* nrhs,
-              const double* a, const MKL_INT* lda, const MKL_INT* ipiv,
+               double* a, const MKL_INT* lda, const MKL_INT* ipiv,
              double* b, const MKL_INT* ldb, double* work, MKL_INT* info );
 
 void CHETRS2( const char* uplo, const MKL_INT* n, const MKL_INT* nrhs,
-              const MKL_Complex8* a, const MKL_INT* lda, const MKL_INT* ipiv,
+              MKL_Complex8* a, const MKL_INT* lda, const MKL_INT* ipiv,
               MKL_Complex8* b, const MKL_INT* ldb, MKL_Complex8* work,
               MKL_INT* info );
 void CHETRS2_( const char* uplo, const MKL_INT* n, const MKL_INT* nrhs,
-               const MKL_Complex8* a, const MKL_INT* lda, const MKL_INT* ipiv,
+               MKL_Complex8* a, const MKL_INT* lda, const MKL_INT* ipiv,
                MKL_Complex8* b, const MKL_INT* ldb, MKL_Complex8* work,
                MKL_INT* info );
 void chetrs2( const char* uplo, const MKL_INT* n, const MKL_INT* nrhs,
-               const MKL_Complex8* a, const MKL_INT* lda, const MKL_INT* ipiv,
+               MKL_Complex8* a, const MKL_INT* lda, const MKL_INT* ipiv,
                MKL_Complex8* b, const MKL_INT* ldb, MKL_Complex8* work,
                MKL_INT* info );
 void chetrs2_( const char* uplo, const MKL_INT* n, const MKL_INT* nrhs,
-               const MKL_Complex8* a, const MKL_INT* lda, const MKL_INT* ipiv,
+               MKL_Complex8* a, const MKL_INT* lda, const MKL_INT* ipiv,
                MKL_Complex8* b, const MKL_INT* ldb, MKL_Complex8* work,
                MKL_INT* info );
 
 void ZHETRS2( const char* uplo, const MKL_INT* n, const MKL_INT* nrhs,
-             const MKL_Complex16* a, const MKL_INT* lda, const MKL_INT* ipiv,
+             MKL_Complex16* a, const MKL_INT* lda, const MKL_INT* ipiv,
              MKL_Complex16* b, const MKL_INT* ldb, MKL_Complex16* work, MKL_INT* info );
 void ZHETRS2_( const char* uplo, const MKL_INT* n, const MKL_INT* nrhs,
-              const MKL_Complex16* a, const MKL_INT* lda, const MKL_INT* ipiv,
+             MKL_Complex16* a, const MKL_INT* lda, const MKL_INT* ipiv,
              MKL_Complex16* b, const MKL_INT* ldb, MKL_Complex16* work, MKL_INT* info );
 void zhetrs2( const char* uplo, const MKL_INT* n, const MKL_INT* nrhs,
-             const MKL_Complex16* a, const MKL_INT* lda, const MKL_INT* ipiv,
+             MKL_Complex16* a, const MKL_INT* lda, const MKL_INT* ipiv,
              MKL_Complex16* b, const MKL_INT* ldb, MKL_Complex16* work, MKL_INT* info );
 void zhetrs2_( const char* uplo, const MKL_INT* n, const MKL_INT* nrhs,
-              const MKL_Complex16* a, const MKL_INT* lda, const MKL_INT* ipiv,
+             MKL_Complex16* a, const MKL_INT* lda, const MKL_INT* ipiv,
              MKL_Complex16* b, const MKL_INT* ldb, MKL_Complex16* work, MKL_INT* info );
 
 /* LAPACK 3.2 routines */
@@ -7544,7 +7557,7 @@ void CGBRFSX( const char* trans, const char* equed, const MKL_INT* n,
               const MKL_INT* kl, const MKL_INT* ku, const MKL_INT* nrhs,
               const MKL_Complex8* ab, const MKL_INT* ldab,
               const MKL_Complex8* afb, const MKL_INT* ldafb,
-              const MKL_INT* ipiv, const float* r, const float* c,
+              const MKL_INT* ipiv, float* r, float* c,
               const MKL_Complex8* b, const MKL_INT* ldb, MKL_Complex8* x,
               const MKL_INT* ldx, float* rcond, float* berr,
               const MKL_INT* n_err_bnds, float* err_bnds_norm,
@@ -7554,7 +7567,7 @@ void CGBRFSX_( const char* trans, const char* equed, const MKL_INT* n,
                const MKL_INT* kl, const MKL_INT* ku, const MKL_INT* nrhs,
                const MKL_Complex8* ab, const MKL_INT* ldab,
                const MKL_Complex8* afb, const MKL_INT* ldafb,
-               const MKL_INT* ipiv, const float* r, const float* c,
+               const MKL_INT* ipiv, float* r, float* c,
                const MKL_Complex8* b, const MKL_INT* ldb, MKL_Complex8* x,
                const MKL_INT* ldx, float* rcond, float* berr,
                const MKL_INT* n_err_bnds, float* err_bnds_norm,
@@ -7564,7 +7577,7 @@ void cgbrfsx( const char* trans, const char* equed, const MKL_INT* n,
               const MKL_INT* kl, const MKL_INT* ku, const MKL_INT* nrhs,
               const MKL_Complex8* ab, const MKL_INT* ldab,
               const MKL_Complex8* afb, const MKL_INT* ldafb,
-              const MKL_INT* ipiv, const float* r, const float* c,
+              const MKL_INT* ipiv, float* r, float* c,
               const MKL_Complex8* b, const MKL_INT* ldb, MKL_Complex8* x,
               const MKL_INT* ldx, float* rcond, float* berr,
               const MKL_INT* n_err_bnds, float* err_bnds_norm,
@@ -7574,7 +7587,7 @@ void cgbrfsx_( const char* trans, const char* equed, const MKL_INT* n,
                const MKL_INT* kl, const MKL_INT* ku, const MKL_INT* nrhs,
                const MKL_Complex8* ab, const MKL_INT* ldab,
                const MKL_Complex8* afb, const MKL_INT* ldafb,
-               const MKL_INT* ipiv, const float* r, const float* c,
+               const MKL_INT* ipiv, float* r, float* c,
                const MKL_Complex8* b, const MKL_INT* ldb, MKL_Complex8* x,
                const MKL_INT* ldx, float* rcond, float* berr,
                const MKL_INT* n_err_bnds, float* err_bnds_norm,
@@ -8193,16 +8206,16 @@ void cgeqr2p_( const MKL_INT* m, const MKL_INT* n, MKL_Complex8* a,
 
 void CGEQRF( const MKL_INT* m, const MKL_INT* n, MKL_Complex8* a,
              const MKL_INT* lda, MKL_Complex8* tau, MKL_Complex8* work,
-             const MKL_INT* lwork, MKL_INT* info );
+             const MKL_INT* lwork, MKL_INT* info ) NOTHROW;
 void CGEQRF_( const MKL_INT* m, const MKL_INT* n, MKL_Complex8* a,
               const MKL_INT* lda, MKL_Complex8* tau, MKL_Complex8* work,
-              const MKL_INT* lwork, MKL_INT* info );
+              const MKL_INT* lwork, MKL_INT* info ) NOTHROW;
 void cgeqrf( const MKL_INT* m, const MKL_INT* n, MKL_Complex8* a,
              const MKL_INT* lda, MKL_Complex8* tau, MKL_Complex8* work,
-             const MKL_INT* lwork, MKL_INT* info );
+             const MKL_INT* lwork, MKL_INT* info ) NOTHROW;
 void cgeqrf_( const MKL_INT* m, const MKL_INT* n, MKL_Complex8* a,
               const MKL_INT* lda, MKL_Complex8* tau, MKL_Complex8* work,
-              const MKL_INT* lwork, MKL_INT* info );
+              const MKL_INT* lwork, MKL_INT* info ) NOTHROW;
 
 void CGEQRFP( const MKL_INT* m, const MKL_INT* n, MKL_Complex8* a,
               const MKL_INT* lda, MKL_Complex8* tau, MKL_Complex8* work,
@@ -8456,13 +8469,13 @@ void cgetf2_( const MKL_INT* m, const MKL_INT* n, MKL_Complex8* a,
               const MKL_INT* lda, MKL_INT* ipiv, MKL_INT* info );
 
 void CGETRF( const MKL_INT* m, const MKL_INT* n, MKL_Complex8* a,
-             const MKL_INT* lda, MKL_INT* ipiv, MKL_INT* info );
+             const MKL_INT* lda, MKL_INT* ipiv, MKL_INT* info ) NOTHROW;
 void CGETRF_( const MKL_INT* m, const MKL_INT* n, MKL_Complex8* a,
-              const MKL_INT* lda, MKL_INT* ipiv, MKL_INT* info );
+              const MKL_INT* lda, MKL_INT* ipiv, MKL_INT* info ) NOTHROW;
 void cgetrf( const MKL_INT* m, const MKL_INT* n, MKL_Complex8* a,
-             const MKL_INT* lda, MKL_INT* ipiv, MKL_INT* info );
+             const MKL_INT* lda, MKL_INT* ipiv, MKL_INT* info ) NOTHROW;
 void cgetrf_( const MKL_INT* m, const MKL_INT* n, MKL_Complex8* a,
-              const MKL_INT* lda, MKL_INT* ipiv, MKL_INT* info );
+              const MKL_INT* lda, MKL_INT* ipiv, MKL_INT* info ) NOTHROW;
 
 void MKL_CGETRFNPI( const MKL_INT* m, const MKL_INT* n, const MKL_INT* nfact,
                     MKL_Complex8* a, const MKL_INT* lda, MKL_INT* info );
@@ -8475,16 +8488,16 @@ void mkl_cgetrfnpi_( const MKL_INT* m, const MKL_INT* n, const MKL_INT* nfact,
 
 void CGETRI( const MKL_INT* n, MKL_Complex8* a, const MKL_INT* lda,
              const MKL_INT* ipiv, MKL_Complex8* work, const MKL_INT* lwork,
-             MKL_INT* info );
+             MKL_INT* info ) NOTHROW;
 void CGETRI_( const MKL_INT* n, MKL_Complex8* a, const MKL_INT* lda,
               const MKL_INT* ipiv, MKL_Complex8* work, const MKL_INT* lwork,
-              MKL_INT* info );
+              MKL_INT* info ) NOTHROW;
 void cgetri( const MKL_INT* n, MKL_Complex8* a, const MKL_INT* lda,
              const MKL_INT* ipiv, MKL_Complex8* work, const MKL_INT* lwork,
-             MKL_INT* info );
+             MKL_INT* info ) NOTHROW;
 void cgetri_( const MKL_INT* n, MKL_Complex8* a, const MKL_INT* lda,
               const MKL_INT* ipiv, MKL_Complex8* work, const MKL_INT* lwork,
-              MKL_INT* info );
+              MKL_INT* info ) NOTHROW;
 
 void CGETRS( const char* trans, const MKL_INT* n, const MKL_INT* nrhs,
              const MKL_Complex8* a, const MKL_INT* lda, const MKL_INT* ipiv,
@@ -9164,16 +9177,16 @@ void checon_( const char* uplo, const MKL_INT* n, const MKL_Complex8* a,
               const MKL_INT* lda, const MKL_INT* ipiv, const float* anorm,
               float* rcond, MKL_Complex8* work, MKL_INT* info );
 
-void CHEEQUB( char* uplo, const MKL_INT* n, const MKL_Complex8* a,
+void CHEEQUB( const char* uplo, const MKL_INT* n, const MKL_Complex8* a,
               const MKL_INT* lda, float* s, float* scond, float* amax,
               MKL_Complex8* work, MKL_INT* info );
-void CHEEQUB_( char* uplo, const MKL_INT* n, const MKL_Complex8* a,
+void CHEEQUB_( const char* uplo, const MKL_INT* n, const MKL_Complex8* a,
                const MKL_INT* lda, float* s, float* scond, float* amax,
                MKL_Complex8* work, MKL_INT* info );
-void cheequb( char* uplo, const MKL_INT* n, const MKL_Complex8* a,
+void cheequb( const char* uplo, const MKL_INT* n, const MKL_Complex8* a,
               const MKL_INT* lda, float* s, float* scond, float* amax,
               MKL_Complex8* work, MKL_INT* info );
-void cheequb_( char* uplo, const MKL_INT* n, const MKL_Complex8* a,
+void cheequb_( const char* uplo, const MKL_INT* n, const MKL_Complex8* a,
                const MKL_INT* lda, float* s, float* scond, float* amax,
                MKL_Complex8* work, MKL_INT* info );
 
@@ -9272,29 +9285,29 @@ void cheevx_( const char* jobz, const char* range, const char* uplo,
               MKL_INT* ifail, MKL_INT* info );
 
 void CHEGS2( const MKL_INT* itype, const char* uplo, const MKL_INT* n,
-             MKL_Complex8* a, const MKL_INT* lda, const MKL_Complex8* b,
+             MKL_Complex8* a, const MKL_INT* lda, MKL_Complex8* b,
              const MKL_INT* ldb, MKL_INT* info );
 void CHEGS2_( const MKL_INT* itype, const char* uplo, const MKL_INT* n,
-              MKL_Complex8* a, const MKL_INT* lda, const MKL_Complex8* b,
+              MKL_Complex8* a, const MKL_INT* lda, MKL_Complex8* b,
               const MKL_INT* ldb, MKL_INT* info );
 void chegs2( const MKL_INT* itype, const char* uplo, const MKL_INT* n,
-             MKL_Complex8* a, const MKL_INT* lda, const MKL_Complex8* b,
+             MKL_Complex8* a, const MKL_INT* lda, MKL_Complex8* b,
              const MKL_INT* ldb, MKL_INT* info );
 void chegs2_( const MKL_INT* itype, const char* uplo, const MKL_INT* n,
-              MKL_Complex8* a, const MKL_INT* lda, const MKL_Complex8* b,
+              MKL_Complex8* a, const MKL_INT* lda, MKL_Complex8* b,
               const MKL_INT* ldb, MKL_INT* info );
 
 void CHEGST( const MKL_INT* itype, const char* uplo, const MKL_INT* n,
-             MKL_Complex8* a, const MKL_INT* lda, const MKL_Complex8* b,
+             MKL_Complex8* a, const MKL_INT* lda, MKL_Complex8* b,
              const MKL_INT* ldb, MKL_INT* info );
 void CHEGST_( const MKL_INT* itype, const char* uplo, const MKL_INT* n,
-              MKL_Complex8* a, const MKL_INT* lda, const MKL_Complex8* b,
+              MKL_Complex8* a, const MKL_INT* lda, MKL_Complex8* b,
               const MKL_INT* ldb, MKL_INT* info );
 void chegst( const MKL_INT* itype, const char* uplo, const MKL_INT* n,
-             MKL_Complex8* a, const MKL_INT* lda, const MKL_Complex8* b,
+             MKL_Complex8* a, const MKL_INT* lda, MKL_Complex8* b,
              const MKL_INT* ldb, MKL_INT* info );
 void chegst_( const MKL_INT* itype, const char* uplo, const MKL_INT* n,
-              MKL_Complex8* a, const MKL_INT* lda, const MKL_Complex8* b,
+              MKL_Complex8* a, const MKL_INT* lda, MKL_Complex8* b,
               const MKL_INT* ldb, MKL_INT* info );
 
 void CHEGVD( const MKL_INT* itype, const char* jobz, const char* uplo,
@@ -9398,7 +9411,7 @@ void cherfs_( const char* uplo, const MKL_INT* n, const MKL_INT* nrhs,
 void CHERFSX( const char* uplo, const char* equed, const MKL_INT* n,
               const MKL_INT* nrhs, const MKL_Complex8* a, const MKL_INT* lda,
               const MKL_Complex8* af, const MKL_INT* ldaf, const MKL_INT* ipiv,
-              const float* s, const MKL_Complex8* b, const MKL_INT* ldb,
+              float* s, const MKL_Complex8* b, const MKL_INT* ldb,
               MKL_Complex8* x, const MKL_INT* ldx, float* rcond, float* berr,
               const MKL_INT* n_err_bnds, float* err_bnds_norm,
               float* err_bnds_comp, const MKL_INT* nparams, float* params,
@@ -9406,7 +9419,7 @@ void CHERFSX( const char* uplo, const char* equed, const MKL_INT* n,
 void CHERFSX_( const char* uplo, const char* equed, const MKL_INT* n,
                const MKL_INT* nrhs, const MKL_Complex8* a, const MKL_INT* lda,
                const MKL_Complex8* af, const MKL_INT* ldaf,
-               const MKL_INT* ipiv, const float* s, const MKL_Complex8* b,
+               const MKL_INT* ipiv, float* s, const MKL_Complex8* b,
                const MKL_INT* ldb, MKL_Complex8* x, const MKL_INT* ldx,
                float* rcond, float* berr, const MKL_INT* n_err_bnds,
                float* err_bnds_norm, float* err_bnds_comp,
@@ -9415,7 +9428,7 @@ void CHERFSX_( const char* uplo, const char* equed, const MKL_INT* n,
 void cherfsx( const char* uplo, const char* equed, const MKL_INT* n,
               const MKL_INT* nrhs, const MKL_Complex8* a, const MKL_INT* lda,
               const MKL_Complex8* af, const MKL_INT* ldaf, const MKL_INT* ipiv,
-              const float* s, const MKL_Complex8* b, const MKL_INT* ldb,
+              float* s, const MKL_Complex8* b, const MKL_INT* ldb,
               MKL_Complex8* x, const MKL_INT* ldx, float* rcond, float* berr,
               const MKL_INT* n_err_bnds, float* err_bnds_norm,
               float* err_bnds_comp, const MKL_INT* nparams, float* params,
@@ -9423,7 +9436,7 @@ void cherfsx( const char* uplo, const char* equed, const MKL_INT* n,
 void cherfsx_( const char* uplo, const char* equed, const MKL_INT* n,
                const MKL_INT* nrhs, const MKL_Complex8* a, const MKL_INT* lda,
                const MKL_Complex8* af, const MKL_INT* ldaf,
-               const MKL_INT* ipiv, const float* s, const MKL_Complex8* b,
+               const MKL_INT* ipiv, float* s, const MKL_Complex8* b,
                const MKL_INT* ldb, MKL_Complex8* x, const MKL_INT* ldx,
                float* rcond, float* berr, const MKL_INT* n_err_bnds,
                float* err_bnds_norm, float* err_bnds_comp,
@@ -9476,7 +9489,7 @@ void chesvx_( const char* fact, const char* uplo, const MKL_INT* n,
               MKL_Complex8* work, const MKL_INT* lwork, float* rwork,
               MKL_INT* info );
 
-void CHESVXX( const char* fact, char* uplo, const MKL_INT* n,
+void CHESVXX( const char* fact, const char* uplo, const MKL_INT* n,
               const MKL_INT* nrhs, MKL_Complex8* a, const MKL_INT* lda,
               MKL_Complex8* af, const MKL_INT* ldaf, MKL_INT* ipiv,
               char* equed, float* s, MKL_Complex8* b, const MKL_INT* ldb,
@@ -9484,7 +9497,7 @@ void CHESVXX( const char* fact, char* uplo, const MKL_INT* n,
               float* berr, const MKL_INT* n_err_bnds, float* err_bnds_norm,
               float* err_bnds_comp, const MKL_INT* nparams, float* params,
               MKL_Complex8* work, float* rwork, MKL_INT* info );
-void CHESVXX_( const char* fact, char* uplo, const MKL_INT* n,
+void CHESVXX_( const char* fact, const char* uplo, const MKL_INT* n,
                const MKL_INT* nrhs, MKL_Complex8* a, const MKL_INT* lda,
                MKL_Complex8* af, const MKL_INT* ldaf, MKL_INT* ipiv,
                char* equed, float* s, MKL_Complex8* b, const MKL_INT* ldb,
@@ -9493,7 +9506,7 @@ void CHESVXX_( const char* fact, char* uplo, const MKL_INT* n,
                float* err_bnds_norm, float* err_bnds_comp,
                const MKL_INT* nparams, float* params, MKL_Complex8* work,
                float* rwork, MKL_INT* info );
-void chesvxx( const char* fact, char* uplo, const MKL_INT* n,
+void chesvxx( const char* fact, const char* uplo, const MKL_INT* n,
               const MKL_INT* nrhs, MKL_Complex8* a, const MKL_INT* lda,
               MKL_Complex8* af, const MKL_INT* ldaf, MKL_INT* ipiv,
               char* equed, float* s, MKL_Complex8* b, const MKL_INT* ldb,
@@ -9501,7 +9514,7 @@ void chesvxx( const char* fact, char* uplo, const MKL_INT* n,
               float* berr, const MKL_INT* n_err_bnds, float* err_bnds_norm,
               float* err_bnds_comp, const MKL_INT* nparams, float* params,
               MKL_Complex8* work, float* rwork, MKL_INT* info );
-void chesvxx_( const char* fact, char* uplo, const MKL_INT* n,
+void chesvxx_( const char* fact, const char* uplo, const MKL_INT* n,
                const MKL_INT* nrhs, MKL_Complex8* a, const MKL_INT* lda,
                MKL_Complex8* af, const MKL_INT* ldaf, MKL_INT* ipiv,
                char* equed, float* s, MKL_Complex8* b, const MKL_INT* ldb,
@@ -11551,7 +11564,7 @@ void cporfs_( const char* uplo, const MKL_INT* n, const MKL_INT* nrhs,
 
 void CPORFSX( const char* uplo, const char* equed, const MKL_INT* n,
               const MKL_INT* nrhs, const MKL_Complex8* a, const MKL_INT* lda,
-              const MKL_Complex8* af, const MKL_INT* ldaf, const float* s,
+              const MKL_Complex8* af, const MKL_INT* ldaf, float* s,
               const MKL_Complex8* b, const MKL_INT* ldb, MKL_Complex8* x,
               const MKL_INT* ldx, float* rcond, float* berr,
               const MKL_INT* n_err_bnds, float* err_bnds_norm,
@@ -11559,7 +11572,7 @@ void CPORFSX( const char* uplo, const char* equed, const MKL_INT* n,
               MKL_Complex8* work, float* rwork, MKL_INT* info );
 void CPORFSX_( const char* uplo, const char* equed, const MKL_INT* n,
                const MKL_INT* nrhs, const MKL_Complex8* a, const MKL_INT* lda,
-               const MKL_Complex8* af, const MKL_INT* ldaf, const float* s,
+               const MKL_Complex8* af, const MKL_INT* ldaf, float* s,
                const MKL_Complex8* b, const MKL_INT* ldb, MKL_Complex8* x,
                const MKL_INT* ldx, float* rcond, float* berr,
                const MKL_INT* n_err_bnds, float* err_bnds_norm,
@@ -11567,7 +11580,7 @@ void CPORFSX_( const char* uplo, const char* equed, const MKL_INT* n,
                MKL_Complex8* work, float* rwork, MKL_INT* info );
 void cporfsx( const char* uplo, const char* equed, const MKL_INT* n,
               const MKL_INT* nrhs, const MKL_Complex8* a, const MKL_INT* lda,
-              const MKL_Complex8* af, const MKL_INT* ldaf, const float* s,
+              const MKL_Complex8* af, const MKL_INT* ldaf, float* s,
               const MKL_Complex8* b, const MKL_INT* ldb, MKL_Complex8* x,
               const MKL_INT* ldx, float* rcond, float* berr,
               const MKL_INT* n_err_bnds, float* err_bnds_norm,
@@ -11575,7 +11588,7 @@ void cporfsx( const char* uplo, const char* equed, const MKL_INT* n,
               MKL_Complex8* work, float* rwork, MKL_INT* info );
 void cporfsx_( const char* uplo, const char* equed, const MKL_INT* n,
                const MKL_INT* nrhs, const MKL_Complex8* a, const MKL_INT* lda,
-               const MKL_Complex8* af, const MKL_INT* ldaf, const float* s,
+               const MKL_Complex8* af, const MKL_INT* ldaf, float* s,
                const MKL_Complex8* b, const MKL_INT* ldb, MKL_Complex8* x,
                const MKL_INT* ldx, float* rcond, float* berr,
                const MKL_INT* n_err_bnds, float* err_bnds_norm,
@@ -12184,16 +12197,16 @@ void csycon_( const char* uplo, const MKL_INT* n, const MKL_Complex8* a,
               const MKL_INT* lda, const MKL_INT* ipiv, const float* anorm,
               float* rcond, MKL_Complex8* work, MKL_INT* info );
 
-void CSYEQUB( char* uplo, const MKL_INT* n, const MKL_Complex8* a,
+void CSYEQUB( const char* uplo, const MKL_INT* n, const MKL_Complex8* a,
               const MKL_INT* lda, float* s, float* scond, float* amax,
               MKL_Complex8* work, MKL_INT* info );
-void CSYEQUB_( char* uplo, const MKL_INT* n, const MKL_Complex8* a,
+void CSYEQUB_( const char* uplo, const MKL_INT* n, const MKL_Complex8* a,
                const MKL_INT* lda, float* s, float* scond, float* amax,
                MKL_Complex8* work, MKL_INT* info );
-void csyequb( char* uplo, const MKL_INT* n, const MKL_Complex8* a,
+void csyequb( const char* uplo, const MKL_INT* n, const MKL_Complex8* a,
               const MKL_INT* lda, float* s, float* scond, float* amax,
               MKL_Complex8* work, MKL_INT* info );
-void csyequb_( char* uplo, const MKL_INT* n, const MKL_Complex8* a,
+void csyequb_( const char* uplo, const MKL_INT* n, const MKL_Complex8* a,
                const MKL_INT* lda, float* s, float* scond, float* amax,
                MKL_Complex8* work, MKL_INT* info );
 
@@ -12255,7 +12268,7 @@ void csyrfs_( const char* uplo, const MKL_INT* n, const MKL_INT* nrhs,
 void CSYRFSX( const char* uplo, const char* equed, const MKL_INT* n,
               const MKL_INT* nrhs, const MKL_Complex8* a, const MKL_INT* lda,
               const MKL_Complex8* af, const MKL_INT* ldaf, const MKL_INT* ipiv,
-              const float* s, const MKL_Complex8* b, const MKL_INT* ldb,
+              float* s, const MKL_Complex8* b, const MKL_INT* ldb,
               MKL_Complex8* x, const MKL_INT* ldx, float* rcond, float* berr,
               const MKL_INT* n_err_bnds, float* err_bnds_norm,
               float* err_bnds_comp, const MKL_INT* nparams, float* params,
@@ -12263,7 +12276,7 @@ void CSYRFSX( const char* uplo, const char* equed, const MKL_INT* n,
 void CSYRFSX_( const char* uplo, const char* equed, const MKL_INT* n,
                const MKL_INT* nrhs, const MKL_Complex8* a, const MKL_INT* lda,
                const MKL_Complex8* af, const MKL_INT* ldaf,
-               const MKL_INT* ipiv, const float* s, const MKL_Complex8* b,
+               const MKL_INT* ipiv, float* s, const MKL_Complex8* b,
                const MKL_INT* ldb, MKL_Complex8* x, const MKL_INT* ldx,
                float* rcond, float* berr, const MKL_INT* n_err_bnds,
                float* err_bnds_norm, float* err_bnds_comp,
@@ -12272,7 +12285,7 @@ void CSYRFSX_( const char* uplo, const char* equed, const MKL_INT* n,
 void csyrfsx( const char* uplo, const char* equed, const MKL_INT* n,
               const MKL_INT* nrhs, const MKL_Complex8* a, const MKL_INT* lda,
               const MKL_Complex8* af, const MKL_INT* ldaf, const MKL_INT* ipiv,
-              const float* s, const MKL_Complex8* b, const MKL_INT* ldb,
+              float* s, const MKL_Complex8* b, const MKL_INT* ldb,
               MKL_Complex8* x, const MKL_INT* ldx, float* rcond, float* berr,
               const MKL_INT* n_err_bnds, float* err_bnds_norm,
               float* err_bnds_comp, const MKL_INT* nparams, float* params,
@@ -12280,7 +12293,7 @@ void csyrfsx( const char* uplo, const char* equed, const MKL_INT* n,
 void csyrfsx_( const char* uplo, const char* equed, const MKL_INT* n,
                const MKL_INT* nrhs, const MKL_Complex8* a, const MKL_INT* lda,
                const MKL_Complex8* af, const MKL_INT* ldaf,
-               const MKL_INT* ipiv, const float* s, const MKL_Complex8* b,
+               const MKL_INT* ipiv, float* s, const MKL_Complex8* b,
                const MKL_INT* ldb, MKL_Complex8* x, const MKL_INT* ldx,
                float* rcond, float* berr, const MKL_INT* n_err_bnds,
                float* err_bnds_norm, float* err_bnds_comp,
@@ -12333,7 +12346,7 @@ void csysvx_( const char* fact, const char* uplo, const MKL_INT* n,
               MKL_Complex8* work, const MKL_INT* lwork, float* rwork,
               MKL_INT* info );
 
-void CSYSVXX( const char* fact, char* uplo, const MKL_INT* n,
+void CSYSVXX( const char* fact, const char* uplo, const MKL_INT* n,
               const MKL_INT* nrhs, MKL_Complex8* a, const MKL_INT* lda,
               MKL_Complex8* af, const MKL_INT* ldaf, MKL_INT* ipiv,
               char* equed, float* s, MKL_Complex8* b, const MKL_INT* ldb,
@@ -12341,7 +12354,7 @@ void CSYSVXX( const char* fact, char* uplo, const MKL_INT* n,
               float* berr, const MKL_INT* n_err_bnds, float* err_bnds_norm,
               float* err_bnds_comp, const MKL_INT* nparams, float* params,
               MKL_Complex8* work, float* rwork, MKL_INT* info );
-void CSYSVXX_( const char* fact, char* uplo, const MKL_INT* n,
+void CSYSVXX_( const char* fact, const char* uplo, const MKL_INT* n,
                const MKL_INT* nrhs, MKL_Complex8* a, const MKL_INT* lda,
                MKL_Complex8* af, const MKL_INT* ldaf, MKL_INT* ipiv,
                char* equed, float* s, MKL_Complex8* b, const MKL_INT* ldb,
@@ -12350,7 +12363,7 @@ void CSYSVXX_( const char* fact, char* uplo, const MKL_INT* n,
                float* err_bnds_norm, float* err_bnds_comp,
                const MKL_INT* nparams, float* params, MKL_Complex8* work,
                float* rwork, MKL_INT* info );
-void csysvxx( const char* fact, char* uplo, const MKL_INT* n,
+void csysvxx( const char* fact, const char* uplo, const MKL_INT* n,
               const MKL_INT* nrhs, MKL_Complex8* a, const MKL_INT* lda,
               MKL_Complex8* af, const MKL_INT* ldaf, MKL_INT* ipiv,
               char* equed, float* s, MKL_Complex8* b, const MKL_INT* ldb,
@@ -12358,7 +12371,7 @@ void csysvxx( const char* fact, char* uplo, const MKL_INT* n,
               float* berr, const MKL_INT* n_err_bnds, float* err_bnds_norm,
               float* err_bnds_comp, const MKL_INT* nparams, float* params,
               MKL_Complex8* work, float* rwork, MKL_INT* info );
-void csysvxx_( const char* fact, char* uplo, const MKL_INT* n,
+void csysvxx_( const char* fact, const char* uplo, const MKL_INT* n,
                const MKL_INT* nrhs, MKL_Complex8* a, const MKL_INT* lda,
                MKL_Complex8* af, const MKL_INT* ldaf, MKL_INT* ipiv,
                char* equed, float* s, MKL_Complex8* b, const MKL_INT* ldb,
@@ -12973,19 +12986,19 @@ void ctrtri_( const char* uplo, const char* diag, const MKL_INT* n,
 void CTRTRS( const char* uplo, const char* trans, const char* diag,
              const MKL_INT* n, const MKL_INT* nrhs, const MKL_Complex8* a,
              const MKL_INT* lda, MKL_Complex8* b, const MKL_INT* ldb,
-             MKL_INT* info );
+             MKL_INT* info ) NOTHROW;
 void CTRTRS_( const char* uplo, const char* trans, const char* diag,
               const MKL_INT* n, const MKL_INT* nrhs, const MKL_Complex8* a,
               const MKL_INT* lda, MKL_Complex8* b, const MKL_INT* ldb,
-              MKL_INT* info );
+              MKL_INT* info ) NOTHROW;
 void ctrtrs( const char* uplo, const char* trans, const char* diag,
              const MKL_INT* n, const MKL_INT* nrhs, const MKL_Complex8* a,
              const MKL_INT* lda, MKL_Complex8* b, const MKL_INT* ldb,
-             MKL_INT* info );
+             MKL_INT* info ) NOTHROW;
 void ctrtrs_( const char* uplo, const char* trans, const char* diag,
               const MKL_INT* n, const MKL_INT* nrhs, const MKL_Complex8* a,
               const MKL_INT* lda, MKL_Complex8* b, const MKL_INT* ldb,
-              MKL_INT* info );
+              MKL_INT* info ) NOTHROW;
 
 void CTRTTF( const char* transr, const char* uplo, const MKL_INT* n,
              const MKL_Complex8* a, const MKL_INT* lda, MKL_Complex8* arf,
@@ -13128,16 +13141,16 @@ void cungql_( const MKL_INT* m, const MKL_INT* n, const MKL_INT* k,
 
 void CUNGQR( const MKL_INT* m, const MKL_INT* n, const MKL_INT* k,
              MKL_Complex8* a, const MKL_INT* lda, const MKL_Complex8* tau,
-             MKL_Complex8* work, const MKL_INT* lwork, MKL_INT* info );
+             MKL_Complex8* work, const MKL_INT* lwork, MKL_INT* info ) NOTHROW;
 void CUNGQR_( const MKL_INT* m, const MKL_INT* n, const MKL_INT* k,
               MKL_Complex8* a, const MKL_INT* lda, const MKL_Complex8* tau,
-              MKL_Complex8* work, const MKL_INT* lwork, MKL_INT* info );
+              MKL_Complex8* work, const MKL_INT* lwork, MKL_INT* info ) NOTHROW;
 void cungqr( const MKL_INT* m, const MKL_INT* n, const MKL_INT* k,
              MKL_Complex8* a, const MKL_INT* lda, const MKL_Complex8* tau,
-             MKL_Complex8* work, const MKL_INT* lwork, MKL_INT* info );
+             MKL_Complex8* work, const MKL_INT* lwork, MKL_INT* info ) NOTHROW;
 void cungqr_( const MKL_INT* m, const MKL_INT* n, const MKL_INT* k,
               MKL_Complex8* a, const MKL_INT* lda, const MKL_Complex8* tau,
-              MKL_Complex8* work, const MKL_INT* lwork, MKL_INT* info );
+              MKL_Complex8* work, const MKL_INT* lwork, MKL_INT* info ) NOTHROW;
 
 void CUNGR2( const MKL_INT* m, const MKL_INT* n, const MKL_INT* k,
              MKL_Complex8* a, const MKL_INT* lda, const MKL_Complex8* tau,
@@ -13608,8 +13621,8 @@ void dgbrfs_( const char* trans, const MKL_INT* n, const MKL_INT* kl,
 void DGBRFSX( const char* trans, const char* equed, const MKL_INT* n,
               const MKL_INT* kl, const MKL_INT* ku, const MKL_INT* nrhs,
               const double* ab, const MKL_INT* ldab, const double* afb,
-              const MKL_INT* ldafb, const MKL_INT* ipiv, const double* r,
-              const double* c, const double* b, const MKL_INT* ldb, double* x,
+              const MKL_INT* ldafb, const MKL_INT* ipiv, double* r,
+              double* c, const double* b, const MKL_INT* ldb, double* x,
               const MKL_INT* ldx, double* rcond, double* berr,
               const MKL_INT* n_err_bnds, double* err_bnds_norm,
               double* err_bnds_comp, const MKL_INT* nparams, double* params,
@@ -13617,8 +13630,8 @@ void DGBRFSX( const char* trans, const char* equed, const MKL_INT* n,
 void DGBRFSX_( const char* trans, const char* equed, const MKL_INT* n,
                const MKL_INT* kl, const MKL_INT* ku, const MKL_INT* nrhs,
                const double* ab, const MKL_INT* ldab, const double* afb,
-               const MKL_INT* ldafb, const MKL_INT* ipiv, const double* r,
-               const double* c, const double* b, const MKL_INT* ldb, double* x,
+               const MKL_INT* ldafb, const MKL_INT* ipiv, double* r,
+               double* c, const double* b, const MKL_INT* ldb, double* x,
                const MKL_INT* ldx, double* rcond, double* berr,
                const MKL_INT* n_err_bnds, double* err_bnds_norm,
                double* err_bnds_comp, const MKL_INT* nparams, double* params,
@@ -13626,8 +13639,8 @@ void DGBRFSX_( const char* trans, const char* equed, const MKL_INT* n,
 void dgbrfsx( const char* trans, const char* equed, const MKL_INT* n,
               const MKL_INT* kl, const MKL_INT* ku, const MKL_INT* nrhs,
               const double* ab, const MKL_INT* ldab, const double* afb,
-              const MKL_INT* ldafb, const MKL_INT* ipiv, const double* r,
-              const double* c, const double* b, const MKL_INT* ldb, double* x,
+              const MKL_INT* ldafb, const MKL_INT* ipiv, double* r,
+              double* c, const double* b, const MKL_INT* ldb, double* x,
               const MKL_INT* ldx, double* rcond, double* berr,
               const MKL_INT* n_err_bnds, double* err_bnds_norm,
               double* err_bnds_comp, const MKL_INT* nparams, double* params,
@@ -13635,8 +13648,8 @@ void dgbrfsx( const char* trans, const char* equed, const MKL_INT* n,
 void dgbrfsx_( const char* trans, const char* equed, const MKL_INT* n,
                const MKL_INT* kl, const MKL_INT* ku, const MKL_INT* nrhs,
                const double* ab, const MKL_INT* ldab, const double* afb,
-               const MKL_INT* ldafb, const MKL_INT* ipiv, const double* r,
-               const double* c, const double* b, const MKL_INT* ldb, double* x,
+               const MKL_INT* ldafb, const MKL_INT* ipiv, double* r,
+               double* c, const double* b, const MKL_INT* ldb, double* x,
                const MKL_INT* ldx, double* rcond, double* berr,
                const MKL_INT* n_err_bnds, double* err_bnds_norm,
                double* err_bnds_comp, const MKL_INT* nparams, double* params,
@@ -14059,22 +14072,22 @@ void dgelqf_( const MKL_INT* m, const MKL_INT* n, double* a,
               const MKL_INT* lwork, MKL_INT* info );
 
 void DGELSD( const MKL_INT* m, const MKL_INT* n, const MKL_INT* nrhs,
-             const double* a, const MKL_INT* lda, double* b,
+             double* a, const MKL_INT* lda, double* b,
              const MKL_INT* ldb, double* s, const double* rcond, MKL_INT* rank,
              double* work, const MKL_INT* lwork, MKL_INT* iwork,
              MKL_INT* info );
 void DGELSD_( const MKL_INT* m, const MKL_INT* n, const MKL_INT* nrhs,
-              const double* a, const MKL_INT* lda, double* b,
+              double* a, const MKL_INT* lda, double* b,
               const MKL_INT* ldb, double* s, const double* rcond,
               MKL_INT* rank, double* work, const MKL_INT* lwork,
               MKL_INT* iwork, MKL_INT* info );
 void dgelsd( const MKL_INT* m, const MKL_INT* n, const MKL_INT* nrhs,
-             const double* a, const MKL_INT* lda, double* b,
+             double* a, const MKL_INT* lda, double* b,
              const MKL_INT* ldb, double* s, const double* rcond, MKL_INT* rank,
              double* work, const MKL_INT* lwork, MKL_INT* iwork,
              MKL_INT* info );
 void dgelsd_( const MKL_INT* m, const MKL_INT* n, const MKL_INT* nrhs,
-              const double* a, const MKL_INT* lda, double* b,
+              double* a, const MKL_INT* lda, double* b,
               const MKL_INT* ldb, double* s, const double* rcond,
               MKL_INT* rank, double* work, const MKL_INT* lwork,
               MKL_INT* iwork, MKL_INT* info );
@@ -14210,15 +14223,15 @@ void dgeqr2p_( const MKL_INT* m, const MKL_INT* n, double* a,
                const MKL_INT* lda, double* tau, double* work, MKL_INT* info );
 
 void DGEQRF( const MKL_INT* m, const MKL_INT* n, double* a, const MKL_INT* lda,
-             double* tau, double* work, const MKL_INT* lwork, MKL_INT* info );
+             double* tau, double* work, const MKL_INT* lwork, MKL_INT* info ) NOTHROW;
 void DGEQRF_( const MKL_INT* m, const MKL_INT* n, double* a,
               const MKL_INT* lda, double* tau, double* work,
-              const MKL_INT* lwork, MKL_INT* info );
+              const MKL_INT* lwork, MKL_INT* info ) NOTHROW;
 void dgeqrf( const MKL_INT* m, const MKL_INT* n, double* a, const MKL_INT* lda,
-             double* tau, double* work, const MKL_INT* lwork, MKL_INT* info );
+             double* tau, double* work, const MKL_INT* lwork, MKL_INT* info ) NOTHROW;
 void dgeqrf_( const MKL_INT* m, const MKL_INT* n, double* a,
               const MKL_INT* lda, double* tau, double* work,
-              const MKL_INT* lwork, MKL_INT* info );
+              const MKL_INT* lwork, MKL_INT* info ) NOTHROW;
 
 void DGEQRFP( const MKL_INT* m, const MKL_INT* n, double* a, const MKL_INT* lda,
               double* tau, double* work, const MKL_INT* lwork, MKL_INT* info );
@@ -14463,13 +14476,13 @@ void dgetf2_( const MKL_INT* m, const MKL_INT* n, double* a,
               const MKL_INT* lda, MKL_INT* ipiv, MKL_INT* info );
 
 void DGETRF( const MKL_INT* m, const MKL_INT* n, double* a, const MKL_INT* lda,
-             MKL_INT* ipiv, MKL_INT* info );
+             MKL_INT* ipiv, MKL_INT* info ) NOTHROW;
 void DGETRF_( const MKL_INT* m, const MKL_INT* n, double* a,
-              const MKL_INT* lda, MKL_INT* ipiv, MKL_INT* info );
+              const MKL_INT* lda, MKL_INT* ipiv, MKL_INT* info ) NOTHROW;
 void dgetrf( const MKL_INT* m, const MKL_INT* n, double* a, const MKL_INT* lda,
-             MKL_INT* ipiv, MKL_INT* info );
+             MKL_INT* ipiv, MKL_INT* info ) NOTHROW;
 void dgetrf_( const MKL_INT* m, const MKL_INT* n, double* a,
-              const MKL_INT* lda, MKL_INT* ipiv, MKL_INT* info );
+              const MKL_INT* lda, MKL_INT* ipiv, MKL_INT* info ) NOTHROW;
 
 void MKL_DGETRFNPI( const MKL_INT* m, const MKL_INT* n, const MKL_INT* nfact,
                     double* a, const MKL_INT* lda, MKL_INT* info );
@@ -14482,16 +14495,16 @@ void mkl_dgetrfnpi_( const MKL_INT* m, const MKL_INT* n, const MKL_INT* nfact,
 
 void DGETRI( const MKL_INT* n, double* a, const MKL_INT* lda,
              const MKL_INT* ipiv, double* work, const MKL_INT* lwork,
-             MKL_INT* info );
+             MKL_INT* info ) NOTHROW;
 void DGETRI_( const MKL_INT* n, double* a, const MKL_INT* lda,
               const MKL_INT* ipiv, double* work, const MKL_INT* lwork,
-              MKL_INT* info );
+              MKL_INT* info ) NOTHROW;
 void dgetri( const MKL_INT* n, double* a, const MKL_INT* lda,
              const MKL_INT* ipiv, double* work, const MKL_INT* lwork,
-             MKL_INT* info );
+             MKL_INT* info ) NOTHROW;
 void dgetri_( const MKL_INT* n, double* a, const MKL_INT* lda,
               const MKL_INT* ipiv, double* work, const MKL_INT* lwork,
-              MKL_INT* info );
+              MKL_INT* info ) NOTHROW;
 
 void DGETRS( const char* trans, const MKL_INT* n, const MKL_INT* nrhs,
              const double* a, const MKL_INT* lda, const MKL_INT* ipiv,
@@ -17327,16 +17340,16 @@ void dorgql_( const MKL_INT* m, const MKL_INT* n, const MKL_INT* k, double* a,
 
 void DORGQR( const MKL_INT* m, const MKL_INT* n, const MKL_INT* k, double* a,
              const MKL_INT* lda, const double* tau, double* work,
-             const MKL_INT* lwork, MKL_INT* info );
+             const MKL_INT* lwork, MKL_INT* info ) NOTHROW;
 void DORGQR_( const MKL_INT* m, const MKL_INT* n, const MKL_INT* k, double* a,
               const MKL_INT* lda, const double* tau, double* work,
-              const MKL_INT* lwork, MKL_INT* info );
+              const MKL_INT* lwork, MKL_INT* info ) NOTHROW;
 void dorgqr( const MKL_INT* m, const MKL_INT* n, const MKL_INT* k, double* a,
              const MKL_INT* lda, const double* tau, double* work,
-             const MKL_INT* lwork, MKL_INT* info );
+             const MKL_INT* lwork, MKL_INT* info ) NOTHROW;
 void dorgqr_( const MKL_INT* m, const MKL_INT* n, const MKL_INT* k, double* a,
               const MKL_INT* lda, const double* tau, double* work,
-              const MKL_INT* lwork, MKL_INT* info );
+              const MKL_INT* lwork, MKL_INT* info ) NOTHROW;
 
 void DORGR2( const MKL_INT* m, const MKL_INT* n, const MKL_INT* k, double* a,
              const MKL_INT* lda, const double* tau, double* work,
@@ -17840,7 +17853,7 @@ void dporfs_( const char* uplo, const MKL_INT* n, const MKL_INT* nrhs,
 
 void DPORFSX( const char* uplo, const char* equed, const MKL_INT* n,
               const MKL_INT* nrhs, const double* a, const MKL_INT* lda,
-              const double* af, const MKL_INT* ldaf, const double* s,
+              const double* af, const MKL_INT* ldaf, double* s,
               const double* b, const MKL_INT* ldb, double* x,
               const MKL_INT* ldx, double* rcond, double* berr,
               const MKL_INT* n_err_bnds, double* err_bnds_norm,
@@ -17848,7 +17861,7 @@ void DPORFSX( const char* uplo, const char* equed, const MKL_INT* n,
               double* work, MKL_INT* iwork, MKL_INT* info );
 void DPORFSX_( const char* uplo, const char* equed, const MKL_INT* n,
                const MKL_INT* nrhs, const double* a, const MKL_INT* lda,
-               const double* af, const MKL_INT* ldaf, const double* s,
+               const double* af, const MKL_INT* ldaf, double* s,
                const double* b, const MKL_INT* ldb, double* x,
                const MKL_INT* ldx, double* rcond, double* berr,
                const MKL_INT* n_err_bnds, double* err_bnds_norm,
@@ -17856,7 +17869,7 @@ void DPORFSX_( const char* uplo, const char* equed, const MKL_INT* n,
                double* work, MKL_INT* iwork, MKL_INT* info );
 void dporfsx( const char* uplo, const char* equed, const MKL_INT* n,
               const MKL_INT* nrhs, const double* a, const MKL_INT* lda,
-              const double* af, const MKL_INT* ldaf, const double* s,
+              const double* af, const MKL_INT* ldaf, double* s,
               const double* b, const MKL_INT* ldb, double* x,
               const MKL_INT* ldx, double* rcond, double* berr,
               const MKL_INT* n_err_bnds, double* err_bnds_norm,
@@ -17864,7 +17877,7 @@ void dporfsx( const char* uplo, const char* equed, const MKL_INT* n,
               double* work, MKL_INT* iwork, MKL_INT* info );
 void dporfsx_( const char* uplo, const char* equed, const MKL_INT* n,
                const MKL_INT* nrhs, const double* a, const MKL_INT* lda,
-               const double* af, const MKL_INT* ldaf, const double* s,
+               const double* af, const MKL_INT* ldaf, double* s,
                const double* b, const MKL_INT* ldb, double* x,
                const MKL_INT* ldx, double* rcond, double* berr,
                const MKL_INT* n_err_bnds, double* err_bnds_norm,
@@ -18846,16 +18859,16 @@ void dsycon_( const char* uplo, const MKL_INT* n, const double* a,
               const MKL_INT* lda, const MKL_INT* ipiv, const double* anorm,
               double* rcond, double* work, MKL_INT* iwork, MKL_INT* info );
 
-void DSYEQUB( char* uplo, const MKL_INT* n, const double* a,
+void DSYEQUB( const char* uplo, const MKL_INT* n, const double* a,
               const MKL_INT* lda, double* s, double* scond, double* amax,
               double* work, MKL_INT* info );
-void DSYEQUB_( char* uplo, const MKL_INT* n, const double* a,
+void DSYEQUB_( const char* uplo, const MKL_INT* n, const double* a,
                const MKL_INT* lda, double* s, double* scond, double* amax,
                double* work, MKL_INT* info );
-void dsyequb( char* uplo, const MKL_INT* n, const double* a,
+void dsyequb( const char* uplo, const MKL_INT* n, const double* a,
               const MKL_INT* lda, double* s, double* scond, double* amax,
               double* work, MKL_INT* info );
-void dsyequb_( char* uplo, const MKL_INT* n, const double* a,
+void dsyequb_( const char* uplo, const MKL_INT* n, const double* a,
                const MKL_INT* lda, double* s, double* scond, double* amax,
                double* work, MKL_INT* info );
 
@@ -19060,7 +19073,7 @@ void dsyrfs_( const char* uplo, const MKL_INT* n, const MKL_INT* nrhs,
 void DSYRFSX( const char* uplo, const char* equed, const MKL_INT* n,
               const MKL_INT* nrhs, const double* a, const MKL_INT* lda,
               const double* af, const MKL_INT* ldaf, const MKL_INT* ipiv,
-              const double* s, const double* b, const MKL_INT* ldb, double* x,
+              double* s, const double* b, const MKL_INT* ldb, double* x,
               const MKL_INT* ldx, double* rcond, double* berr,
               const MKL_INT* n_err_bnds, double* err_bnds_norm,
               double* err_bnds_comp, const MKL_INT* nparams, double* params,
@@ -19068,7 +19081,7 @@ void DSYRFSX( const char* uplo, const char* equed, const MKL_INT* n,
 void DSYRFSX_( const char* uplo, const char* equed, const MKL_INT* n,
                const MKL_INT* nrhs, const double* a, const MKL_INT* lda,
                const double* af, const MKL_INT* ldaf, const MKL_INT* ipiv,
-               const double* s, const double* b, const MKL_INT* ldb, double* x,
+               double* s, const double* b, const MKL_INT* ldb, double* x,
                const MKL_INT* ldx, double* rcond, double* berr,
                const MKL_INT* n_err_bnds, double* err_bnds_norm,
                double* err_bnds_comp, const MKL_INT* nparams, double* params,
@@ -19076,7 +19089,7 @@ void DSYRFSX_( const char* uplo, const char* equed, const MKL_INT* n,
 void dsyrfsx( const char* uplo, const char* equed, const MKL_INT* n,
               const MKL_INT* nrhs, const double* a, const MKL_INT* lda,
               const double* af, const MKL_INT* ldaf, const MKL_INT* ipiv,
-              const double* s, const double* b, const MKL_INT* ldb, double* x,
+              double* s, const double* b, const MKL_INT* ldb, double* x,
               const MKL_INT* ldx, double* rcond, double* berr,
               const MKL_INT* n_err_bnds, double* err_bnds_norm,
               double* err_bnds_comp, const MKL_INT* nparams, double* params,
@@ -19084,7 +19097,7 @@ void dsyrfsx( const char* uplo, const char* equed, const MKL_INT* n,
 void dsyrfsx_( const char* uplo, const char* equed, const MKL_INT* n,
                const MKL_INT* nrhs, const double* a, const MKL_INT* lda,
                const double* af, const MKL_INT* ldaf, const MKL_INT* ipiv,
-               const double* s, const double* b, const MKL_INT* ldb, double* x,
+               double* s, const double* b, const MKL_INT* ldb, double* x,
                const MKL_INT* ldx, double* rcond, double* berr,
                const MKL_INT* n_err_bnds, double* err_bnds_norm,
                double* err_bnds_comp, const MKL_INT* nparams, double* params,
@@ -19130,7 +19143,7 @@ void dsysvx_( const char* fact, const char* uplo, const MKL_INT* n,
               double* ferr, double* berr, double* work, const MKL_INT* lwork,
               MKL_INT* iwork, MKL_INT* info );
 
-void DSYSVXX( const char* fact, char* uplo, const MKL_INT* n,
+void DSYSVXX( const char* fact, const char* uplo, const MKL_INT* n,
               const MKL_INT* nrhs, double* a, const MKL_INT* lda, double* af,
               const MKL_INT* ldaf, MKL_INT* ipiv, char* equed, double* s,
               double* b, const MKL_INT* ldb, double* x, const MKL_INT* ldx,
@@ -19138,7 +19151,7 @@ void DSYSVXX( const char* fact, char* uplo, const MKL_INT* n,
               const MKL_INT* n_err_bnds, double* err_bnds_norm,
               double* err_bnds_comp, const MKL_INT* nparams, double* params,
               double* work, MKL_INT* iwork, MKL_INT* info );
-void DSYSVXX_( const char* fact, char* uplo, const MKL_INT* n,
+void DSYSVXX_( const char* fact, const char* uplo, const MKL_INT* n,
                const MKL_INT* nrhs, double* a, const MKL_INT* lda, double* af,
                const MKL_INT* ldaf, MKL_INT* ipiv, char* equed, double* s,
                double* b, const MKL_INT* ldb, double* x, const MKL_INT* ldx,
@@ -19146,7 +19159,7 @@ void DSYSVXX_( const char* fact, char* uplo, const MKL_INT* n,
                const MKL_INT* n_err_bnds, double* err_bnds_norm,
                double* err_bnds_comp, const MKL_INT* nparams, double* params,
                double* work, MKL_INT* iwork, MKL_INT* info );
-void dsysvxx( const char* fact, char* uplo, const MKL_INT* n,
+void dsysvxx( const char* fact, const char* uplo, const MKL_INT* n,
               const MKL_INT* nrhs, double* a, const MKL_INT* lda, double* af,
               const MKL_INT* ldaf, MKL_INT* ipiv, char* equed, double* s,
               double* b, const MKL_INT* ldb, double* x, const MKL_INT* ldx,
@@ -19154,7 +19167,7 @@ void dsysvxx( const char* fact, char* uplo, const MKL_INT* n,
               const MKL_INT* n_err_bnds, double* err_bnds_norm,
               double* err_bnds_comp, const MKL_INT* nparams, double* params,
               double* work, MKL_INT* iwork, MKL_INT* info );
-void dsysvxx_( const char* fact, char* uplo, const MKL_INT* n,
+void dsysvxx_( const char* fact, const char* uplo, const MKL_INT* n,
                const MKL_INT* nrhs, double* a, const MKL_INT* lda, double* af,
                const MKL_INT* ldaf, MKL_INT* ipiv, char* equed, double* s,
                double* b, const MKL_INT* ldb, double* x, const MKL_INT* ldx,
@@ -19774,19 +19787,19 @@ void dtrtri_( const char* uplo, const char* diag, const MKL_INT* n, double* a,
 void DTRTRS( const char* uplo, const char* trans, const char* diag,
              const MKL_INT* n, const MKL_INT* nrhs, const double* a,
              const MKL_INT* lda, double* b, const MKL_INT* ldb,
-             MKL_INT* info );
+             MKL_INT* info ) NOTHROW;
 void DTRTRS_( const char* uplo, const char* trans, const char* diag,
               const MKL_INT* n, const MKL_INT* nrhs, const double* a,
               const MKL_INT* lda, double* b, const MKL_INT* ldb,
-              MKL_INT* info );
+              MKL_INT* info ) NOTHROW;
 void dtrtrs( const char* uplo, const char* trans, const char* diag,
              const MKL_INT* n, const MKL_INT* nrhs, const double* a,
              const MKL_INT* lda, double* b, const MKL_INT* ldb,
-             MKL_INT* info );
+             MKL_INT* info ) NOTHROW;
 void dtrtrs_( const char* uplo, const char* trans, const char* diag,
               const MKL_INT* n, const MKL_INT* nrhs, const double* a,
               const MKL_INT* lda, double* b, const MKL_INT* ldb,
-              MKL_INT* info );
+              MKL_INT* info ) NOTHROW;
 
 void DTRTTF( const char* transr, const char* uplo, const MKL_INT* n,
              const double* a, const MKL_INT* lda, double* arf, MKL_INT* info );
@@ -20154,8 +20167,8 @@ void sgbrfs_( const char* trans, const MKL_INT* n, const MKL_INT* kl,
 void SGBRFSX( const char* trans, const char* equed, const MKL_INT* n,
               const MKL_INT* kl, const MKL_INT* ku, const MKL_INT* nrhs,
               const float* ab, const MKL_INT* ldab, const float* afb,
-              const MKL_INT* ldafb, const MKL_INT* ipiv, const float* r,
-              const float* c, const float* b, const MKL_INT* ldb, float* x,
+              const MKL_INT* ldafb, const MKL_INT* ipiv, float* r,
+              float* c, const float* b, const MKL_INT* ldb, float* x,
               const MKL_INT* ldx, float* rcond, float* berr,
               const MKL_INT* n_err_bnds, float* err_bnds_norm,
               float* err_bnds_comp, const MKL_INT* nparams, float* params,
@@ -20163,8 +20176,8 @@ void SGBRFSX( const char* trans, const char* equed, const MKL_INT* n,
 void SGBRFSX_( const char* trans, const char* equed, const MKL_INT* n,
                const MKL_INT* kl, const MKL_INT* ku, const MKL_INT* nrhs,
                const float* ab, const MKL_INT* ldab, const float* afb,
-               const MKL_INT* ldafb, const MKL_INT* ipiv, const float* r,
-               const float* c, const float* b, const MKL_INT* ldb, float* x,
+               const MKL_INT* ldafb, const MKL_INT* ipiv, float* r,
+               float* c, const float* b, const MKL_INT* ldb, float* x,
                const MKL_INT* ldx, float* rcond, float* berr,
                const MKL_INT* n_err_bnds, float* err_bnds_norm,
                float* err_bnds_comp, const MKL_INT* nparams, float* params,
@@ -20172,8 +20185,8 @@ void SGBRFSX_( const char* trans, const char* equed, const MKL_INT* n,
 void sgbrfsx( const char* trans, const char* equed, const MKL_INT* n,
               const MKL_INT* kl, const MKL_INT* ku, const MKL_INT* nrhs,
               const float* ab, const MKL_INT* ldab, const float* afb,
-              const MKL_INT* ldafb, const MKL_INT* ipiv, const float* r,
-              const float* c, const float* b, const MKL_INT* ldb, float* x,
+              const MKL_INT* ldafb, const MKL_INT* ipiv, float* r,
+              float* c, const float* b, const MKL_INT* ldb, float* x,
               const MKL_INT* ldx, float* rcond, float* berr,
               const MKL_INT* n_err_bnds, float* err_bnds_norm,
               float* err_bnds_comp, const MKL_INT* nparams, float* params,
@@ -20181,8 +20194,8 @@ void sgbrfsx( const char* trans, const char* equed, const MKL_INT* n,
 void sgbrfsx_( const char* trans, const char* equed, const MKL_INT* n,
                const MKL_INT* kl, const MKL_INT* ku, const MKL_INT* nrhs,
                const float* ab, const MKL_INT* ldab, const float* afb,
-               const MKL_INT* ldafb, const MKL_INT* ipiv, const float* r,
-               const float* c, const float* b, const MKL_INT* ldb, float* x,
+               const MKL_INT* ldafb, const MKL_INT* ipiv, float* r,
+               float* c, const float* b, const MKL_INT* ldb, float* x,
                const MKL_INT* ldx, float* rcond, float* berr,
                const MKL_INT* n_err_bnds, float* err_bnds_norm,
                float* err_bnds_comp, const MKL_INT* nparams, float* params,
@@ -20599,19 +20612,19 @@ void sgelqf_( const MKL_INT* m, const MKL_INT* n, float* a, const MKL_INT* lda,
               float* tau, float* work, const MKL_INT* lwork, MKL_INT* info );
 
 void SGELSD( const MKL_INT* m, const MKL_INT* n, const MKL_INT* nrhs,
-             const float* a, const MKL_INT* lda, float* b, const MKL_INT* ldb,
+             float* a, const MKL_INT* lda, float* b, const MKL_INT* ldb,
              float* s, const float* rcond, MKL_INT* rank, float* work,
              const MKL_INT* lwork, MKL_INT* iwork, MKL_INT* info );
 void SGELSD_( const MKL_INT* m, const MKL_INT* n, const MKL_INT* nrhs,
-              const float* a, const MKL_INT* lda, float* b, const MKL_INT* ldb,
+              float* a, const MKL_INT* lda, float* b, const MKL_INT* ldb,
               float* s, const float* rcond, MKL_INT* rank, float* work,
               const MKL_INT* lwork, MKL_INT* iwork, MKL_INT* info );
 void sgelsd( const MKL_INT* m, const MKL_INT* n, const MKL_INT* nrhs,
-             const float* a, const MKL_INT* lda, float* b, const MKL_INT* ldb,
+             float* a, const MKL_INT* lda, float* b, const MKL_INT* ldb,
              float* s, const float* rcond, MKL_INT* rank, float* work,
              const MKL_INT* lwork, MKL_INT* iwork, MKL_INT* info );
 void sgelsd_( const MKL_INT* m, const MKL_INT* n, const MKL_INT* nrhs,
-              const float* a, const MKL_INT* lda, float* b, const MKL_INT* ldb,
+              float* a, const MKL_INT* lda, float* b, const MKL_INT* ldb,
               float* s, const float* rcond, MKL_INT* rank, float* work,
               const MKL_INT* lwork, MKL_INT* iwork, MKL_INT* info );
 
@@ -20740,13 +20753,13 @@ void sgeqr2p_( const MKL_INT* m, const MKL_INT* n, float* a, const MKL_INT* lda,
                float* tau, float* work, MKL_INT* info );
 
 void SGEQRF( const MKL_INT* m, const MKL_INT* n, float* a, const MKL_INT* lda,
-             float* tau, float* work, const MKL_INT* lwork, MKL_INT* info );
+             float* tau, float* work, const MKL_INT* lwork, MKL_INT* info ) NOTHROW;
 void SGEQRF_( const MKL_INT* m, const MKL_INT* n, float* a, const MKL_INT* lda,
-              float* tau, float* work, const MKL_INT* lwork, MKL_INT* info );
+              float* tau, float* work, const MKL_INT* lwork, MKL_INT* info ) NOTHROW;
 void sgeqrf( const MKL_INT* m, const MKL_INT* n, float* a, const MKL_INT* lda,
-             float* tau, float* work, const MKL_INT* lwork, MKL_INT* info );
+             float* tau, float* work, const MKL_INT* lwork, MKL_INT* info ) NOTHROW;
 void sgeqrf_( const MKL_INT* m, const MKL_INT* n, float* a, const MKL_INT* lda,
-              float* tau, float* work, const MKL_INT* lwork, MKL_INT* info );
+              float* tau, float* work, const MKL_INT* lwork, MKL_INT* info ) NOTHROW;
 
 void SGEQRFP( const MKL_INT* m, const MKL_INT* n, float* a, const MKL_INT* lda,
               float* tau, float* work, const MKL_INT* lwork, MKL_INT* info );
@@ -20979,13 +20992,13 @@ void sgetf2_( const MKL_INT* m, const MKL_INT* n, float* a, const MKL_INT* lda,
               MKL_INT* ipiv, MKL_INT* info );
 
 void SGETRF( const MKL_INT* m, const MKL_INT* n, float* a, const MKL_INT* lda,
-             MKL_INT* ipiv, MKL_INT* info );
+             MKL_INT* ipiv, MKL_INT* info ) NOTHROW;
 void SGETRF_( const MKL_INT* m, const MKL_INT* n, float* a, const MKL_INT* lda,
-              MKL_INT* ipiv, MKL_INT* info );
+              MKL_INT* ipiv, MKL_INT* info ) NOTHROW;
 void sgetrf( const MKL_INT* m, const MKL_INT* n, float* a, const MKL_INT* lda,
-             MKL_INT* ipiv, MKL_INT* info );
+             MKL_INT* ipiv, MKL_INT* info ) NOTHROW;
 void sgetrf_( const MKL_INT* m, const MKL_INT* n, float* a, const MKL_INT* lda,
-              MKL_INT* ipiv, MKL_INT* info );
+              MKL_INT* ipiv, MKL_INT* info ) NOTHROW;
 
 void MKL_SGETRFNPI( const MKL_INT* m, const MKL_INT* n, const MKL_INT* nfact,
                     float* a, const MKL_INT* lda, MKL_INT* info );
@@ -20998,16 +21011,16 @@ void mkl_sgetrfnpi_( const MKL_INT* m, const MKL_INT* n, const MKL_INT* nfact,
 
 void SGETRI( const MKL_INT* n, float* a, const MKL_INT* lda,
              const MKL_INT* ipiv, float* work, const MKL_INT* lwork,
-             MKL_INT* info );
+             MKL_INT* info ) NOTHROW;
 void SGETRI_( const MKL_INT* n, float* a, const MKL_INT* lda,
               const MKL_INT* ipiv, float* work, const MKL_INT* lwork,
-              MKL_INT* info );
+              MKL_INT* info ) NOTHROW;
 void sgetri( const MKL_INT* n, float* a, const MKL_INT* lda,
              const MKL_INT* ipiv, float* work, const MKL_INT* lwork,
-             MKL_INT* info );
+             MKL_INT* info ) NOTHROW;
 void sgetri_( const MKL_INT* n, float* a, const MKL_INT* lda,
               const MKL_INT* ipiv, float* work, const MKL_INT* lwork,
-              MKL_INT* info );
+              MKL_INT* info ) NOTHROW;
 
 void SGETRS( const char* trans, const MKL_INT* n, const MKL_INT* nrhs,
              const float* a, const MKL_INT* lda, const MKL_INT* ipiv, float* b,
@@ -23764,16 +23777,16 @@ void sorgql_( const MKL_INT* m, const MKL_INT* n, const MKL_INT* k, float* a,
 
 void SORGQR( const MKL_INT* m, const MKL_INT* n, const MKL_INT* k, float* a,
              const MKL_INT* lda, const float* tau, float* work,
-             const MKL_INT* lwork, MKL_INT* info );
+             const MKL_INT* lwork, MKL_INT* info ) NOTHROW;
 void SORGQR_( const MKL_INT* m, const MKL_INT* n, const MKL_INT* k, float* a,
               const MKL_INT* lda, const float* tau, float* work,
-              const MKL_INT* lwork, MKL_INT* info );
+              const MKL_INT* lwork, MKL_INT* info ) NOTHROW;
 void sorgqr( const MKL_INT* m, const MKL_INT* n, const MKL_INT* k, float* a,
              const MKL_INT* lda, const float* tau, float* work,
-             const MKL_INT* lwork, MKL_INT* info );
+             const MKL_INT* lwork, MKL_INT* info ) NOTHROW;
 void sorgqr_( const MKL_INT* m, const MKL_INT* n, const MKL_INT* k, float* a,
               const MKL_INT* lda, const float* tau, float* work,
-              const MKL_INT* lwork, MKL_INT* info );
+              const MKL_INT* lwork, MKL_INT* info ) NOTHROW;
 
 void SORGR2( const MKL_INT* m, const MKL_INT* n, const MKL_INT* k, float* a,
              const MKL_INT* lda, const float* tau, float* work,
@@ -24277,7 +24290,7 @@ void sporfs_( const char* uplo, const MKL_INT* n, const MKL_INT* nrhs,
 
 void SPORFSX( const char* uplo, const char* equed, const MKL_INT* n,
               const MKL_INT* nrhs, const float* a, const MKL_INT* lda,
-              const float* af, const MKL_INT* ldaf, const float* s,
+              const float* af, const MKL_INT* ldaf, float* s,
               const float* b, const MKL_INT* ldb, float* x, const MKL_INT* ldx,
               float* rcond, float* berr, const MKL_INT* n_err_bnds,
               float* err_bnds_norm, float* err_bnds_comp,
@@ -24285,7 +24298,7 @@ void SPORFSX( const char* uplo, const char* equed, const MKL_INT* n,
               MKL_INT* iwork, MKL_INT* info );
 void SPORFSX_( const char* uplo, const char* equed, const MKL_INT* n,
                const MKL_INT* nrhs, const float* a, const MKL_INT* lda,
-               const float* af, const MKL_INT* ldaf, const float* s,
+               const float* af, const MKL_INT* ldaf, float* s,
                const float* b, const MKL_INT* ldb, float* x,
                const MKL_INT* ldx, float* rcond, float* berr,
                const MKL_INT* n_err_bnds, float* err_bnds_norm,
@@ -24293,7 +24306,7 @@ void SPORFSX_( const char* uplo, const char* equed, const MKL_INT* n,
                float* work, MKL_INT* iwork, MKL_INT* info );
 void sporfsx( const char* uplo, const char* equed, const MKL_INT* n,
               const MKL_INT* nrhs, const float* a, const MKL_INT* lda,
-              const float* af, const MKL_INT* ldaf, const float* s,
+              const float* af, const MKL_INT* ldaf, float* s,
               const float* b, const MKL_INT* ldb, float* x, const MKL_INT* ldx,
               float* rcond, float* berr, const MKL_INT* n_err_bnds,
               float* err_bnds_norm, float* err_bnds_comp,
@@ -24301,7 +24314,7 @@ void sporfsx( const char* uplo, const char* equed, const MKL_INT* n,
               MKL_INT* iwork, MKL_INT* info );
 void sporfsx_( const char* uplo, const char* equed, const MKL_INT* n,
                const MKL_INT* nrhs, const float* a, const MKL_INT* lda,
-               const float* af, const MKL_INT* ldaf, const float* s,
+               const float* af, const MKL_INT* ldaf, float* s,
                const float* b, const MKL_INT* ldb, float* x,
                const MKL_INT* ldx, float* rcond, float* berr,
                const MKL_INT* n_err_bnds, float* err_bnds_norm,
@@ -25220,16 +25233,16 @@ void ssycon_( const char* uplo, const MKL_INT* n, const float* a,
               const MKL_INT* lda, const MKL_INT* ipiv, const float* anorm,
               float* rcond, float* work, MKL_INT* iwork, MKL_INT* info );
 
-void SSYEQUB( char* uplo, const MKL_INT* n, const float* a, const MKL_INT* lda,
+void SSYEQUB( const char* uplo, const MKL_INT* n, const float* a, const MKL_INT* lda,
               float* s, float* scond, float* amax, float* work,
               MKL_INT* info );
-void SSYEQUB_( char* uplo, const MKL_INT* n, const float* a,
+void SSYEQUB_( const char* uplo, const MKL_INT* n, const float* a,
                const MKL_INT* lda, float* s, float* scond, float* amax,
                float* work, MKL_INT* info );
-void ssyequb( char* uplo, const MKL_INT* n, const float* a, const MKL_INT* lda,
+void ssyequb( const char* uplo, const MKL_INT* n, const float* a, const MKL_INT* lda,
               float* s, float* scond, float* amax, float* work,
               MKL_INT* info );
-void ssyequb_( char* uplo, const MKL_INT* n, const float* a,
+void ssyequb_( const char* uplo, const MKL_INT* n, const float* a,
                const MKL_INT* lda, float* s, float* scond, float* amax,
                float* work, MKL_INT* info );
 
@@ -25426,7 +25439,7 @@ void ssyrfs_( const char* uplo, const MKL_INT* n, const MKL_INT* nrhs,
 void SSYRFSX( const char* uplo, const char* equed, const MKL_INT* n,
               const MKL_INT* nrhs, const float* a, const MKL_INT* lda,
               const float* af, const MKL_INT* ldaf, const MKL_INT* ipiv,
-              const float* s, const float* b, const MKL_INT* ldb, float* x,
+              float* s, const float* b, const MKL_INT* ldb, float* x,
               const MKL_INT* ldx, float* rcond, float* berr,
               const MKL_INT* n_err_bnds, float* err_bnds_norm,
               float* err_bnds_comp, const MKL_INT* nparams, float* params,
@@ -25434,7 +25447,7 @@ void SSYRFSX( const char* uplo, const char* equed, const MKL_INT* n,
 void SSYRFSX_( const char* uplo, const char* equed, const MKL_INT* n,
                const MKL_INT* nrhs, const float* a, const MKL_INT* lda,
                const float* af, const MKL_INT* ldaf, const MKL_INT* ipiv,
-               const float* s, const float* b, const MKL_INT* ldb, float* x,
+               float* s, const float* b, const MKL_INT* ldb, float* x,
                const MKL_INT* ldx, float* rcond, float* berr,
                const MKL_INT* n_err_bnds, float* err_bnds_norm,
                float* err_bnds_comp, const MKL_INT* nparams, float* params,
@@ -25442,7 +25455,7 @@ void SSYRFSX_( const char* uplo, const char* equed, const MKL_INT* n,
 void ssyrfsx( const char* uplo, const char* equed, const MKL_INT* n,
               const MKL_INT* nrhs, const float* a, const MKL_INT* lda,
               const float* af, const MKL_INT* ldaf, const MKL_INT* ipiv,
-              const float* s, const float* b, const MKL_INT* ldb, float* x,
+              float* s, const float* b, const MKL_INT* ldb, float* x,
               const MKL_INT* ldx, float* rcond, float* berr,
               const MKL_INT* n_err_bnds, float* err_bnds_norm,
               float* err_bnds_comp, const MKL_INT* nparams, float* params,
@@ -25450,7 +25463,7 @@ void ssyrfsx( const char* uplo, const char* equed, const MKL_INT* n,
 void ssyrfsx_( const char* uplo, const char* equed, const MKL_INT* n,
                const MKL_INT* nrhs, const float* a, const MKL_INT* lda,
                const float* af, const MKL_INT* ldaf, const MKL_INT* ipiv,
-               const float* s, const float* b, const MKL_INT* ldb, float* x,
+               float* s, const float* b, const MKL_INT* ldb, float* x,
                const MKL_INT* ldx, float* rcond, float* berr,
                const MKL_INT* n_err_bnds, float* err_bnds_norm,
                float* err_bnds_comp, const MKL_INT* nparams, float* params,
@@ -25494,7 +25507,7 @@ void ssysvx_( const char* fact, const char* uplo, const MKL_INT* n,
               float* ferr, float* berr, float* work, const MKL_INT* lwork,
               MKL_INT* iwork, MKL_INT* info );
 
-void SSYSVXX( const char* fact, char* uplo, const MKL_INT* n,
+void SSYSVXX( const char* fact, const char* uplo, const MKL_INT* n,
               const MKL_INT* nrhs, float* a, const MKL_INT* lda, float* af,
               const MKL_INT* ldaf, MKL_INT* ipiv, char* equed, float* s,
               float* b, const MKL_INT* ldb, float* x, const MKL_INT* ldx,
@@ -25502,7 +25515,7 @@ void SSYSVXX( const char* fact, char* uplo, const MKL_INT* n,
               const MKL_INT* n_err_bnds, float* err_bnds_norm,
               float* err_bnds_comp, const MKL_INT* nparams, float* params,
               float* work, MKL_INT* iwork, MKL_INT* info );
-void SSYSVXX_( const char* fact, char* uplo, const MKL_INT* n,
+void SSYSVXX_( const char* fact, const char* uplo, const MKL_INT* n,
                const MKL_INT* nrhs, float* a, const MKL_INT* lda, float* af,
                const MKL_INT* ldaf, MKL_INT* ipiv, char* equed, float* s,
                float* b, const MKL_INT* ldb, float* x, const MKL_INT* ldx,
@@ -25510,7 +25523,7 @@ void SSYSVXX_( const char* fact, char* uplo, const MKL_INT* n,
                const MKL_INT* n_err_bnds, float* err_bnds_norm,
                float* err_bnds_comp, const MKL_INT* nparams, float* params,
                float* work, MKL_INT* iwork, MKL_INT* info );
-void ssysvxx( const char* fact, char* uplo, const MKL_INT* n,
+void ssysvxx( const char* fact, const char* uplo, const MKL_INT* n,
               const MKL_INT* nrhs, float* a, const MKL_INT* lda, float* af,
               const MKL_INT* ldaf, MKL_INT* ipiv, char* equed, float* s,
               float* b, const MKL_INT* ldb, float* x, const MKL_INT* ldx,
@@ -25518,7 +25531,7 @@ void ssysvxx( const char* fact, char* uplo, const MKL_INT* n,
               const MKL_INT* n_err_bnds, float* err_bnds_norm,
               float* err_bnds_comp, const MKL_INT* nparams, float* params,
               float* work, MKL_INT* iwork, MKL_INT* info );
-void ssysvxx_( const char* fact, char* uplo, const MKL_INT* n,
+void ssysvxx_( const char* fact, const char* uplo, const MKL_INT* n,
                const MKL_INT* nrhs, float* a, const MKL_INT* lda, float* af,
                const MKL_INT* ldaf, MKL_INT* ipiv, char* equed, float* s,
                float* b, const MKL_INT* ldb, float* x, const MKL_INT* ldx,
@@ -26121,18 +26134,18 @@ void strtri_( const char* uplo, const char* diag, const MKL_INT* n, float* a,
 
 void STRTRS( const char* uplo, const char* trans, const char* diag,
              const MKL_INT* n, const MKL_INT* nrhs, const float* a,
-             const MKL_INT* lda, float* b, const MKL_INT* ldb, MKL_INT* info );
+             const MKL_INT* lda, float* b, const MKL_INT* ldb, MKL_INT* info ) NOTHROW;
 void STRTRS_( const char* uplo, const char* trans, const char* diag,
               const MKL_INT* n, const MKL_INT* nrhs, const float* a,
               const MKL_INT* lda, float* b, const MKL_INT* ldb,
-              MKL_INT* info );
+              MKL_INT* info ) NOTHROW;
 void strtrs( const char* uplo, const char* trans, const char* diag,
              const MKL_INT* n, const MKL_INT* nrhs, const float* a,
-             const MKL_INT* lda, float* b, const MKL_INT* ldb, MKL_INT* info );
+             const MKL_INT* lda, float* b, const MKL_INT* ldb, MKL_INT* info ) NOTHROW;
 void strtrs_( const char* uplo, const char* trans, const char* diag,
               const MKL_INT* n, const MKL_INT* nrhs, const float* a,
               const MKL_INT* lda, float* b, const MKL_INT* ldb,
-              MKL_INT* info );
+              MKL_INT* info ) NOTHROW;
 
 void STRTTF( const char* transr, const char* uplo, const MKL_INT* n,
              const float* a, const MKL_INT* lda, float* arf, MKL_INT* info );
@@ -26360,7 +26373,7 @@ void ZGBRFSX( const char* trans, const char* equed, const MKL_INT* n,
               const MKL_INT* kl, const MKL_INT* ku, const MKL_INT* nrhs,
               const MKL_Complex16* ab, const MKL_INT* ldab,
               const MKL_Complex16* afb, const MKL_INT* ldafb,
-              const MKL_INT* ipiv, const double* r, const double* c,
+              const MKL_INT* ipiv, double* r, double* c,
               const MKL_Complex16* b, const MKL_INT* ldb, MKL_Complex16* x,
               const MKL_INT* ldx, double* rcond, double* berr,
               const MKL_INT* n_err_bnds, double* err_bnds_norm,
@@ -26370,7 +26383,7 @@ void ZGBRFSX_( const char* trans, const char* equed, const MKL_INT* n,
                const MKL_INT* kl, const MKL_INT* ku, const MKL_INT* nrhs,
                const MKL_Complex16* ab, const MKL_INT* ldab,
                const MKL_Complex16* afb, const MKL_INT* ldafb,
-               const MKL_INT* ipiv, const double* r, const double* c,
+               const MKL_INT* ipiv, double* r, double* c,
                const MKL_Complex16* b, const MKL_INT* ldb, MKL_Complex16* x,
                const MKL_INT* ldx, double* rcond, double* berr,
                const MKL_INT* n_err_bnds, double* err_bnds_norm,
@@ -26380,7 +26393,7 @@ void zgbrfsx( const char* trans, const char* equed, const MKL_INT* n,
               const MKL_INT* kl, const MKL_INT* ku, const MKL_INT* nrhs,
               const MKL_Complex16* ab, const MKL_INT* ldab,
               const MKL_Complex16* afb, const MKL_INT* ldafb,
-              const MKL_INT* ipiv, const double* r, const double* c,
+              const MKL_INT* ipiv, double* r, double* c,
               const MKL_Complex16* b, const MKL_INT* ldb, MKL_Complex16* x,
               const MKL_INT* ldx, double* rcond, double* berr,
               const MKL_INT* n_err_bnds, double* err_bnds_norm,
@@ -26390,7 +26403,7 @@ void zgbrfsx_( const char* trans, const char* equed, const MKL_INT* n,
                const MKL_INT* kl, const MKL_INT* ku, const MKL_INT* nrhs,
                const MKL_Complex16* ab, const MKL_INT* ldab,
                const MKL_Complex16* afb, const MKL_INT* ldafb,
-               const MKL_INT* ipiv, const double* r, const double* c,
+               const MKL_INT* ipiv, double* r, double* c,
                const MKL_Complex16* b, const MKL_INT* ldb, MKL_Complex16* x,
                const MKL_INT* ldx, double* rcond, double* berr,
                const MKL_INT* n_err_bnds, double* err_bnds_norm,
@@ -26835,22 +26848,22 @@ void zgelqf_( const MKL_INT* m, const MKL_INT* n, MKL_Complex16* a,
               const MKL_INT* lwork, MKL_INT* info );
 
 void ZGELSD( const MKL_INT* m, const MKL_INT* n, const MKL_INT* nrhs,
-             const MKL_Complex16* a, const MKL_INT* lda, MKL_Complex16* b,
+             MKL_Complex16* a, const MKL_INT* lda, MKL_Complex16* b,
              const MKL_INT* ldb, double* s, const double* rcond, MKL_INT* rank,
              MKL_Complex16* work, const MKL_INT* lwork, double* rwork,
              MKL_INT* iwork, MKL_INT* info );
 void ZGELSD_( const MKL_INT* m, const MKL_INT* n, const MKL_INT* nrhs,
-              const MKL_Complex16* a, const MKL_INT* lda, MKL_Complex16* b,
+              MKL_Complex16* a, const MKL_INT* lda, MKL_Complex16* b,
               const MKL_INT* ldb, double* s, const double* rcond,
               MKL_INT* rank, MKL_Complex16* work, const MKL_INT* lwork,
               double* rwork, MKL_INT* iwork, MKL_INT* info );
 void zgelsd( const MKL_INT* m, const MKL_INT* n, const MKL_INT* nrhs,
-             const MKL_Complex16* a, const MKL_INT* lda, MKL_Complex16* b,
+             MKL_Complex16* a, const MKL_INT* lda, MKL_Complex16* b,
              const MKL_INT* ldb, double* s, const double* rcond, MKL_INT* rank,
              MKL_Complex16* work, const MKL_INT* lwork, double* rwork,
              MKL_INT* iwork, MKL_INT* info );
 void zgelsd_( const MKL_INT* m, const MKL_INT* n, const MKL_INT* nrhs,
-              const MKL_Complex16* a, const MKL_INT* lda, MKL_Complex16* b,
+              MKL_Complex16* a, const MKL_INT* lda, MKL_Complex16* b,
               const MKL_INT* ldb, double* s, const double* rcond,
               MKL_INT* rank, MKL_Complex16* work, const MKL_INT* lwork,
               double* rwork, MKL_INT* iwork, MKL_INT* info );
@@ -27019,16 +27032,16 @@ void zgeqr2p_( const MKL_INT* m, const MKL_INT* n, MKL_Complex16* a,
 
 void ZGEQRF( const MKL_INT* m, const MKL_INT* n, MKL_Complex16* a,
              const MKL_INT* lda, MKL_Complex16* tau, MKL_Complex16* work,
-             const MKL_INT* lwork, MKL_INT* info );
+             const MKL_INT* lwork, MKL_INT* info ) NOTHROW;
 void ZGEQRF_( const MKL_INT* m, const MKL_INT* n, MKL_Complex16* a,
               const MKL_INT* lda, MKL_Complex16* tau, MKL_Complex16* work,
-              const MKL_INT* lwork, MKL_INT* info );
+              const MKL_INT* lwork, MKL_INT* info ) NOTHROW;
 void zgeqrf( const MKL_INT* m, const MKL_INT* n, MKL_Complex16* a,
              const MKL_INT* lda, MKL_Complex16* tau, MKL_Complex16* work,
-             const MKL_INT* lwork, MKL_INT* info );
+             const MKL_INT* lwork, MKL_INT* info ) NOTHROW;
 void zgeqrf_( const MKL_INT* m, const MKL_INT* n, MKL_Complex16* a,
               const MKL_INT* lda, MKL_Complex16* tau, MKL_Complex16* work,
-              const MKL_INT* lwork, MKL_INT* info );
+              const MKL_INT* lwork, MKL_INT* info ) NOTHROW;
 
 void ZGEQRFP( const MKL_INT* m, const MKL_INT* n, MKL_Complex16* a,
               const MKL_INT* lda, MKL_Complex16* tau, MKL_Complex16* work,
@@ -27284,13 +27297,13 @@ void zgetf2_( const MKL_INT* m, const MKL_INT* n, MKL_Complex16* a,
               const MKL_INT* lda, MKL_INT* ipiv, MKL_INT* info );
 
 void ZGETRF( const MKL_INT* m, const MKL_INT* n, MKL_Complex16* a,
-             const MKL_INT* lda, MKL_INT* ipiv, MKL_INT* info );
+             const MKL_INT* lda, MKL_INT* ipiv, MKL_INT* info ) NOTHROW;
 void ZGETRF_( const MKL_INT* m, const MKL_INT* n, MKL_Complex16* a,
-              const MKL_INT* lda, MKL_INT* ipiv, MKL_INT* info );
+              const MKL_INT* lda, MKL_INT* ipiv, MKL_INT* info ) NOTHROW;
 void zgetrf( const MKL_INT* m, const MKL_INT* n, MKL_Complex16* a,
-             const MKL_INT* lda, MKL_INT* ipiv, MKL_INT* info );
+             const MKL_INT* lda, MKL_INT* ipiv, MKL_INT* info ) NOTHROW;
 void zgetrf_( const MKL_INT* m, const MKL_INT* n, MKL_Complex16* a,
-              const MKL_INT* lda, MKL_INT* ipiv, MKL_INT* info );
+              const MKL_INT* lda, MKL_INT* ipiv, MKL_INT* info ) NOTHROW;
 
 void MKL_ZGETRFNPI( const MKL_INT* m, const MKL_INT* n, const MKL_INT* nfact,
                     MKL_Complex16* a, const MKL_INT* lda, MKL_INT* info );
@@ -27303,16 +27316,16 @@ void mkl_zgetrfnpi_( const MKL_INT* m, const MKL_INT* n, const MKL_INT* nfact,
 
 void ZGETRI( const MKL_INT* n, MKL_Complex16* a, const MKL_INT* lda,
              const MKL_INT* ipiv, MKL_Complex16* work, const MKL_INT* lwork,
-             MKL_INT* info );
+             MKL_INT* info ) NOTHROW;
 void ZGETRI_( const MKL_INT* n, MKL_Complex16* a, const MKL_INT* lda,
               const MKL_INT* ipiv, MKL_Complex16* work, const MKL_INT* lwork,
-              MKL_INT* info );
+              MKL_INT* info ) NOTHROW;
 void zgetri( const MKL_INT* n, MKL_Complex16* a, const MKL_INT* lda,
              const MKL_INT* ipiv, MKL_Complex16* work, const MKL_INT* lwork,
-             MKL_INT* info );
+             MKL_INT* info ) NOTHROW;
 void zgetri_( const MKL_INT* n, MKL_Complex16* a, const MKL_INT* lda,
               const MKL_INT* ipiv, MKL_Complex16* work, const MKL_INT* lwork,
-              MKL_INT* info );
+              MKL_INT* info ) NOTHROW;
 
 void ZGETRS( const char* trans, const MKL_INT* n, const MKL_INT* nrhs,
              const MKL_Complex16* a, const MKL_INT* lda, const MKL_INT* ipiv,
@@ -28010,16 +28023,16 @@ void zhecon_( const char* uplo, const MKL_INT* n, const MKL_Complex16* a,
               const MKL_INT* lda, const MKL_INT* ipiv, const double* anorm,
               double* rcond, MKL_Complex16* work, MKL_INT* info );
 
-void ZHEEQUB( char* uplo, const MKL_INT* n, const MKL_Complex16* a,
+void ZHEEQUB( const char* uplo, const MKL_INT* n, const MKL_Complex16* a,
               const MKL_INT* lda, double* s, double* scond, double* amax,
               MKL_Complex16* work, MKL_INT* info );
-void ZHEEQUB_( char* uplo, const MKL_INT* n, const MKL_Complex16* a,
+void ZHEEQUB_( const char* uplo, const MKL_INT* n, const MKL_Complex16* a,
                const MKL_INT* lda, double* s, double* scond, double* amax,
                MKL_Complex16* work, MKL_INT* info );
-void zheequb( char* uplo, const MKL_INT* n, const MKL_Complex16* a,
+void zheequb( const char* uplo, const MKL_INT* n, const MKL_Complex16* a,
               const MKL_INT* lda, double* s, double* scond, double* amax,
               MKL_Complex16* work, MKL_INT* info );
-void zheequb_( char* uplo, const MKL_INT* n, const MKL_Complex16* a,
+void zheequb_( const char* uplo, const MKL_INT* n, const MKL_Complex16* a,
                const MKL_INT* lda, double* s, double* scond, double* amax,
                MKL_Complex16* work, MKL_INT* info );
 
@@ -28124,29 +28137,29 @@ void zheevx_( const char* jobz, const char* range, const char* uplo,
               MKL_INT* ifail, MKL_INT* info );
 
 void ZHEGS2( const MKL_INT* itype, const char* uplo, const MKL_INT* n,
-             MKL_Complex16* a, const MKL_INT* lda, const MKL_Complex16* b,
+             MKL_Complex16* a, const MKL_INT* lda, MKL_Complex16* b,
              const MKL_INT* ldb, MKL_INT* info );
 void ZHEGS2_( const MKL_INT* itype, const char* uplo, const MKL_INT* n,
-              MKL_Complex16* a, const MKL_INT* lda, const MKL_Complex16* b,
+              MKL_Complex16* a, const MKL_INT* lda, MKL_Complex16* b,
               const MKL_INT* ldb, MKL_INT* info );
 void zhegs2( const MKL_INT* itype, const char* uplo, const MKL_INT* n,
-             MKL_Complex16* a, const MKL_INT* lda, const MKL_Complex16* b,
+             MKL_Complex16* a, const MKL_INT* lda, MKL_Complex16* b,
              const MKL_INT* ldb, MKL_INT* info );
 void zhegs2_( const MKL_INT* itype, const char* uplo, const MKL_INT* n,
-              MKL_Complex16* a, const MKL_INT* lda, const MKL_Complex16* b,
+              MKL_Complex16* a, const MKL_INT* lda, MKL_Complex16* b,
               const MKL_INT* ldb, MKL_INT* info );
 
 void ZHEGST( const MKL_INT* itype, const char* uplo, const MKL_INT* n,
-             MKL_Complex16* a, const MKL_INT* lda, const MKL_Complex16* b,
+             MKL_Complex16* a, const MKL_INT* lda, MKL_Complex16* b,
              const MKL_INT* ldb, MKL_INT* info );
 void ZHEGST_( const MKL_INT* itype, const char* uplo, const MKL_INT* n,
-              MKL_Complex16* a, const MKL_INT* lda, const MKL_Complex16* b,
+              MKL_Complex16* a, const MKL_INT* lda, MKL_Complex16* b,
               const MKL_INT* ldb, MKL_INT* info );
 void zhegst( const MKL_INT* itype, const char* uplo, const MKL_INT* n,
-             MKL_Complex16* a, const MKL_INT* lda, const MKL_Complex16* b,
+             MKL_Complex16* a, const MKL_INT* lda, MKL_Complex16* b,
              const MKL_INT* ldb, MKL_INT* info );
 void zhegst_( const MKL_INT* itype, const char* uplo, const MKL_INT* n,
-              MKL_Complex16* a, const MKL_INT* lda, const MKL_Complex16* b,
+              MKL_Complex16* a, const MKL_INT* lda, MKL_Complex16* b,
               const MKL_INT* ldb, MKL_INT* info );
 
 void ZHEGVD( const MKL_INT* itype, const char* jobz, const char* uplo,
@@ -28256,7 +28269,7 @@ void zherfs_( const char* uplo, const MKL_INT* n, const MKL_INT* nrhs,
 void ZHERFSX( const char* uplo, const char* equed, const MKL_INT* n,
               const MKL_INT* nrhs, const MKL_Complex16* a, const MKL_INT* lda,
               const MKL_Complex16* af, const MKL_INT* ldaf,
-              const MKL_INT* ipiv, const double* s, const MKL_Complex16* b,
+              const MKL_INT* ipiv, double* s, const MKL_Complex16* b,
               const MKL_INT* ldb, MKL_Complex16* x, const MKL_INT* ldx,
               double* rcond, double* berr, const MKL_INT* n_err_bnds,
               double* err_bnds_norm, double* err_bnds_comp,
@@ -28265,7 +28278,7 @@ void ZHERFSX( const char* uplo, const char* equed, const MKL_INT* n,
 void ZHERFSX_( const char* uplo, const char* equed, const MKL_INT* n,
                const MKL_INT* nrhs, const MKL_Complex16* a, const MKL_INT* lda,
                const MKL_Complex16* af, const MKL_INT* ldaf,
-               const MKL_INT* ipiv, const double* s, const MKL_Complex16* b,
+               const MKL_INT* ipiv, double* s, const MKL_Complex16* b,
                const MKL_INT* ldb, MKL_Complex16* x, const MKL_INT* ldx,
                double* rcond, double* berr, const MKL_INT* n_err_bnds,
                double* err_bnds_norm, double* err_bnds_comp,
@@ -28274,7 +28287,7 @@ void ZHERFSX_( const char* uplo, const char* equed, const MKL_INT* n,
 void zherfsx( const char* uplo, const char* equed, const MKL_INT* n,
               const MKL_INT* nrhs, const MKL_Complex16* a, const MKL_INT* lda,
               const MKL_Complex16* af, const MKL_INT* ldaf,
-              const MKL_INT* ipiv, const double* s, const MKL_Complex16* b,
+              const MKL_INT* ipiv, double* s, const MKL_Complex16* b,
               const MKL_INT* ldb, MKL_Complex16* x, const MKL_INT* ldx,
               double* rcond, double* berr, const MKL_INT* n_err_bnds,
               double* err_bnds_norm, double* err_bnds_comp,
@@ -28283,7 +28296,7 @@ void zherfsx( const char* uplo, const char* equed, const MKL_INT* n,
 void zherfsx_( const char* uplo, const char* equed, const MKL_INT* n,
                const MKL_INT* nrhs, const MKL_Complex16* a, const MKL_INT* lda,
                const MKL_Complex16* af, const MKL_INT* ldaf,
-               const MKL_INT* ipiv, const double* s, const MKL_Complex16* b,
+               const MKL_INT* ipiv, double* s, const MKL_Complex16* b,
                const MKL_INT* ldb, MKL_Complex16* x, const MKL_INT* ldx,
                double* rcond, double* berr, const MKL_INT* n_err_bnds,
                double* err_bnds_norm, double* err_bnds_comp,
@@ -28336,7 +28349,7 @@ void zhesvx_( const char* fact, const char* uplo, const MKL_INT* n,
               MKL_Complex16* work, const MKL_INT* lwork, double* rwork,
               MKL_INT* info );
 
-void ZHESVXX( const char* fact, char* uplo, const MKL_INT* n,
+void ZHESVXX( const char* fact, const char* uplo, const MKL_INT* n,
               const MKL_INT* nrhs, MKL_Complex16* a, const MKL_INT* lda,
               MKL_Complex16* af, const MKL_INT* ldaf, MKL_INT* ipiv,
               char* equed, double* s, MKL_Complex16* b, const MKL_INT* ldb,
@@ -28345,7 +28358,7 @@ void ZHESVXX( const char* fact, char* uplo, const MKL_INT* n,
               double* err_bnds_norm, double* err_bnds_comp,
               const MKL_INT* nparams, double* params, MKL_Complex16* work,
               double* rwork, MKL_INT* info );
-void ZHESVXX_( const char* fact, char* uplo, const MKL_INT* n,
+void ZHESVXX_( const char* fact, const char* uplo, const MKL_INT* n,
                const MKL_INT* nrhs, MKL_Complex16* a, const MKL_INT* lda,
                MKL_Complex16* af, const MKL_INT* ldaf, MKL_INT* ipiv,
                char* equed, double* s, MKL_Complex16* b, const MKL_INT* ldb,
@@ -28354,7 +28367,7 @@ void ZHESVXX_( const char* fact, char* uplo, const MKL_INT* n,
                double* err_bnds_norm, double* err_bnds_comp,
                const MKL_INT* nparams, double* params, MKL_Complex16* work,
                double* rwork, MKL_INT* info );
-void zhesvxx( const char* fact, char* uplo, const MKL_INT* n,
+void zhesvxx( const char* fact, const char* uplo, const MKL_INT* n,
               const MKL_INT* nrhs, MKL_Complex16* a, const MKL_INT* lda,
               MKL_Complex16* af, const MKL_INT* ldaf, MKL_INT* ipiv,
               char* equed, double* s, MKL_Complex16* b, const MKL_INT* ldb,
@@ -28363,7 +28376,7 @@ void zhesvxx( const char* fact, char* uplo, const MKL_INT* n,
               double* err_bnds_norm, double* err_bnds_comp,
               const MKL_INT* nparams, double* params, MKL_Complex16* work,
               double* rwork, MKL_INT* info );
-void zhesvxx_( const char* fact, char* uplo, const MKL_INT* n,
+void zhesvxx_( const char* fact, const char* uplo, const MKL_INT* n,
                const MKL_INT* nrhs, MKL_Complex16* a, const MKL_INT* lda,
                MKL_Complex16* af, const MKL_INT* ldaf, MKL_INT* ipiv,
                char* equed, double* s, MKL_Complex16* b, const MKL_INT* ldb,
@@ -30451,7 +30464,7 @@ void zporfs_( const char* uplo, const MKL_INT* n, const MKL_INT* nrhs,
 
 void ZPORFSX( const char* uplo, const char* equed, const MKL_INT* n,
               const MKL_INT* nrhs, const MKL_Complex16* a, const MKL_INT* lda,
-              const MKL_Complex16* af, const MKL_INT* ldaf, const double* s,
+              const MKL_Complex16* af, const MKL_INT* ldaf, double* s,
               const MKL_Complex16* b, const MKL_INT* ldb, MKL_Complex16* x,
               const MKL_INT* ldx, double* rcond, double* berr,
               const MKL_INT* n_err_bnds, double* err_bnds_norm,
@@ -30459,7 +30472,7 @@ void ZPORFSX( const char* uplo, const char* equed, const MKL_INT* n,
               MKL_Complex16* work, double* rwork, MKL_INT* info );
 void ZPORFSX_( const char* uplo, const char* equed, const MKL_INT* n,
                const MKL_INT* nrhs, const MKL_Complex16* a, const MKL_INT* lda,
-               const MKL_Complex16* af, const MKL_INT* ldaf, const double* s,
+               const MKL_Complex16* af, const MKL_INT* ldaf, double* s,
                const MKL_Complex16* b, const MKL_INT* ldb, MKL_Complex16* x,
                const MKL_INT* ldx, double* rcond, double* berr,
                const MKL_INT* n_err_bnds, double* err_bnds_norm,
@@ -30467,7 +30480,7 @@ void ZPORFSX_( const char* uplo, const char* equed, const MKL_INT* n,
                MKL_Complex16* work, double* rwork, MKL_INT* info );
 void zporfsx( const char* uplo, const char* equed, const MKL_INT* n,
               const MKL_INT* nrhs, const MKL_Complex16* a, const MKL_INT* lda,
-              const MKL_Complex16* af, const MKL_INT* ldaf, const double* s,
+              const MKL_Complex16* af, const MKL_INT* ldaf, double* s,
               const MKL_Complex16* b, const MKL_INT* ldb, MKL_Complex16* x,
               const MKL_INT* ldx, double* rcond, double* berr,
               const MKL_INT* n_err_bnds, double* err_bnds_norm,
@@ -30475,7 +30488,7 @@ void zporfsx( const char* uplo, const char* equed, const MKL_INT* n,
               MKL_Complex16* work, double* rwork, MKL_INT* info );
 void zporfsx_( const char* uplo, const char* equed, const MKL_INT* n,
                const MKL_INT* nrhs, const MKL_Complex16* a, const MKL_INT* lda,
-               const MKL_Complex16* af, const MKL_INT* ldaf, const double* s,
+               const MKL_Complex16* af, const MKL_INT* ldaf, double* s,
                const MKL_Complex16* b, const MKL_INT* ldb, MKL_Complex16* x,
                const MKL_INT* ldx, double* rcond, double* berr,
                const MKL_INT* n_err_bnds, double* err_bnds_norm,
@@ -31095,16 +31108,16 @@ void zsycon_( const char* uplo, const MKL_INT* n, const MKL_Complex16* a,
               const MKL_INT* lda, const MKL_INT* ipiv, const double* anorm,
               double* rcond, MKL_Complex16* work, MKL_INT* info );
 
-void ZSYEQUB( char* uplo, const MKL_INT* n, const MKL_Complex16* a,
+void ZSYEQUB( const char* uplo, const MKL_INT* n, const MKL_Complex16* a,
               const MKL_INT* lda, double* s, double* scond, double* amax,
               MKL_Complex16* work, MKL_INT* info );
-void ZSYEQUB_( char* uplo, const MKL_INT* n, const MKL_Complex16* a,
+void ZSYEQUB_( const char* uplo, const MKL_INT* n, const MKL_Complex16* a,
                const MKL_INT* lda, double* s, double* scond, double* amax,
                MKL_Complex16* work, MKL_INT* info );
-void zsyequb( char* uplo, const MKL_INT* n, const MKL_Complex16* a,
+void zsyequb( const char* uplo, const MKL_INT* n, const MKL_Complex16* a,
               const MKL_INT* lda, double* s, double* scond, double* amax,
               MKL_Complex16* work, MKL_INT* info );
-void zsyequb_( char* uplo, const MKL_INT* n, const MKL_Complex16* a,
+void zsyequb_( const char* uplo, const MKL_INT* n, const MKL_Complex16* a,
                const MKL_INT* lda, double* s, double* scond, double* amax,
                MKL_Complex16* work, MKL_INT* info );
 
@@ -31168,7 +31181,7 @@ void zsyrfs_( const char* uplo, const MKL_INT* n, const MKL_INT* nrhs,
 void ZSYRFSX( const char* uplo, const char* equed, const MKL_INT* n,
               const MKL_INT* nrhs, const MKL_Complex16* a, const MKL_INT* lda,
               const MKL_Complex16* af, const MKL_INT* ldaf,
-              const MKL_INT* ipiv, const double* s, const MKL_Complex16* b,
+              const MKL_INT* ipiv, double* s, const MKL_Complex16* b,
               const MKL_INT* ldb, MKL_Complex16* x, const MKL_INT* ldx,
               double* rcond, double* berr, const MKL_INT* n_err_bnds,
               double* err_bnds_norm, double* err_bnds_comp,
@@ -31177,7 +31190,7 @@ void ZSYRFSX( const char* uplo, const char* equed, const MKL_INT* n,
 void ZSYRFSX_( const char* uplo, const char* equed, const MKL_INT* n,
                const MKL_INT* nrhs, const MKL_Complex16* a, const MKL_INT* lda,
                const MKL_Complex16* af, const MKL_INT* ldaf,
-               const MKL_INT* ipiv, const double* s, const MKL_Complex16* b,
+               const MKL_INT* ipiv, double* s, const MKL_Complex16* b,
                const MKL_INT* ldb, MKL_Complex16* x, const MKL_INT* ldx,
                double* rcond, double* berr, const MKL_INT* n_err_bnds,
                double* err_bnds_norm, double* err_bnds_comp,
@@ -31186,7 +31199,7 @@ void ZSYRFSX_( const char* uplo, const char* equed, const MKL_INT* n,
 void zsyrfsx( const char* uplo, const char* equed, const MKL_INT* n,
               const MKL_INT* nrhs, const MKL_Complex16* a, const MKL_INT* lda,
               const MKL_Complex16* af, const MKL_INT* ldaf,
-              const MKL_INT* ipiv, const double* s, const MKL_Complex16* b,
+              const MKL_INT* ipiv, double* s, const MKL_Complex16* b,
               const MKL_INT* ldb, MKL_Complex16* x, const MKL_INT* ldx,
               double* rcond, double* berr, const MKL_INT* n_err_bnds,
               double* err_bnds_norm, double* err_bnds_comp,
@@ -31195,7 +31208,7 @@ void zsyrfsx( const char* uplo, const char* equed, const MKL_INT* n,
 void zsyrfsx_( const char* uplo, const char* equed, const MKL_INT* n,
                const MKL_INT* nrhs, const MKL_Complex16* a, const MKL_INT* lda,
                const MKL_Complex16* af, const MKL_INT* ldaf,
-               const MKL_INT* ipiv, const double* s, const MKL_Complex16* b,
+               const MKL_INT* ipiv, double* s, const MKL_Complex16* b,
                const MKL_INT* ldb, MKL_Complex16* x, const MKL_INT* ldx,
                double* rcond, double* berr, const MKL_INT* n_err_bnds,
                double* err_bnds_norm, double* err_bnds_comp,
@@ -31248,7 +31261,7 @@ void zsysvx_( const char* fact, const char* uplo, const MKL_INT* n,
               MKL_Complex16* work, const MKL_INT* lwork, double* rwork,
               MKL_INT* info );
 
-void ZSYSVXX( const char* fact, char* uplo, const MKL_INT* n,
+void ZSYSVXX( const char* fact, const char* uplo, const MKL_INT* n,
               const MKL_INT* nrhs, MKL_Complex16* a, const MKL_INT* lda,
               MKL_Complex16* af, const MKL_INT* ldaf, MKL_INT* ipiv,
               char* equed, double* s, MKL_Complex16* b, const MKL_INT* ldb,
@@ -31257,7 +31270,7 @@ void ZSYSVXX( const char* fact, char* uplo, const MKL_INT* n,
               double* err_bnds_norm, double* err_bnds_comp,
               const MKL_INT* nparams, double* params, MKL_Complex16* work,
               double* rwork, MKL_INT* info );
-void ZSYSVXX_( const char* fact, char* uplo, const MKL_INT* n,
+void ZSYSVXX_( const char* fact, const char* uplo, const MKL_INT* n,
                const MKL_INT* nrhs, MKL_Complex16* a, const MKL_INT* lda,
                MKL_Complex16* af, const MKL_INT* ldaf, MKL_INT* ipiv,
                char* equed, double* s, MKL_Complex16* b, const MKL_INT* ldb,
@@ -31266,7 +31279,7 @@ void ZSYSVXX_( const char* fact, char* uplo, const MKL_INT* n,
                double* err_bnds_norm, double* err_bnds_comp,
                const MKL_INT* nparams, double* params, MKL_Complex16* work,
                double* rwork, MKL_INT* info );
-void zsysvxx( const char* fact, char* uplo, const MKL_INT* n,
+void zsysvxx( const char* fact, const char* uplo, const MKL_INT* n,
               const MKL_INT* nrhs, MKL_Complex16* a, const MKL_INT* lda,
               MKL_Complex16* af, const MKL_INT* ldaf, MKL_INT* ipiv,
               char* equed, double* s, MKL_Complex16* b, const MKL_INT* ldb,
@@ -31275,7 +31288,7 @@ void zsysvxx( const char* fact, char* uplo, const MKL_INT* n,
               double* err_bnds_norm, double* err_bnds_comp,
               const MKL_INT* nparams, double* params, MKL_Complex16* work,
               double* rwork, MKL_INT* info );
-void zsysvxx_( const char* fact, char* uplo, const MKL_INT* n,
+void zsysvxx_( const char* fact, const char* uplo, const MKL_INT* n,
                const MKL_INT* nrhs, MKL_Complex16* a, const MKL_INT* lda,
                MKL_Complex16* af, const MKL_INT* ldaf, MKL_INT* ipiv,
                char* equed, double* s, MKL_Complex16* b, const MKL_INT* ldb,
@@ -31908,19 +31921,19 @@ void ztrtri_( const char* uplo, const char* diag, const MKL_INT* n,
 void ZTRTRS( const char* uplo, const char* trans, const char* diag,
              const MKL_INT* n, const MKL_INT* nrhs, const MKL_Complex16* a,
              const MKL_INT* lda, MKL_Complex16* b, const MKL_INT* ldb,
-             MKL_INT* info );
+             MKL_INT* info ) NOTHROW;
 void ZTRTRS_( const char* uplo, const char* trans, const char* diag,
               const MKL_INT* n, const MKL_INT* nrhs, const MKL_Complex16* a,
               const MKL_INT* lda, MKL_Complex16* b, const MKL_INT* ldb,
-              MKL_INT* info );
+              MKL_INT* info ) NOTHROW;
 void ztrtrs( const char* uplo, const char* trans, const char* diag,
              const MKL_INT* n, const MKL_INT* nrhs, const MKL_Complex16* a,
              const MKL_INT* lda, MKL_Complex16* b, const MKL_INT* ldb,
-             MKL_INT* info );
+             MKL_INT* info ) NOTHROW;
 void ztrtrs_( const char* uplo, const char* trans, const char* diag,
               const MKL_INT* n, const MKL_INT* nrhs, const MKL_Complex16* a,
               const MKL_INT* lda, MKL_Complex16* b, const MKL_INT* ldb,
-              MKL_INT* info );
+              MKL_INT* info ) NOTHROW;
 
 void ZTRTTF( const char* transr, const char* uplo, const MKL_INT* n,
              const MKL_Complex16* a, const MKL_INT* lda, MKL_Complex16* arf,
@@ -32063,16 +32076,16 @@ void zungql_( const MKL_INT* m, const MKL_INT* n, const MKL_INT* k,
 
 void ZUNGQR( const MKL_INT* m, const MKL_INT* n, const MKL_INT* k,
              MKL_Complex16* a, const MKL_INT* lda, const MKL_Complex16* tau,
-             MKL_Complex16* work, const MKL_INT* lwork, MKL_INT* info );
+             MKL_Complex16* work, const MKL_INT* lwork, MKL_INT* info ) NOTHROW;
 void ZUNGQR_( const MKL_INT* m, const MKL_INT* n, const MKL_INT* k,
               MKL_Complex16* a, const MKL_INT* lda, const MKL_Complex16* tau,
-              MKL_Complex16* work, const MKL_INT* lwork, MKL_INT* info );
+              MKL_Complex16* work, const MKL_INT* lwork, MKL_INT* info ) NOTHROW;
 void zungqr( const MKL_INT* m, const MKL_INT* n, const MKL_INT* k,
              MKL_Complex16* a, const MKL_INT* lda, const MKL_Complex16* tau,
-             MKL_Complex16* work, const MKL_INT* lwork, MKL_INT* info );
+             MKL_Complex16* work, const MKL_INT* lwork, MKL_INT* info ) NOTHROW;
 void zungqr_( const MKL_INT* m, const MKL_INT* n, const MKL_INT* k,
               MKL_Complex16* a, const MKL_INT* lda, const MKL_Complex16* tau,
-              MKL_Complex16* work, const MKL_INT* lwork, MKL_INT* info );
+              MKL_Complex16* work, const MKL_INT* lwork, MKL_INT* info ) NOTHROW;
 
 void ZUNGR2( const MKL_INT* m, const MKL_INT* n, const MKL_INT* k,
              MKL_Complex16* a, const MKL_INT* lda, const MKL_Complex16* tau,

@@ -1,6 +1,6 @@
 #if 0
 /*******************************************************************************
-* Copyright 2015-2019 Intel Corporation.
+* Copyright 2015-2020 Intel Corporation.
 *
 * This software and the related documents are Intel copyrighted  materials,  and
 * your use of  them is  governed by the  express license  under which  they were
@@ -24,12 +24,12 @@
 #ifndef _MKL_VERSION_H_
 #define _MKL_VERSION_H_
 
-#define __INTEL_MKL_BUILD_DATE 20190118
+#define __INTEL_MKL_BUILD_DATE 20200822
 
-#define __INTEL_MKL__ 2019
+#define __INTEL_MKL__ 2020
 #define __INTEL_MKL_MINOR__ 0
-#define __INTEL_MKL_UPDATE__ 2
+#define __INTEL_MKL_UPDATE__ 3
 
-#define INTEL_MKL_VERSION 20190002
+#define INTEL_MKL_VERSION 20200003
 
 #endif

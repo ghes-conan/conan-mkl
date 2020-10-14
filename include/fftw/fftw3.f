@@ -1,16 +1,10 @@
-!===============================================================================
-! Copyright 2015-2019 Intel Corporation.
+!*******************************************************************************
+!   Copyright (c) 2003, 2007-11 Matteo Frigo
+!   Copyright (c) 2003, 2007-11 Massachusetts Institute of Technology
 !
-! This software and the related documents are Intel copyrighted  materials,  and
-! your use of  them is  governed by the  express license  under which  they were
-! provided to you (License).  Unless the License provides otherwise, you may not
-! use, modify, copy, publish, distribute,  disclose or transmit this software or
-! the related documents without Intel's prior written permission.
+!   This program is distributed with permission
 !
-! This software and the related documents  are provided as  is,  with no express
-! or implied  warranties,  other  than those  that are  expressly stated  in the
-! License.
-!===============================================================================
+!*******************************************************************************
 
       INTEGER FFTW_R2HC
       PARAMETER (FFTW_R2HC=0)

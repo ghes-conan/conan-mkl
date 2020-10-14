@@ -1,6 +1,6 @@
 ! file: mkl_vsl_subroutine.fi
 !===============================================================================
-! Copyright 2006-2019 Intel Corporation.
+! Copyright 2006-2020 Intel Corporation.
 !
 ! This software and the related documents are Intel copyrighted  materials,  and
 ! your use of  them is  governed by the  express license  under which  they were
@@ -47,6 +47,7 @@
       INTEGER(KIND=4) VSL_RNG_ERROR_INVALID_BRNG_INDEX
       INTEGER(KIND=4) VSL_RNG_ERROR_LEAPFROG_UNSUPPORTED
       INTEGER(KIND=4) VSL_RNG_ERROR_SKIPAHEAD_UNSUPPORTED
+      INTEGER(KIND=4) VSL_RNG_ERROR_SKIPAHEADEX_UNSUPPORTED
       INTEGER(KIND=4) VSL_RNG_ERROR_BRNGS_INCOMPATIBLE
       INTEGER(KIND=4) VSL_RNG_ERROR_BAD_STREAM
       INTEGER(KIND=4) VSL_RNG_ERROR_BRNG_TABLE_FULL
@@ -59,6 +60,7 @@
       PARAMETER (VSL_RNG_ERROR_INVALID_BRNG_INDEX        = -1000)
       PARAMETER (VSL_RNG_ERROR_LEAPFROG_UNSUPPORTED      = -1002)
       PARAMETER (VSL_RNG_ERROR_SKIPAHEAD_UNSUPPORTED     = -1003)
+      PARAMETER (VSL_RNG_ERROR_SKIPAHEADEX_UNSUPPORTED   = -1004)
       PARAMETER (VSL_RNG_ERROR_BRNGS_INCOMPATIBLE        = -1005)
       PARAMETER (VSL_RNG_ERROR_BAD_STREAM                = -1006)
       PARAMETER (VSL_RNG_ERROR_BRNG_TABLE_FULL           = -1007)
@@ -146,8 +148,8 @@
 
 !  INITIALIZATION METHODS FOR USER-DESIGNED BASIC RANDOM NUMBER GENERATORS.
 !  Each BRNG must support at least VSL_INIT_METHOD_STANDARD initialization
-!  method. In addition, VSL_INIT_METHOD_LEAPFROG and VSL_INIT_METHOD_SKIPAHEAD
-!  initialization methods can be supported.
+!  method. In addition, VSL_INIT_METHOD_LEAPFROG, VSL_INIT_METHOD_SKIPAHEAD and
+!  VSL_INIT_METHOD_SKIPAHEADEX initialization methods can be supported.
 !
 !  If VSL_INIT_METHOD_LEAPFROG is not supported then initialization routine
 !  must return VSL_RNG_ERROR_LEAPFROG_UNSUPPORTED error code.
@@ -155,15 +157,19 @@
 !  If VSL_INIT_METHOD_SKIPAHEAD is not supported then initialization routine
 !  must return VSL_RNG_ERROR_SKIPAHEAD_UNSUPPORTED error code.
 !
+!  If VSL_INIT_METHOD_SKIPAHEADEX is not supported then initialization routine
+!  must return VSL_RNG_ERROR_SKIPAHEADEX_UNSUPPORTED error code.
+!
 !  If there is no error during initialization, the initialization routine must
 !  return VSL_ERROR_OK code.
       INTEGER(KIND=4) VSL_INIT_METHOD_STANDARD
       INTEGER(KIND=4) VSL_INIT_METHOD_LEAPFROG
       INTEGER(KIND=4) VSL_INIT_METHOD_SKIPAHEAD
-      PARAMETER (VSL_INIT_METHOD_STANDARD  = 0)
-      PARAMETER (VSL_INIT_METHOD_LEAPFROG  = 1)
-      PARAMETER (VSL_INIT_METHOD_SKIPAHEAD = 2)
-
+      INTEGER(KIND=4) VSL_INIT_METHOD_SKIPAHEADEX
+      PARAMETER (VSL_INIT_METHOD_STANDARD       = 0)
+      PARAMETER (VSL_INIT_METHOD_LEAPFROG       = 1)
+      PARAMETER (VSL_INIT_METHOD_SKIPAHEAD      = 2)
+      PARAMETER (VSL_INIT_METHOD_SKIPAHEADEX    = 3)
 !++
 !  TRANSFORMATION METHOD NAMES FOR DISTRIBUTION RANDOM NUMBER GENERATORS
 !  VSL interface allows more than one generation method in a distribution
@@ -979,6 +985,16 @@
           TYPE(VSL_STREAM_STATE)     :: stream
           INTEGER(KIND=8),INTENT(IN) :: nskip
         END SUBROUTINE
+      END INTERFACE
+
+! SkipAheadStreamEx - skip-ahead extended method
+      INTERFACE
+        INTEGER FUNCTION vslskipaheadstreamex( stream, n, params )
+          IMPORT VSL_STREAM_STATE
+          TYPE(VSL_STREAM_STATE)     :: stream
+          INTEGER,INTENT(IN)         :: n
+          INTEGER(KIND=8),INTENT(IN) :: params(n)
+        END FUNCTION
       END INTERFACE
 
 ! GetBrngProperties - get BRNG properties

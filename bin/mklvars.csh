@@ -1,6 +1,6 @@
 #!/bin/tcsh
 #===============================================================================
-# Copyright 2003-2019 Intel Corporation.
+# Copyright 2003-2020 Intel Corporation.
 #
 # This software and the related documents are Intel copyrighted  materials,  and
 # your use of  them is  governed by the  express license  under which  they were
@@ -13,7 +13,7 @@
 # License.
 #===============================================================================
 
-set __mkl_tmp_cpro_path=/home/yang/intel/compilers_and_libraries_2019.2.187/linux
+set __mkl_tmp_cpro_path=/home/zach/intel/compilers_and_libraries_2020.3.279/linux
 setenv MKLROOT ${__mkl_tmp_cpro_path}/mkl
 
 set __mkl_tmp_script_name="mklvars.csh"
@@ -83,18 +83,22 @@ if ( ! ${?TBBROOT} ) then
             if ($status == 0) then
                 set __tbb_tmp_gcc_version=`echo "${__tbb_tmp_gcc_version_full}" | egrep -o "^[0-9]+\.[0-9]+\.[0-9]+"`
             endif
-            switch ("${__tbb_tmp_gcc_version}")
-            case 4.[7-9]*:
-            case [5-9]*:
-                set __tmp_tbb_subdir="gcc4.7"
-                breaksw
-            case 4.[4-6]*:
-                set __tmp_tbb_subdir="gcc4.4"
-                breaksw
-            default:
-                set __tmp_tbb_subdir="gcc4.1"
-                breaksw
-            endsw
+            if ( -d "${TBBROOT}/lib/${__mkl_tmp_target_arch}/gcc4.8" ) then
+                set __tmp_tbb_subdir="gcc4.8"
+            else
+                switch ("${__tbb_tmp_gcc_version}")
+                case 4.[7-9]*:
+                case [5-9]*:
+                    set __tmp_tbb_subdir="gcc4.7"
+                    breaksw
+                case 4.[4-6]*:
+                    set __tmp_tbb_subdir="gcc4.4"
+                    breaksw
+                default:
+                    set __tmp_tbb_subdir="gcc4.1"
+                    breaksw
+                endsw
+            endif
         endif
 
         if ( "${__mkl_tmp_target_arch}" == "ia32" ) then

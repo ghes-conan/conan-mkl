@@ -1,5 +1,5 @@
 !===============================================================================
-! Copyright 1999-2019 Intel Corporation.
+! Copyright 1999-2020 Intel Corporation.
 !
 ! This software and the related documents are Intel copyrighted  materials,  and
 ! your use of  them is  governed by the  express license  under which  they were
@@ -39,6 +39,26 @@
       subroutine saxpy(n,sa,sx,incx,sy,incy)
       real       sx(*),sy(*),sa
       integer    incx,incy,n
+      END
+      END INTERFACE
+
+      INTERFACE
+      subroutine saxpy_batch_strided(n,sa,sx,incx,stridex,              &
+     &sy,incy,stridey,batch_size)
+      real       sx(*),sy(*),sa
+      integer    incx,incy,n
+      integer    stridex,stridey,batch_size 
+      END
+      END INTERFACE
+ 
+      INTERFACE
+      subroutine saxpy_batch(n_array,alpha_array,x_array,incx_array,    &
+     &y_array,incy_array,group_count,group_size_array)
+      use, intrinsic :: ISO_C_BINDING
+      real       alpha_array(*)
+      integer    incx_array(*),incy_array(*),n_array(*)
+      integer    group_count,group_size_array(*)
+      integer(KIND=C_INTPTR_T) x_array(*), y_array(*)
       END
       END INTERFACE
 
@@ -192,6 +212,26 @@
       integer          incx,incy,n
       END
       END INTERFACE
+ 
+      INTERFACE
+      subroutine daxpy_batch_strided(n,sa,sx,incx,stridex,              &
+     &sy,incy,stridey,batch_size)
+      double precision sx(*),sy(*),sa
+      integer          incx,incy,n
+      integer          stridex,stridey,batch_size 
+      END
+      END INTERFACE
+ 
+      INTERFACE
+      subroutine daxpy_batch(n_array,alpha_array,x_array,incx_array,    &
+     &y_array,incy_array,group_count,group_size_array)
+      use, intrinsic :: ISO_C_BINDING
+      double precision  alpha_array(*)
+      integer           incx_array(*),incy_array(*),n_array(*)
+      integer           group_count,group_size_array(*)
+      integer(KIND=C_INTPTR_T) x_array(*), y_array(*)
+      END
+      END INTERFACE
 
       INTERFACE
       subroutine daxpby(n,da,dx,incx,db,dy,incy)
@@ -339,6 +379,26 @@
       END INTERFACE
 
       INTERFACE
+      subroutine caxpy_batch_strided(n,sa,sx,incx,stridex,              &
+     &sy,incy,stridey,batch_size)
+      complex    sx(*),sy(*),sa
+      integer    incx,incy,n
+      integer    stridex,stridey,batch_size 
+      END
+      END INTERFACE
+
+      INTERFACE
+      subroutine caxpy_batch(n_array,alpha_array,x_array,incx_array,    &
+     &y_array,incy_array,group_count,group_size_array)
+      use, intrinsic :: ISO_C_BINDING
+      complex    alpha_array(*)
+      integer    incx_array(*),incy_array(*),n_array(*)
+      integer    group_count,group_size_array(*)
+      integer(KIND=C_INTPTR_T) x_array(*), y_array(*)
+      END
+      END INTERFACE
+
+      INTERFACE
       subroutine caxpby(n,ca,cx,incx,cb,cy,incy)
       complex    cx(*),cy(*),ca,cb
       integer    incx,incy,n
@@ -478,6 +538,26 @@
       subroutine zaxpy(n,za,zx,incx,zy,incy)
       double complex zx(*),zy(*),za
       integer        incx,incy,n
+      END
+      END INTERFACE
+
+      INTERFACE
+      subroutine zaxpy_batch_strided(n,sa,sx,incx,stridex,              &
+     &sy,incy,stridey,batch_size)
+      double complex sx(*),sy(*),sa
+      integer        incx,incy,n
+      integer        stridex,stridey,batch_size 
+      END
+      END INTERFACE
+
+      INTERFACE
+      subroutine zaxpy_batch(n_array,alpha_array,x_array,incx_array,    &
+     &y_array,incy_array,group_count,group_size_array)
+      use, intrinsic :: ISO_C_BINDING
+      complex*16 alpha_array(*)
+      integer    incx_array(*),incy_array(*),n_array(*)
+      integer    group_count,group_size_array(*)
+      integer(KIND=C_INTPTR_T) x_array(*), y_array(*)
       END
       END INTERFACE
 
@@ -1269,6 +1349,18 @@
       END INTERFACE
 
       INTERFACE
+      subroutine sgemm_batch_strided ( transa, transb, m, n, k,         &
+     &alpha, a, lda, stridea, b, ldb, strideb, beta, c, ldc,            &
+     &stridec, batch_size )
+      character*1        transa, transb
+      integer            m, n, k, lda, ldb, ldc, batch_size
+      integer            stridea, strideb, stridec
+      real               alpha, beta
+      real               a( lda, * ), b( ldb, * ), c( ldc, * )
+      END
+      END INTERFACE
+
+      INTERFACE
       subroutine sgemm_batch ( transa_array, transb_array, m_array,     &
      &n_array, k_array, alpha_array, a_array, lda_array, b_array,       &
      &ldb_array, beta_array, c_array, ldc_array, group_count,           &
@@ -1406,6 +1498,18 @@
      &b, ldb, beta, c, ldc )
       character*1        transa, transb
       integer            m, n, k, lda, ldb, ldc
+      double precision   alpha, beta
+      double precision   a( lda, * ), b( ldb, * ), c( ldc, * )
+      END
+      END INTERFACE
+
+      INTERFACE
+      subroutine dgemm_batch_strided ( transa, transb, m, n, k,         &
+     &alpha, a, lda, stridea, b, ldb, strideb, beta, c, ldc,            &
+     &stridec, batch_size )
+      character*1        transa, transb
+      integer            m, n, k, lda, ldb, ldc, batch_size
+      integer            stridea, strideb, stridec
       double precision   alpha, beta
       double precision   a( lda, * ), b( ldb, * ), c( ldc, * )
       END
@@ -1550,6 +1654,18 @@
      &b, ldb, beta, c, ldc )
       character*1        transa, transb
       integer            m, n, k, lda, ldb, ldc
+      complex            alpha, beta
+      complex            a( lda, * ), b( ldb, * ), c( ldc, * )
+      END
+      END INTERFACE
+
+      INTERFACE
+      subroutine cgemm_batch_strided ( transa, transb, m, n, k,         &
+     &alpha, a, lda, stridea, b, ldb, strideb, beta, c, ldc,            &
+     &stridec, batch_size )
+      character*1        transa, transb
+      integer            m, n, k, lda, ldb, ldc, batch_size
+      integer            stridea, strideb, stridec
       complex            alpha, beta
       complex            a( lda, * ), b( ldb, * ), c( ldc, * )
       END
@@ -1717,6 +1833,18 @@
      &b, ldb, beta, c, ldc )
       character*1        transa, transb
       integer            m, n, k, lda, ldb, ldc
+      complex*16         alpha, beta
+      complex*16         a( lda, * ), b( ldb, * ), c( ldc, * )
+      END
+      END INTERFACE
+
+      INTERFACE
+      subroutine zgemm_batch_strided ( transa, transb, m, n, k,         &
+     &alpha, a, lda, stridea, b, ldb, strideb, beta, c, ldc,            &
+     &stridec, batch_size )
+      character*1        transa, transb
+      integer            m, n, k, lda, ldb, ldc, batch_size
+      integer            stridea, strideb, stridec
       complex*16         alpha, beta
       complex*16         a( lda, * ), b( ldb, * ), c( ldc, * )
       END

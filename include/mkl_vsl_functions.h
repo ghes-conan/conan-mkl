@@ -1,6 +1,6 @@
 /* file: mkl_vsl_functions.h */
 /*******************************************************************************
-* Copyright 2006-2019 Intel Corporation.
+* Copyright 2006-2020 Intel Corporation.
 *
 * This software and the related documents are Intel copyrighted  materials,  and
 * your use of  them is  governed by the  express license  under which  they were
@@ -149,6 +149,14 @@ _Mkl_Api(int,vsRngBeta,(const MKL_INT  , VSLStreamStatePtr  , const MKL_INT  , f
 _MKL_API(int,VSRNGBETA,(const MKL_INT *, VSLStreamStatePtr *, const MKL_INT *, float [],  const float *,  const float *,  const float *,  const float * ))
 _mkl_api(int,vsrngbeta,(const MKL_INT *, VSLStreamStatePtr *, const MKL_INT *, float [],  const float *,  const float *,  const float *,  const float * ))
 
+/* Chi-square distribution */
+_Mkl_Api(int,vdRngChiSquare,(const MKL_INT  , VSLStreamStatePtr  , const MKL_INT  , double [], const int  ))
+_MKL_API(int,VDRNGCHISQUARE,(const MKL_INT *, VSLStreamStatePtr *, const MKL_INT *, double [], const int *))
+_mkl_api(int,vdrngchisquare,(const MKL_INT *, VSLStreamStatePtr *, const MKL_INT *, double [], const int *))
+_Mkl_Api(int,vsRngChiSquare,(const MKL_INT  , VSLStreamStatePtr  , const MKL_INT  , float [],  const int  ))
+_MKL_API(int,VSRNGCHISQUARE,(const MKL_INT *, VSLStreamStatePtr *, const MKL_INT *, float [],  const int *))
+_mkl_api(int,vsrngchisquare,(const MKL_INT *, VSLStreamStatePtr *, const MKL_INT *, float [],  const int *))
+
 /*
 //++
 //  VSL DISCRETE DISTRIBUTION GENERATOR FUNCTION DECLARATIONS.
@@ -267,6 +275,11 @@ _MKL_API(int,VSLLEAPFROGSTREAM,(VSLStreamStatePtr *, const MKL_INT *, const MKL_
 _Mkl_Api(int,vslSkipAheadStream,(VSLStreamStatePtr  , const long long int  ))
 _mkl_api(int,vslskipaheadstream,(VSLStreamStatePtr *, const long long int *))
 _MKL_API(int,VSLSKIPAHEADSTREAM,(VSLStreamStatePtr *, const long long int *))
+
+/* SkipAheadStreamEx - skip-ahead extended method */
+_Mkl_Api(int,vslSkipAheadStreamEx,(VSLStreamStatePtr  , const MKL_INT  , const MKL_UINT64[]))
+_mkl_api(int,vslskipaheadstreamex,(VSLStreamStatePtr *, const MKL_INT *, const MKL_UINT64[]))
+_MKL_API(int,VSLSKIPAHEADSTREAMEX,(VSLStreamStatePtr *, const MKL_INT *, const MKL_UINT64[]))
 
 /* GetStreamStateBrng - get BRNG associated with given stream */
 _Mkl_Api(int,vslGetStreamStateBrng,(const VSLStreamStatePtr  ))

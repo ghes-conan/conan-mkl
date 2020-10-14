@@ -1,5 +1,5 @@
 !===============================================================================
-! Copyright 1999-2019 Intel Corporation.
+! Copyright 1999-2020 Intel Corporation.
 !
 ! This software and the related documents are Intel copyrighted  materials,  and
 ! your use of  them is  governed by the  express license  under which  they were
@@ -32,6 +32,8 @@
       INTEGER*4 MKL_ENABLE_AVX512_MIC
       INTEGER*4 MKL_ENABLE_AVX512_MIC_E1
       INTEGER*4 MKL_ENABLE_AVX512_E1
+      INTEGER*4 MKL_ENABLE_AVX512_E2
+      INTEGER*4 MKL_ENABLE_AVX512_E3
       INTEGER*4 MKL_INTERFACE_LP64
       INTEGER*4 MKL_INTERFACE_ILP64
       INTEGER*4 MKL_INTERFACE_GNU
@@ -57,6 +59,7 @@
       INTEGER*4 MKL_CBWR_AVX512
       INTEGER*4 MKL_CBWR_AVX512_MIC_E1
       INTEGER*4 MKL_CBWR_AVX512_E1
+      INTEGER*4 MKL_CBWR_STRICT
       INTEGER*4 MKL_CBWR_SUCCESS
       INTEGER*4 MKL_CBWR_ERR_INVALID_SETTINGS
       INTEGER*4 MKL_CBWR_ERR_INVALID_INPUT
@@ -83,6 +86,8 @@
       PARAMETER (MKL_ENABLE_AVX512        = 4)
       PARAMETER (MKL_ENABLE_AVX512_MIC_E1 = 5)
       PARAMETER (MKL_ENABLE_AVX512_E1     = 6)
+      PARAMETER (MKL_ENABLE_AVX512_E2     = 7)
+      PARAMETER (MKL_ENABLE_AVX512_E3     = 8)
       PARAMETER (MKL_INTERFACE_LP64  = Z"00000000")
       PARAMETER (MKL_INTERFACE_ILP64 = Z"00000001")
       PARAMETER (MKL_INTERFACE_GNU   = Z"00000002")
@@ -111,6 +116,8 @@
       PARAMETER (MKL_CBWR_AVX512         = 12)
       PARAMETER (MKL_CBWR_AVX512_MIC_E1  = 13)
       PARAMETER (MKL_CBWR_AVX512_E1      = 14)
+
+      PARAMETER (MKL_CBWR_STRICT         = 65536)
 
       PARAMETER (MKL_CBWR_SUCCESS                 =  0)
       PARAMETER (MKL_CBWR_ERR_INVALID_SETTINGS    = -1)

@@ -3,7 +3,7 @@ from conans import ConanFile, tools
 
 class IntelMKLConan(ConanFile):
     name = "intel_mkl"
-    version = "2019.2"
+    version = "2020.3"
     settings = {"os": ["Linux"], "compiler": None, "arch": ["x86_64"]}
     description = "Intel Math Kernel Library"
     url = "None"

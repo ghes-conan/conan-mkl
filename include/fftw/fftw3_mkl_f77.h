@@ -1,5 +1,5 @@
 /*******************************************************************************
-* Copyright 2006-2019 Intel Corporation.
+* Copyright 2006-2020 Intel Corporation.
 *
 * This software and the related documents are Intel copyrighted  materials,  and
 * your use of  them is  governed by the  express license  under which  they were
@@ -23,7 +23,7 @@
 #ifndef FFTW3_MKL_F77_H
 #define FFTW3_MKL_F77_H
 
-/* We rely on C interface of FFTW3 wrappers to Intel(R) MKL */
+/* We rely on C interface of FFTW3 wrappers to Intel MKL */
 #include "fftw3_mkl.h"
 
 /* Fortran type names */

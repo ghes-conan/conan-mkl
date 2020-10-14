@@ -1,6 +1,6 @@
 #!/bin/sh
 #===============================================================================
-# Copyright 2003-2019 Intel Corporation.
+# Copyright 2003-2020 Intel Corporation.
 #
 # This software and the related documents are Intel copyrighted  materials,  and
 # your use of  them is  governed by the  express license  under which  they were
@@ -45,14 +45,18 @@ get_tbb_library_directory() {
         if [ $? -eq 0 ]; then
             __tbb_tmp_gcc_version=$(echo "${__tbb_tmp_gcc_version_full}" | egrep -o "^[0-9]+\.[0-9]+\.[0-9]+")
         fi
-        case "${__tbb_tmp_gcc_version}" in
-        4.[7-9]*|[5-9]* )
-            __tbb_tmp_lib_dir="gcc4.7";;
-        4.[4-6]* )
-            __tbb_tmp_lib_dir="gcc4.4";;
-        * )
-            __tbb_tmp_lib_dir="gcc4.1";;
-        esac
+        if [ -d "${TBBROOT}/lib/${__mkl_tmp_TARGET_ARCH}/gcc4.8" ]; then
+            __tbb_tmp_lib_dir="gcc4.8"
+        else
+            case "${__tbb_tmp_gcc_version}" in
+                4.[7-9]*|[5-9]* )
+                    __tbb_tmp_lib_dir="gcc4.7";;
+                4.[4-6]* )
+                    __tbb_tmp_lib_dir="gcc4.4";;
+                * )
+                    __tbb_tmp_lib_dir="gcc4.1";;
+            esac
+        fi
     fi
     echo ${__tbb_tmp_lib_dir}
 }
@@ -103,7 +107,7 @@ set_tbb_path() {
 }
 
 set_mkl_env() {
-    CPRO_PATH=/home/yang/intel/compilers_and_libraries_2019.2.187/linux
+    CPRO_PATH=/home/zach/intel/compilers_and_libraries_2020.3.279/linux
     export MKLROOT=${CPRO_PATH}/mkl
 
     __mkl_tmp_SCRIPT_NAME="mklvars.sh"

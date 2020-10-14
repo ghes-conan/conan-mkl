@@ -1,5 +1,5 @@
 #===============================================================================
-# Copyright 2017-2019 Intel Corporation.
+# Copyright 2017-2020 Intel Corporation.
 #
 # This software and the related documents are Intel copyrighted  materials,  and
 # your use of  them is  governed by the  express license  under which  they were
@@ -11,7 +11,8 @@
 # or implied  warranties,  other  than those  that are  expressly stated  in the
 # License.
 #===============================================================================
-prefix=/home/yang/intel/compilers_and_libraries_2019.2.187/linux/mkl
+
+prefix=/home/zach/intel/compilers_and_libraries_2020.3.279/linux/mkl
 exec_prefix=${prefix}
 libdir=${exec_prefix}/lib/intel64_lin
 omplibdir=${exec_prefix}/../compiler/lib/intel64_lin
@@ -20,12 +21,12 @@ includedir=${prefix}/include
 #info
 Name: mkl
 Description: Intel(R) Math Kernel Library
-Version: 2019 Update 2
+Version: 2020 Update 3
 URL: https://software.intel.com/en-us/mkl
 #Link line
-Libs: -L${libdir} -lmkl_intel_ilp64 -lmkl_intel_thread -lmkl_core -L${omplibdir} -liomp5 -lpthread -lm -ldl
+Libs: -L${MKLROOT}/lib/intel64 -lmkl_intel_ilp64 -lmkl_intel_thread -lmkl_core -L${omplibdir} -liomp5 -lpthread -lm -ldl
 #Compiler line
-Cflags: -DMKL_ILP64 -I${includedir}
+Cflags: -DMKL_ILP64 -I${MKLROOT}/include
 
 #Use Intel(R) MKL Link Line Advisor to get Libs and Cflags for other Intel(R) MKL configurations:
 #https://software.intel.com/en-us/articles/intel-mkl-link-line-advisor

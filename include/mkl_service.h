@@ -1,5 +1,5 @@
 /*******************************************************************************
-* Copyright 1999-2019 Intel Corporation.
+* Copyright 1999-2020 Intel Corporation.
 *
 * This software and the related documents are Intel copyrighted  materials,  and
 * your use of  them is  governed by the  express license  under which  they were
@@ -115,6 +115,8 @@ int     MKL_Enable_Instructions(int);
 #define  MKL_ENABLE_AVX512          4
 #define  MKL_ENABLE_AVX512_MIC_E1   5
 #define  MKL_ENABLE_AVX512_E1       6
+#define  MKL_ENABLE_AVX512_E2       7
+#define  MKL_ENABLE_AVX512_E3       8
 #define  MKL_SINGLE_PATH_ENABLE     0x0600
 
 /* Single Dynamic library interface */

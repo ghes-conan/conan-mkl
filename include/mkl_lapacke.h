@@ -1,5 +1,5 @@
 /*******************************************************************************
-* Copyright 2010-2019 Intel Corporation.
+* Copyright 2010-2020 Intel Corporation.
 *
 * This software and the related documents are Intel copyrighted  materials,  and
 * your use of  them is  governed by the  express license  under which  they were
@@ -16954,7 +16954,7 @@ LAPACK_DECL
 void LAPACKE_set_nancheck( int flag );
 
 LAPACK_DECL
-int LAPACKE_get_nancheck( );
+int LAPACKE_get_nancheck( void );
 
 
 LAPACK_DECL

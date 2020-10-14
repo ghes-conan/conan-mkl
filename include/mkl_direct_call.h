@@ -1,5 +1,5 @@
 /*******************************************************************************
-* Copyright 2014-2019 Intel Corporation.
+* Copyright 2014-2020 Intel Corporation.
 *
 * This software and the related documents are Intel copyrighted  materials,  and
 * your use of  them is  governed by the  express license  under which  they were
@@ -68,6 +68,18 @@ void __stdcall mkl_sgemm_jit(const char *transa, int transa_len, const char *tra
                              const float *b, const MKL_INT *ldb,
                              const float *beta, float *c, const MKL_INT *ldc);
 
+void __stdcall mkl_cgemm_jit(const char *transa, int transa_len, const char *transb, int transb_len, 
+                             const MKL_INT *m, const MKL_INT *n, const MKL_INT *k,
+                             const MKL_Complex8 *alpha, const MKL_Complex8 *a, const MKL_INT *lda, 
+                             const MKL_Complex8 *b, const MKL_INT *ldb,
+                             const MKL_Complex8 *beta, MKL_Complex8 *c, const MKL_INT *ldc);
+
+void __stdcall mkl_zgemm_jit(const char *transa, int transa_len, const char *transb, int transb_len, 
+                             const MKL_INT *m, const MKL_INT *n, const MKL_INT *k,
+                             const MKL_Complex16 *alpha, const MKL_Complex16 *a, const MKL_INT *lda, 
+                             const MKL_Complex16 *b, const MKL_INT *ldb,
+                             const MKL_Complex16 *beta, MKL_Complex16 *c, const MKL_INT *ldc);
+
 void __stdcall cgemm3m_direct(const char *transa, int transa_len, const char *transb, int transb_len, const MKL_INT *m, const MKL_INT *n, const MKL_INT *k, const MKL_Complex8 *alpha, const MKL_Complex8 *a, const MKL_INT *lda, const MKL_Complex8 *b, const MKL_INT *ldb, const MKL_Complex8 *beta, MKL_Complex8 *c, const MKL_INT *ldc, const MKL_INT* flag);
 void __stdcall zgemm3m_direct(const char *transa, int transa_len, const char *transb, int transb_len, const MKL_INT *m, const MKL_INT *n, const MKL_INT *k, const MKL_Complex16 *alpha, const MKL_Complex16 *a, const MKL_INT *lda, const MKL_Complex16 *b, const MKL_INT *ldb, const MKL_Complex16 *beta, MKL_Complex16 *c, const MKL_INT *ldc, const MKL_INT* flag);
 
@@ -106,7 +118,19 @@ void mkl_sgemm_jit(const char *transa, const char *transb,
                    const float *alpha, const float *a, const MKL_INT *lda, 
                    const float *b, const MKL_INT *ldb,
                    const float *beta, float *c, const MKL_INT *ldc);
-    
+
+void mkl_cgemm_jit(const char *transa, const char *transb, 
+                   const MKL_INT *m, const MKL_INT *n, const MKL_INT *k,
+                   const MKL_Complex8 *alpha, const MKL_Complex8 *a, const MKL_INT *lda, 
+                   const MKL_Complex8 *b, const MKL_INT *ldb,
+                   const MKL_Complex8 *beta, MKL_Complex8 *c, const MKL_INT *ldc);
+
+void mkl_zgemm_jit(const char *transa, const char *transb,
+                   const MKL_INT *m, const MKL_INT *n, const MKL_INT *k,
+                   const MKL_Complex16 *alpha, const MKL_Complex16 *a, const MKL_INT *lda, 
+                   const MKL_Complex16 *b, const MKL_INT *ldb,
+                   const MKL_Complex16 *beta, MKL_Complex16 *c, const MKL_INT *ldc);
+
 void cgemm3m_direct(const char *transa, const char *transb, const MKL_INT *m, const MKL_INT *n, const MKL_INT *k, const MKL_Complex8 *alpha, const MKL_Complex8 *a, const MKL_INT *lda, const MKL_Complex8 *b, const MKL_INT *ldb, const MKL_Complex8 *beta, MKL_Complex8 *c, const MKL_INT *ldc, const MKL_INT* flag);
 void zgemm3m_direct(const char *transa, const char *transb, const MKL_INT *m, const MKL_INT *n, const MKL_INT *k, const MKL_Complex16 *alpha, const MKL_Complex16 *a, const MKL_INT *lda, const MKL_Complex16 *b, const MKL_INT *ldb, const MKL_Complex16 *beta, MKL_Complex16 *c, const MKL_INT *ldc, const MKL_INT* flag);
 
@@ -130,11 +154,12 @@ double ddot_direct(const MKL_INT *n, const double *x, const MKL_INT *incx, const
 float  sdot_direct(const MKL_INT *n, const float *x, const MKL_INT *incx, const float *y, const MKL_INT *incy);
 #endif
 
-#define MKL_DC_GETRF_CHECKSIZE(m, n) (((m) <= 5) && ((n) <= 5) && MKL_DC_USE_C)
+#define MKL_DC_GETRF_CHECKSIZE(m, n)    (((m) <= 5) && ((n) <= 5) && MKL_DC_USE_C)
+#define MKL_DC_GETRFNP_CHECKSIZE(m, n)  (((m) <= 15) && ((n) <= 15) && MKL_DC_USE_C)
 #define MKL_DC_GETRS_CHECKSIZE(n, nrhs) (((n) <= 5) && ((nrhs) <= 10) && MKL_DC_USE_C)
-#define MKL_DC_GETRI_CHECKSIZE(n) (((n) <= 6) && MKL_DC_USE_C)
-#define MKL_DC_GEQRF_CHECKSIZE(m, n) (((m) <= 10) && ((n) <= 10) && MKL_DC_USE_C)
-#define MKL_DC_POTRF_CHECKSIZE(n) (((n) <= 12) && MKL_DC_USE_C)
+#define MKL_DC_GETRI_CHECKSIZE(n)       (((n) <= 6) && MKL_DC_USE_C)
+#define MKL_DC_GEQRF_CHECKSIZE(m, n)    (((m) <= 10) && ((n) <= 10) && MKL_DC_USE_C)
+#define MKL_DC_POTRF_CHECKSIZE(n)       (((n) <= 12) && MKL_DC_USE_C)
 
 #ifdef __INTEL_COMPILER
 #define MKL_DC_USE_C 1
@@ -250,34 +275,66 @@ float  sdot_direct(const MKL_INT *n, const float *x, const MKL_INT *incx, const 
 #define MKL_DC_SDOT_CHECKSIZE(n)  ((*(n) <= 64) && MKL_DC_USE_C)
 
 #ifdef MKL_DIRECT_CALL_JIT
-#ifdef MKL_STDCALL
-#define SMALL_SIZE_DGEMM(transa, sa, transb, sb, m, n, k, alpha, a, lda, b, ldb, beta, c, ldc) mkl_dgemm_jit(transa, sa, transb, sb, m, n, k, alpha, a, lda, b, ldb, beta, c, ldc)
-#define SMALL_SIZE_SGEMM(transa, sa, transb, sb, m, n, k, alpha, a, lda, b, ldb, beta, c, ldc) mkl_sgemm_jit(transa, sa, transb, sb, m, n, k, alpha, a, lda, b, ldb, beta, c, ldc)
-#else
 #define SMALL_SIZE_DGEMM mkl_dgemm_jit
 #define SMALL_SIZE_SGEMM mkl_sgemm_jit
-#endif
-#define MKL_DC_DSGEMM_CBLAS_CHECKSIZE(m,n,k) ((((m) <= 16 && (n) <= 16 && (k) <= 16)) && MKL_DC_USE_C)
-#define MKL_DC_DGEMM_CHECKSIZE(m,n,k) (((*(m) <= 16 && *(n) <= 16 && *(k) <= 16)) && MKL_DC_USE_C)
-#define MKL_DC_SGEMM_CHECKSIZE(m,n,k) (((*(m) <= 16 && *(n) <= 16 && *(k) <= 16)) && MKL_DC_USE_C)
-#else
+#define SMALL_SIZE_ZGEMM mkl_zgemm_jit
+#define SMALL_SIZE_CGEMM mkl_cgemm_jit
+
+/* JIT will be activated if:
+    - A and C matrices are not too large (*JIT_MAX_AC_ELEMENTS max)
+    - m*n*k is not too large             (*JIT_MAX_MNK max)	          */
+#define DJIT_MAX_AC_ELEMENTS 4096
+#define DJIT_MAX_MNK 131072
+#define SJIT_MAX_AC_ELEMENTS 8192
+#define SJIT_MAX_MNK 262144
+#define ZJIT_MAX_AC_ELEMENTS 2048
+#define ZJIT_MAX_MNK 65536
+#define CJIT_MAX_AC_ELEMENTS 4096
+#define CJIT_MAX_MNK 131072
+
+#define AC_CHECK(m,n,k,max)  (((m) * (n) <= max) && ((m) * (k) <= max))
+#define MNK_CHECK(m,n,k,max) ((m) * (n) * (k) <= max)
+#define GEMV_CHECK(m,n,k)    (!((m) == 1 && ((n) > 32 || (k) > 32)) && !((n) == 1 && ((m) > 32 || (k) > 32)))
+
+#define MKL_DC_DGEMM_CBLAS_CHECKSIZE(m,n,k) (MNK_CHECK(m,n,k,DJIT_MAX_MNK) && AC_CHECK(m,n,k,DJIT_MAX_AC_ELEMENTS) && MKL_DC_USE_C)
+#define MKL_DC_SGEMM_CBLAS_CHECKSIZE(m,n,k) (MNK_CHECK(m,n,k,SJIT_MAX_MNK) && AC_CHECK(m,n,k,SJIT_MAX_AC_ELEMENTS) && MKL_DC_USE_C)
+#define MKL_DC_ZGEMM_CBLAS_CHECKSIZE(m,n,k) (MNK_CHECK(m,n,k,ZJIT_MAX_MNK) && AC_CHECK(m,n,k,ZJIT_MAX_AC_ELEMENTS) && GEMV_CHECK(m,n,k) && MKL_DC_USE_C)
+#define MKL_DC_CGEMM_CBLAS_CHECKSIZE(m,n,k) (MNK_CHECK(m,n,k,CJIT_MAX_MNK) && AC_CHECK(m,n,k,CJIT_MAX_AC_ELEMENTS) && GEMV_CHECK(m,n,k) && MKL_DC_USE_C)
+#define MKL_DC_DGEMM_CHECKSIZE(m,n,k)       MKL_DC_DGEMM_CBLAS_CHECKSIZE(*(m),*(n),*(k))
+#define MKL_DC_SGEMM_CHECKSIZE(m,n,k)       MKL_DC_SGEMM_CBLAS_CHECKSIZE(*(m),*(n),*(k))
+#define MKL_DC_ZGEMM_CHECKSIZE(m,n,k)       MKL_DC_ZGEMM_CBLAS_CHECKSIZE(*(m),*(n),*(k))
+#define MKL_DC_CGEMM_CHECKSIZE(m,n,k)       MKL_DC_CGEMM_CBLAS_CHECKSIZE(*(m),*(n),*(k))
+
+#else /* not JIT */
+
 #ifdef MKL_STDCALL
 #define SMALL_SIZE_DGEMM(transa, sa, transb, sb, m, n, k, alpha, a, lda, b, ldb, beta, c, ldc) mkl_dc_dgemm(transa, transb, m, n, k, alpha, a, lda, b, ldb, beta, c, ldc)
 #define SMALL_SIZE_SGEMM(transa, sa, transb, sb, m, n, k, alpha, a, lda, b, ldb, beta, c, ldc) mkl_dc_sgemm(transa, transb, m, n, k, alpha, a, lda, b, ldb, beta, c, ldc)
+#define SMALL_SIZE_ZGEMM(transa, sa, transb, sb, m, n, k, alpha, a, lda, b, ldb, beta, c, ldc) mkl_dc_zgemm(transa, transb, m, n, k, alpha, a, lda, b, ldb, beta, c, ldc)
+#define SMALL_SIZE_CGEMM(transa, sa, transb, sb, m, n, k, alpha, a, lda, b, ldb, beta, c, ldc) mkl_dc_cgemm(transa, transb, m, n, k, alpha, a, lda, b, ldb, beta, c, ldc)
 #else
 #define SMALL_SIZE_DGEMM mkl_dc_dgemm
 #define SMALL_SIZE_SGEMM mkl_dc_sgemm
+#define SMALL_SIZE_ZGEMM mkl_dc_zgemm
+#define SMALL_SIZE_CGEMM mkl_dc_cgemm
 #endif
 #define MKL_DC_DSGEMM_CBLAS_CHECKSIZE(m,n,k) ((((m) <= 5 && (n) <= 5 && (k) <= 5)) && MKL_DC_USE_C)
+#define MKL_DC_DGEMM_CBLAS_CHECKSIZE(m,n,k) MKL_DC_DSGEMM_CBLAS_CHECKSIZE(m,n,k)
+#define MKL_DC_SGEMM_CBLAS_CHECKSIZE(m,n,k) MKL_DC_DSGEMM_CBLAS_CHECKSIZE(m,n,k)
+#define MKL_DC_ZGEMM_CBLAS_CHECKSIZE(m,n,k) MKL_DC_CBLAS_CHECKSIZE(m,n,k)
+#define MKL_DC_CGEMM_CBLAS_CHECKSIZE(m,n,k) MKL_DC_CBLAS_CHECKSIZE(m,n,k)
+
 #define MKL_DC_SGEMM_CHECKSIZE(m,n,k) (((*(m) <= 5 && *(n) <= 5 && *(k) <= 5)) && MKL_DC_USE_C)
 #ifdef __AVX2__
 #define MKL_DC_DGEMM_CHECKSIZE(m,n,k) (((*(m) <= 12 && *(n) <= 12 && *(k) <= 12)) && MKL_DC_USE_C)
 #else
 #define MKL_DC_DGEMM_CHECKSIZE(m,n,k) (((*(m) <= 5 && *(n) <= 5 && *(k) <= 5)) && MKL_DC_USE_C)
 #endif
+
+#define MKL_DC_CGEMM_CHECKSIZE(m,n,k) MKL_DC_CHECKSIZE(m,n,k)
+#define MKL_DC_ZGEMM_CHECKSIZE(m,n,k) MKL_DC_CHECKSIZE(m,n,k)
+
 #endif
-
-
 
 /* CBLAS interfaces */
 
@@ -304,7 +361,7 @@ float  sdot_direct(const MKL_INT *n, const float *x, const MKL_INT *incx, const 
     double temp_alpha = (alpha), temp_beta = (beta);\
     \
     if ((layout) == CblasRowMajor) {                \
-        if (MKL_DC_DSGEMM_CBLAS_CHECKSIZE(m,n,k)) { \
+        if (MKL_DC_DGEMM_CBLAS_CHECKSIZE(m,n,k)) { \
             FNAME_UNROLLEDC_CALL(fname_unrolledc,ftrans[index_transb], ftrans[index_transa], \
                                  &(temp_n), &(temp_m), &(temp_k), &(temp_alpha), \
                                  (b), &(temp_ldb), (a), &(temp_lda), &(temp_beta), (c), &(temp_ldc)); \
@@ -315,7 +372,7 @@ float  sdot_direct(const MKL_INT *n, const float *x, const MKL_INT *incx, const 
         } \
     }\
     else if ((layout) == CblasColMajor) {           \
-        if (MKL_DC_DSGEMM_CBLAS_CHECKSIZE(m,n,k)) { \
+        if (MKL_DC_DGEMM_CBLAS_CHECKSIZE(m,n,k)) { \
             FNAME_UNROLLEDC_CALL(fname_unrolledc,ftrans[index_transa], ftrans[index_transb], \
                                  &(temp_m), &(temp_n), &(temp_k), &(temp_alpha), \
                                  (a), &(temp_lda), (b), &(temp_ldb), &(temp_beta), (c), &(temp_ldc)); \
@@ -339,7 +396,7 @@ float  sdot_direct(const MKL_INT *n, const float *x, const MKL_INT *incx, const 
     float temp_alpha = (alpha), temp_beta = (beta);\
     \
     if ((layout) == CblasRowMajor) {                \
-        if (MKL_DC_DSGEMM_CBLAS_CHECKSIZE(m,n,k)) { \
+        if (MKL_DC_SGEMM_CBLAS_CHECKSIZE(m,n,k)) { \
             FNAME_UNROLLEDC_CALL(fname_unrolledc,ftrans[index_transb], ftrans[index_transa], \
                                  &(temp_n), &(temp_m), &(temp_k), &(temp_alpha), \
                                  (b), &(temp_ldb), (a), &(temp_lda), &(temp_beta), (c), &(temp_ldc)); \
@@ -350,7 +407,7 @@ float  sdot_direct(const MKL_INT *n, const float *x, const MKL_INT *incx, const 
         } \
     }\
     else if ((layout) == CblasColMajor) {           \
-        if (MKL_DC_DSGEMM_CBLAS_CHECKSIZE(m,n,k)) { \
+        if (MKL_DC_SGEMM_CBLAS_CHECKSIZE(m,n,k)) { \
             FNAME_UNROLLEDC_CALL(fname_unrolledc,ftrans[index_transa], ftrans[index_transb], \
                                  &(temp_m), &(temp_n), &(temp_k), &(temp_alpha), \
                                  (a), &(temp_lda), (b), &(temp_ldb), &(temp_beta), (c), &(temp_ldc)); \
@@ -362,7 +419,41 @@ float  sdot_direct(const MKL_INT *n, const float *x, const MKL_INT *incx, const 
     }\
 } while (0)
 
-#define MKL_DC_CBLAS_COMPLEX_GEMM_CONVERT(layout, transa, transb, m, n, k, alpha, a, lda, b, ldb, beta, c, ldc, fname_unrolledc, fname_direct)  do { \
+#define MKL_DC_CBLAS_CGEMM_CONVERT(layout, transa, transb, m, n, k, alpha, a, lda, b, ldb, beta, c, ldc, fname_unrolledc, fname_direct)  do { \
+    MKL_DIRECT_CALL_INIT_FLAG; \
+    \
+    char *ftrans[] = {"N", "T", "C"};\
+    \
+    MKL_INT index_transa, index_transb;\
+    index_transa = (transa) - CblasNoTrans;\
+    index_transb = (transb) - CblasNoTrans;\
+    MKL_INT temp_m = (m), temp_n = (n), temp_k = (k), temp_lda = (lda), temp_ldb = (ldb), temp_ldc = (ldc);\
+    \
+    if ((layout) == CblasRowMajor) {         \
+        if (MKL_DC_CGEMM_CBLAS_CHECKSIZE(m,n,k)) { \
+            FNAME_UNROLLEDC_CALL(fname_unrolledc, ftrans[index_transb], ftrans[index_transa],\
+                    &(temp_n), &(temp_m), &(temp_k), (alpha),\
+                    (b), &(temp_ldb), (a), &(temp_lda), (beta), (c), &(temp_ldc));\
+        } else { \
+            fname_direct(ftrans[index_transb], 1, ftrans[index_transa], 1,\
+                    &(temp_n), &(temp_m), &(temp_k), (alpha),\
+                    (b), &(temp_ldb), (a), &(temp_lda), (beta), (c), &(temp_ldc), &mkl_direct_call_flag);\
+        }\
+    }\
+    else if ((layout) == CblasColMajor) {    \
+        if (MKL_DC_CGEMM_CBLAS_CHECKSIZE(m,n,k)) { \
+            FNAME_UNROLLEDC_CALL(fname_unrolledc, ftrans[index_transa], ftrans[index_transb],\
+                    &(temp_m), &(temp_n), &(temp_k), (alpha),\
+                    (a), &(temp_lda), (b), &(temp_ldb), (beta), (c), &(temp_ldc));\
+        } else { \
+            fname_direct(ftrans[index_transa], 1, ftrans[index_transb], 1,\
+                    &(temp_m), &(temp_n), &(temp_k), (alpha),\
+                    (a), &(temp_lda), (b), &(temp_ldb), (beta), (c), &(temp_ldc), &mkl_direct_call_flag);\
+        }\
+    }\
+} while (0)
+
+#define MKL_DC_CBLAS_ZGEMM_CONVERT(layout, transa, transb, m, n, k, alpha, a, lda, b, ldb, beta, c, ldc, fname_unrolledc, fname_direct)  do { \
     MKL_DIRECT_CALL_INIT_FLAG; \
     \
     char *ftrans[]   = { "N", "T", "C"};\
@@ -373,8 +464,8 @@ float  sdot_direct(const MKL_INT *n, const float *x, const MKL_INT *incx, const 
     MKL_INT temp_m = (m), temp_n = (n), temp_k = (k), temp_lda = (lda), temp_ldb = (ldb), temp_ldc = (ldc);\
     \
     if ((layout) == CblasRowMajor) {         \
-        if (MKL_DC_CBLAS_CHECKSIZE(m,n,k)) { \
-            fname_unrolledc(ftrans[index_transb], ftrans[index_transa],\
+        if (MKL_DC_ZGEMM_CBLAS_CHECKSIZE(m,n,k)) { \
+            FNAME_UNROLLEDC_CALL(fname_unrolledc, ftrans[index_transb], ftrans[index_transa],\
                     &(temp_n), &(temp_m), &(temp_k), (alpha),\
                     (b), &(temp_ldb), (a), &(temp_lda), (beta), (c), &(temp_ldc));\
         } else { \
@@ -384,8 +475,8 @@ float  sdot_direct(const MKL_INT *n, const float *x, const MKL_INT *incx, const 
         }\
     }\
     else if ((layout) == CblasColMajor) {    \
-        if (MKL_DC_CBLAS_CHECKSIZE(m,n,k)) { \
-            fname_unrolledc(ftrans[index_transa], ftrans[index_transb],\
+        if (MKL_DC_ZGEMM_CBLAS_CHECKSIZE(m,n,k)) { \
+            FNAME_UNROLLEDC_CALL(fname_unrolledc, ftrans[index_transa], ftrans[index_transb],\
                     &(temp_m), &(temp_n), &(temp_k), (alpha),\
                     (a), &(temp_lda), (b), &(temp_ldb), (beta), (c), &(temp_ldc));\
         } else { \
@@ -409,7 +500,7 @@ float  sdot_direct(const MKL_INT *n, const float *x, const MKL_INT *incx, const 
     double temp_alpha = (alpha), temp_beta = (beta);\
     \
     if ((layout) == CblasRowMajor) {                \
-        if (MKL_DC_DSGEMM_CBLAS_CHECKSIZE(m,n,k)) { \
+        if (MKL_DC_DGEMM_CBLAS_CHECKSIZE(m,n,k)) { \
             fname_unrolledc(ftrans[index_transb], ftrans[index_transa],\
                     &(temp_n), &(temp_m), &(temp_k), &(temp_alpha),\
                     (b), &(temp_ldb), (a), &(temp_lda), &(temp_beta), (c), &(temp_ldc));\
@@ -420,7 +511,7 @@ float  sdot_direct(const MKL_INT *n, const float *x, const MKL_INT *incx, const 
         } \
     }\
     else if ((layout) == CblasColMajor) {           \
-        if (MKL_DC_DSGEMM_CBLAS_CHECKSIZE(m,n,k)) { \
+        if (MKL_DC_DGEMM_CBLAS_CHECKSIZE(m,n,k)) { \
             fname_unrolledc(ftrans[index_transa], ftrans[index_transb],\
                     &(temp_m), &(temp_n), &(temp_k), &(temp_alpha),\
                     (a), &(temp_lda), (b), &(temp_ldb), &(temp_beta), (c), &(temp_ldc));\
@@ -444,7 +535,7 @@ float  sdot_direct(const MKL_INT *n, const float *x, const MKL_INT *incx, const 
     float temp_alpha = (alpha), temp_beta = (beta);\
     \
     if ((layout) == CblasRowMajor) {                \
-        if (MKL_DC_DSGEMM_CBLAS_CHECKSIZE(m,n,k)) { \
+        if (MKL_DC_SGEMM_CBLAS_CHECKSIZE(m,n,k)) { \
             fname_unrolledc(ftrans[index_transb], ftrans[index_transa],\
                     &(temp_n), &(temp_m), &(temp_k), &(temp_alpha),\
                     (b), &(temp_ldb), (a), &(temp_lda), &(temp_beta), (c), &(temp_ldc));\
@@ -455,7 +546,7 @@ float  sdot_direct(const MKL_INT *n, const float *x, const MKL_INT *incx, const 
         } \
     }\
     else if ((layout) == CblasColMajor) {           \
-        if (MKL_DC_DSGEMM_CBLAS_CHECKSIZE(m,n,k)) { \
+        if (MKL_DC_SGEMM_CBLAS_CHECKSIZE(m,n,k)) { \
             fname_unrolledc(ftrans[index_transa], ftrans[index_transb],\
                     &(temp_m), &(temp_n), &(temp_k), &(temp_alpha),\
                     (a), &(temp_lda), (b), &(temp_ldb), &(temp_beta), (c), &(temp_ldc));\
@@ -467,7 +558,7 @@ float  sdot_direct(const MKL_INT *n, const float *x, const MKL_INT *incx, const 
     }\
 } while (0)
 
-#define MKL_DC_CBLAS_COMPLEX_GEMM_CONVERT(layout, transa, transb, m, n, k, alpha, a, lda, b, ldb, beta, c, ldc, fname_unrolledc, fname_direct)  do { \
+#define MKL_DC_CBLAS_CGEMM_CONVERT(layout, transa, transb, m, n, k, alpha, a, lda, b, ldb, beta, c, ldc, fname_unrolledc, fname_direct)  do { \
     MKL_DIRECT_CALL_INIT_FLAG; \
     \
     char *ftrans[]   = { "N", "T", "C"};\
@@ -478,7 +569,7 @@ float  sdot_direct(const MKL_INT *n, const float *x, const MKL_INT *incx, const 
     MKL_INT temp_m = (m), temp_n = (n), temp_k = (k), temp_lda = (lda), temp_ldb = (ldb), temp_ldc = (ldc);\
     \
     if ((layout) == CblasRowMajor) {         \
-        if (MKL_DC_CBLAS_CHECKSIZE(m,n,k)) { \
+        if (MKL_DC_CGEMM_CBLAS_CHECKSIZE(m,n,k)) { \
             fname_unrolledc(ftrans[index_transb], ftrans[index_transa],\
                     &(temp_n), &(temp_m), &(temp_k), (alpha),\
                     (b), &(temp_ldb), (a), &(temp_lda), (beta), (c), &(temp_ldc));\
@@ -489,7 +580,41 @@ float  sdot_direct(const MKL_INT *n, const float *x, const MKL_INT *incx, const 
         }\
     }\
     else if ((layout) == CblasColMajor) {    \
-        if (MKL_DC_CBLAS_CHECKSIZE(m,n,k)) { \
+        if (MKL_DC_CGEMM_CBLAS_CHECKSIZE(m,n,k)) { \
+            fname_unrolledc(ftrans[index_transa], ftrans[index_transb],\
+                    &(temp_m), &(temp_n), &(temp_k), (alpha),\
+                    (a), &(temp_lda), (b), &(temp_ldb), (beta), (c), &(temp_ldc));\
+        } else { \
+            fname_direct(ftrans[index_transa], ftrans[index_transb],\
+                    &(temp_m), &(temp_n), &(temp_k), (alpha),\
+                    (a), &(temp_lda), (b), &(temp_ldb), (beta), (c), &(temp_ldc), &mkl_direct_call_flag);\
+        }\
+    }\
+} while (0)
+
+#define MKL_DC_CBLAS_ZGEMM_CONVERT(layout, transa, transb, m, n, k, alpha, a, lda, b, ldb, beta, c, ldc, fname_unrolledc, fname_direct)  do { \
+    MKL_DIRECT_CALL_INIT_FLAG; \
+    \
+    char *ftrans[]   = { "N", "T", "C"};\
+    \
+    MKL_INT index_transa, index_transb;\
+    index_transa = (transa) - CblasNoTrans;\
+    index_transb = (transb) - CblasNoTrans;\
+    MKL_INT temp_m = (m), temp_n = (n), temp_k = (k), temp_lda = (lda), temp_ldb = (ldb), temp_ldc = (ldc);\
+    \
+    if ((layout) == CblasRowMajor) {         \
+        if (MKL_DC_ZGEMM_CBLAS_CHECKSIZE(m,n,k)) { \
+            fname_unrolledc(ftrans[index_transb], ftrans[index_transa],\
+                    &(temp_n), &(temp_m), &(temp_k), (alpha),\
+                    (b), &(temp_ldb), (a), &(temp_lda), (beta), (c), &(temp_ldc));\
+        } else { \
+            fname_direct(ftrans[index_transb], ftrans[index_transa],\
+                    &(temp_n), &(temp_m), &(temp_k), (alpha),\
+                    (b), &(temp_ldb), (a), &(temp_lda), (beta), (c), &(temp_ldc), &mkl_direct_call_flag);\
+        }\
+    }\
+    else if ((layout) == CblasColMajor) {    \
+        if (MKL_DC_ZGEMM_CBLAS_CHECKSIZE(m,n,k)) { \
             fname_unrolledc(ftrans[index_transa], ftrans[index_transb],\
                     &(temp_m), &(temp_n), &(temp_k), (alpha),\
                     (a), &(temp_lda), (b), &(temp_ldb), (beta), (c), &(temp_ldc));\
@@ -506,16 +631,17 @@ float  sdot_direct(const MKL_INT *n, const float *x, const MKL_INT *incx, const 
 #ifdef MKL_DIRECT_CALL_JIT
 #define cblas_dgemm(layout, ta, tb, m, n, k, alpha, a, lda, b, ldb, beta, c, ldc) MKL_DC_CBLAS_DGEMM_CONVERT(layout, ta, tb, m, n, k, alpha, a, lda, b, ldb, beta, c, ldc, mkl_dgemm_jit, dgemm_direct)
 #define cblas_sgemm(layout, ta, tb, m, n, k, alpha, a, lda, b, ldb, beta, c, ldc) MKL_DC_CBLAS_SGEMM_CONVERT(layout, ta, tb, m, n, k, alpha, a, lda, b, ldb, beta, c, ldc, mkl_sgemm_jit, sgemm_direct)
+#define cblas_cgemm(layout, ta, tb, m, n, k, alpha, a, lda, b, ldb, beta, c, ldc) MKL_DC_CBLAS_CGEMM_CONVERT(layout, ta, tb, m, n, k, alpha, a, lda, b, ldb, beta, c, ldc, mkl_cgemm_jit, cgemm_direct)
+#define cblas_zgemm(layout, ta, tb, m, n, k, alpha, a, lda, b, ldb, beta, c, ldc) MKL_DC_CBLAS_ZGEMM_CONVERT(layout, ta, tb, m, n, k, alpha, a, lda, b, ldb, beta, c, ldc, mkl_zgemm_jit, zgemm_direct)
 #else
 #define cblas_dgemm(layout, ta, tb, m, n, k, alpha, a, lda, b, ldb, beta, c, ldc) MKL_DC_CBLAS_DGEMM_CONVERT(layout, ta, tb, m, n, k, alpha, a, lda, b, ldb, beta, c, ldc, mkl_dc_dgemm, dgemm_direct)
 #define cblas_sgemm(layout, ta, tb, m, n, k, alpha, a, lda, b, ldb, beta, c, ldc) MKL_DC_CBLAS_SGEMM_CONVERT(layout, ta, tb, m, n, k, alpha, a, lda, b, ldb, beta, c, ldc, mkl_dc_sgemm, sgemm_direct)
+#define cblas_cgemm(layout, ta, tb, m, n, k, alpha, a, lda, b, ldb, beta, c, ldc) MKL_DC_CBLAS_CGEMM_CONVERT(layout, ta, tb, m, n, k, alpha, a, lda, b, ldb, beta, c, ldc, mkl_dc_cgemm, cgemm_direct)
+#define cblas_zgemm(layout, ta, tb, m, n, k, alpha, a, lda, b, ldb, beta, c, ldc) MKL_DC_CBLAS_ZGEMM_CONVERT(layout, ta, tb, m, n, k, alpha, a, lda, b, ldb, beta, c, ldc, mkl_dc_zgemm, zgemm_direct)
 #endif
 
-#define cblas_zgemm(layout, ta, tb, m, n, k, alpha, a, lda, b, ldb, beta, c, ldc) MKL_DC_CBLAS_COMPLEX_GEMM_CONVERT(layout, ta, tb, m, n, k, alpha, a, lda, b, ldb, beta, c, ldc, mkl_dc_zgemm, zgemm_direct)
-#define cblas_cgemm(layout, ta, tb, m, n, k, alpha, a, lda, b, ldb, beta, c, ldc) MKL_DC_CBLAS_COMPLEX_GEMM_CONVERT(layout, ta, tb, m, n, k, alpha, a, lda, b, ldb, beta, c, ldc, mkl_dc_cgemm, cgemm_direct)
-
-#define cblas_zgemm3m(layout, ta, tb, m, n, k, alpha, a, lda, b, ldb, beta, c, ldc) MKL_DC_CBLAS_COMPLEX_GEMM_CONVERT(layout, ta, tb, m, n, k, alpha, a, lda, b, ldb, beta, c, ldc, mkl_dc_zgemm, zgemm3m_direct)
-#define cblas_cgemm3m(layout, ta, tb, m, n, k, alpha, a, lda, b, ldb, beta, c, ldc) MKL_DC_CBLAS_COMPLEX_GEMM_CONVERT(layout, ta, tb, m, n, k, alpha, a, lda, b, ldb, beta, c, ldc, mkl_dc_cgemm, cgemm3m_direct)
+#define cblas_zgemm3m(layout, ta, tb, m, n, k, alpha, a, lda, b, ldb, beta, c, ldc) MKL_DC_CBLAS_ZGEMM_CONVERT(layout, ta, tb, m, n, k, alpha, a, lda, b, ldb, beta, c, ldc, mkl_dc_zgemm, zgemm3m_direct)
+#define cblas_cgemm3m(layout, ta, tb, m, n, k, alpha, a, lda, b, ldb, beta, c, ldc) MKL_DC_CBLAS_CGEMM_CONVERT(layout, ta, tb, m, n, k, alpha, a, lda, b, ldb, beta, c, ldc, mkl_dc_cgemm, cgemm3m_direct)
 
 /* CBLAS TRSM */
 #if defined(MKL_STDCALL)
@@ -962,8 +1088,8 @@ float  sdot_direct(const MKL_INT *n, const float *x, const MKL_INT *incx, const 
 #if defined(MKL_STDCALL)
 
 #define MKL_DC_CGEMM_CONVERT(transa, sa, transb, sb, m, n, k, alpha, a, lda, b, ldb, beta, c, ldc)  do { \
-    if (MKL_DC_CHECKSIZE(m,n,k)) { \
-        mkl_dc_cgemm((transa), (transb), (m), (n), (k), (alpha), (a), (lda), (b), (ldb), (beta), (c), (ldc));\
+    if (MKL_DC_CGEMM_CHECKSIZE(m,n,k)) { \
+        SMALL_SIZE_CGEMM((transa), sa, (transb), sb, (m), (n), (k), (alpha), (a), (lda), (b), (ldb), (beta), (c), (ldc));\
     } else {  \
         MKL_DIRECT_CALL_INIT_FLAG; \
         cgemm_direct((transa), sa, (transb), sb, (m), (n), (k), (alpha), (a), (lda), (b), (ldb), (beta), (c), (ldc), &mkl_direct_call_flag); \
@@ -977,8 +1103,8 @@ float  sdot_direct(const MKL_INT *n, const float *x, const MKL_INT *incx, const 
 #else
 
 #define MKL_DC_CGEMM_CONVERT(transa, transb, m, n, k, alpha, a, lda, b, ldb, beta, c, ldc)  do { \
-    if (MKL_DC_CHECKSIZE(m,n,k)) { \
-        mkl_dc_cgemm((transa), (transb), (m), (n), (k), (alpha), (a), (lda), (b), (ldb), (beta), (c), (ldc));\
+    if (MKL_DC_CGEMM_CHECKSIZE(m,n,k)) { \
+        SMALL_SIZE_CGEMM((transa), (transb), (m), (n), (k), (alpha), (a), (lda), (b), (ldb), (beta), (c), (ldc));\
     } else {  \
         MKL_DIRECT_CALL_INIT_FLAG; \
         cgemm_direct((transa), (transb), (m), (n), (k), (alpha), (a), (lda), (b), (ldb), (beta), (c), (ldc), &mkl_direct_call_flag); \
@@ -995,8 +1121,8 @@ float  sdot_direct(const MKL_INT *n, const float *x, const MKL_INT *incx, const 
 #if defined(MKL_STDCALL)
 
 #define MKL_DC_ZGEMM_CONVERT(transa, sa, transb, sb, m, n, k, alpha, a, lda, b, ldb, beta, c, ldc)  do { \
-    if (MKL_DC_CHECKSIZE(m,n,k)) { \
-        mkl_dc_zgemm((transa), (transb), (m), (n), (k), (alpha), (a), (lda), (b), (ldb), (beta), (c), (ldc));\
+    if (MKL_DC_ZGEMM_CHECKSIZE(m,n,k)) { \
+        SMALL_SIZE_ZGEMM((transa), sa, (transb), sb, (m), (n), (k), (alpha), (a), (lda), (b), (ldb), (beta), (c), (ldc));\
     } else {  \
         MKL_DIRECT_CALL_INIT_FLAG; \
         zgemm_direct((transa), sa, (transb), sb, (m), (n), (k), (alpha), (a), (lda), (b), (ldb), (beta), (c), (ldc), &mkl_direct_call_flag); \
@@ -1010,8 +1136,8 @@ float  sdot_direct(const MKL_INT *n, const float *x, const MKL_INT *incx, const 
 #else
 
 #define MKL_DC_ZGEMM_CONVERT(transa, transb, m, n, k, alpha, a, lda, b, ldb, beta, c, ldc)  do { \
-    if (MKL_DC_CHECKSIZE(m,n,k)) { \
-        mkl_dc_zgemm((transa), (transb), (m), (n), (k), (alpha), (a), (lda), (b), (ldb), (beta), (c), (ldc));\
+    if (MKL_DC_ZGEMM_CHECKSIZE(m,n,k)) { \
+        SMALL_SIZE_ZGEMM((transa), (transb), (m), (n), (k), (alpha), (a), (lda), (b), (ldb), (beta), (c), (ldc));\
     } else {  \
         MKL_DIRECT_CALL_INIT_FLAG; \
         zgemm_direct((transa), (transb), (m), (n), (k), (alpha), (a), (lda), (b), (ldb), (beta), (c), (ldc), &mkl_direct_call_flag); \
@@ -1398,6 +1524,50 @@ static __inline float  mkl_dc_sdot_convert(const MKL_INT *n, const float* x, con
 #define LAPACKE_cgetrf_work(matrix_layout, m, n, a, lda, ipiv) mkl_dc_lapacke_cgetrf_convert(matrix_layout, m, n, a, lda, ipiv)
 #define LAPACKE_zgetrf_work(matrix_layout, m, n, a, lda, ipiv) mkl_dc_lapacke_zgetrf_convert(matrix_layout, m, n, a, lda, ipiv)
 #endif /* MKL_STDCALL */
+
+
+/* GETRFNP */
+#define MKL_DC_GETRFNP_CONVERT(m, n, a, lda, info, prec) do { \
+    const MKL_INT temp_m = *(m); \
+    const MKL_INT temp_n = *(n); \
+    const MKL_INT temp_lda = *(lda); \
+    if (MKL_DC_GETRFNP_CHECKSIZE(temp_m, temp_n)) { \
+        mkl_dc_ ## prec ## getrfnp(temp_m, temp_n, (a), temp_lda, (info)); \
+    } else { \
+        mkl_ ##prec ## getrfnp((m), (n), (a), (lda), (info)); \
+    } \
+} while (0)
+
+#define mkl_dgetrfnp(m, n, a, lda, info)  MKL_DC_GETRFNP_CONVERT(m, n, a, lda, info, d)
+#define mkl_dgetrfnp_(m, n, a, lda, info) MKL_DC_GETRFNP_CONVERT(m, n, a, lda, info, d)
+#define MKL_DGETRFNP(m, n, a, lda, info)  MKL_DC_GETRFNP_CONVERT(m, n, a, lda, info, d)
+
+#define mkl_sgetrfnp(m, n, a, lda, info)  MKL_DC_GETRFNP_CONVERT(m, n, a, lda, info, s)
+#define mkl_sgetrfnp_(m, n, a, lda, info) MKL_DC_GETRFNP_CONVERT(m, n, a, lda, info, s)
+#define MKL_SGETRFNP(m, n, a, lda, info)  MKL_DC_GETRFNP_CONVERT(m, n, a, lda, info, s)
+
+#define mkl_cgetrfnp(m, n, a, lda, info)  MKL_DC_GETRFNP_CONVERT(m, n, a, lda, info, c)
+#define mkl_cgetrfnp_(m, n, a, lda, info) MKL_DC_GETRFNP_CONVERT(m, n, a, lda, info, c)
+#define MKL_CGETRFNP(m, n, a, lda, info)  MKL_DC_GETRFNP_CONVERT(m, n, a, lda, info, c)
+
+#define mkl_zgetrfnp(m, n, a, lda, info)  MKL_DC_GETRFNP_CONVERT(m, n, a, lda, info, z)
+#define mkl_zgetrfnp_(m, n, a, lda, info) MKL_DC_GETRFNP_CONVERT(m, n, a, lda, info, z)
+#define MKL_ZGETRFNP(m, n, a, lda, info)  MKL_DC_GETRFNP_CONVERT(m, n, a, lda, info, z)
+
+/* LAPACKE_mkl_?getrfnp */
+
+#ifndef MKL_STDCALL
+#define LAPACKE_mkl_dgetrfnp(matrix_layout, m, n, a, lda) mkl_dc_lapacke_dgetrfnp_convert(matrix_layout, m, n, a, lda)
+#define LAPACKE_mkl_sgetrfnp(matrix_layout, m, n, a, lda) mkl_dc_lapacke_sgetrfnp_convert(matrix_layout, m, n, a, lda)
+#define LAPACKE_mkl_cgetrfnp(matrix_layout, m, n, a, lda) mkl_dc_lapacke_cgetrfnp_convert(matrix_layout, m, n, a, lda)
+#define LAPACKE_mkl_zgetrfnp(matrix_layout, m, n, a, lda) mkl_dc_lapacke_zgetrfnp_convert(matrix_layout, m, n, a, lda)
+
+#define LAPACKE_mkl_dgetrfnp_work(matrix_layout, m, n, a, lda) mkl_dc_lapacke_dgetrfnp_convert(matrix_layout, m, n, a, lda)
+#define LAPACKE_mkl_sgetrfnp_work(matrix_layout, m, n, a, lda) mkl_dc_lapacke_sgetrfnp_convert(matrix_layout, m, n, a, lda)
+#define LAPACKE_mkl_cgetrfnp_work(matrix_layout, m, n, a, lda) mkl_dc_lapacke_cgetrfnp_convert(matrix_layout, m, n, a, lda)
+#define LAPACKE_mkl_zgetrfnp_work(matrix_layout, m, n, a, lda) mkl_dc_lapacke_zgetrfnp_convert(matrix_layout, m, n, a, lda)
+#endif /* MKL_STDCALL */
+
 
 /* GETRS */
 #if defined(MKL_STDCALL)

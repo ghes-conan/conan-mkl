@@ -1,5 +1,5 @@
 /*******************************************************************************
-* Copyright 2002-2019 Intel Corporation.
+* Copyright 2002-2020 Intel Corporation.
 *
 * This software and the related documents are Intel copyrighted  materials,  and
 * your use of  them is  governed by the  express license  under which  they were
@@ -156,7 +156,15 @@ enum DFTI_CONFIG_PARAM
     DFTI_THREAD_LIMIT = 27,
 
     /* Possible input data destruction [DFTI_AVOID = prevent input data]*/
-    DFTI_DESTROY_INPUT = 28
+    DFTI_DESTROY_INPUT = 28,
+
+    /* Distance between first input elements for multiple transforms
+       [0] */
+    DFTI_FWD_DISTANCE = 58,
+
+    /* Distance between first input elements for multiple transforms
+       [0] */
+    DFTI_BWD_DISTANCE = 59
 };
 
 /* Values of the descriptor configuration parameters */
